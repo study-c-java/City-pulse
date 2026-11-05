@@ -1,0 +1,4511 @@
+{
+	"default": null,
+	"files": [
+		{
+			"name": "/.devcontainer/devcontainer.json",
+			"hash": "tD7kCFaO11WtUDR+3AOlSo1fWreHtZCPW02M1jL4yvA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1267
+		},
+		{
+			"name": "/.devcontainer/transitland-atlas-vscode-extension-0.0.2.vsix",
+			"hash": "pH6zvIZHtClkYSQgwD3PQCHGeomeKXHIVbqiIZ2ddUQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 18000
+		},
+		{
+			"name": "/.editorconfig",
+			"hash": "GjjSNM9x/JWIfKX/AuhTLKX1O7pvhRTJupb8IIS+LP8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 178
+		},
+		{
+			"name": "/.github/dependabot.yml",
+			"hash": "vB9kK0M4TAgOGMkbrhcOlQSeiYWHZtxJT2OaqBxli5s=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 111
+		},
+		{
+			"name": "/.github/workflows/check-feed-urls.yaml",
+			"hash": "c0NqGJEOMu+AVBV3RUNrNhqXSjihQ2Cly83XlEV6yZA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2198
+		},
+		{
+			"name": "/.github/workflows/format.yaml",
+			"hash": "uR1/PDJZFsdnl5/nwgKIApFg7/ifhLB7MO++Qryc7fY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3901
+		},
+		{
+			"name": "/.github/workflows/update-gbfs.yaml",
+			"hash": "VFl9uLMuCG3rwjUlLRe59X+MTh7gxLkKNbc7naZMrEI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1830
+		},
+		{
+			"name": "/.github/workflows/update-jp.yaml",
+			"hash": "XeLZ9U5yAOUSSJmUseT48czDnkxyCbpz4zdJlHhQgBE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1880
+		},
+		{
+			"name": "/.github/workflows/validate.yaml",
+			"hash": "iqPZOWeUn/heLouNZAd9Tr5nB9bTbD+LPwrmWYVEwUY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1567
+		},
+		{
+			"name": "/.gitignore",
+			"hash": "DOAwh5rfzevJ8NDq53KyG+QlbhHWOhL1MhSl1c0ZZ8U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 22
+		},
+		{
+			"name": "/external-data-for-reference/ntd-gtfs-weblinks/2023 GTFS Weblinks.xlsx",
+			"hash": "dgUMXxGOl+x1BbTUqUbBfqtMYHd6nCxYecIMthttaU4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 118968
+		},
+		{
+			"name": "/external-data-for-reference/ntd-gtfs-weblinks/2023-gtfs-weblinks.csv",
+			"hash": "ZiimQp7k3tCX36vfcN1x1mbwarIn9MBqAtNR2eJaik0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 225272
+		},
+		{
+			"name": "/external-data-for-reference/ntd-gtfs-weblinks/2023-gtfs-weblinks.dmfr.json",
+			"hash": "FNyYDqygLBD8eetSsrqmr+WPTDYv5mHvMFTM4y8KY1A=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 193313
+		},
+		{
+			"name": "/external-data-for-reference/ntd-gtfs-weblinks/2023-gtfs-weblinks-checked.csv",
+			"hash": "tZBzxjVJoBr0uAL0O9sy4moIC3ygJospdqSDHlBABe8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 197146
+		},
+		{
+			"name": "/external-data-for-reference/ntd-gtfs-weblinks/check-ntd-urls.py",
+			"hash": "qF+ODa3cDGakALkIGB0bFX9oIYR1+GKlv2SrWAzg4Fc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 8155
+		},
+		{
+			"name": "/external-data-for-reference/ntd-gtfs-weblinks/readme.md",
+			"hash": "R3twPD5KLRnvhgln8qpy7XlYQIAM9fgNkLtZ6RXQ6OQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2919
+		},
+		{
+			"name": "/external-data-for-reference/ntd-gtfs-weblinks/roswell-nm.gov.dmfr.json",
+			"hash": "ozKE5CvZtkNgzksUP2k4+1WmftsVBYkSprwP6EU3eR0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 599
+		},
+		{
+			"name": "/external-data-for-reference/ntd-gtfs-weblinks/sctdd.org.dmfr.json",
+			"hash": "YwSo0mQ20hbjjVQWxxpHJAuqj8BQdMb1Ld9s6g3nGMI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 594
+		},
+		{
+			"name": "/external-data-for-reference/ntd-gtfs-weblinks/usetransit.com.dmfr.json",
+			"hash": "a/nOIa1yqT45wy6+K1VSdG0eDp1yvZd6AB1HQSX2Xk4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1246
+		},
+		{
+			"name": "/feeds/92.103.236.106.dmfr.json",
+			"hash": "yFToRFWj3RHa4uoYBkYFuIPtpTPj1oz5brs2e0MYc/I=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2540
+		},
+		{
+			"name": "/feeds/511.org.dmfr.json",
+			"hash": "3+lWsSzW8LV9UM69qBzb6oAiQdV5IOCmMU2TGJPwYRA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 49138
+		},
+		{
+			"name": "/feeds/aacounty.org.dmfr.json",
+			"hash": "fX1KNy5h39UaHLcaN2K3zD9JXD0PkW+e8eP7WFA+rwc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 589
+		},
+		{
+			"name": "/feeds/actv.avmspa.it.dmfr.json",
+			"hash": "n8hKF+kuqz8YPvD0pylh4oq3r6HJQY20aE1N6JbykH4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1004
+		},
+		{
+			"name": "/feeds/addtransit.com.dmfr.json",
+			"hash": "v6U5i16qhYorCSKeBwOfhdP8q2a5V0m8vicq5kLmvv0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1828
+		},
+		{
+			"name": "/feeds/adelaidemetro.com.au.dmfr.json",
+			"hash": "i/MIDqBUU6jvdopBuY4V0sJkYD0Gbm4gPetlHaY48N0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3680
+		},
+		{
+			"name": "/feeds/agenziatpl.it.dmfr.json",
+			"hash": "933WRX4IRpDUH6y6rIAOGaizdLl+SzMTq2YCwa0vxvg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3561
+		},
+		{
+			"name": "/feeds/airdrie.ca.dmfr.json",
+			"hash": "5dfqkTJ4B7dLbhD3W+D/q8jF4SABNMkVx8dotckA59Q=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 631
+		},
+		{
+			"name": "/feeds/alaskarailroad.com.dmfr.json",
+			"hash": "K9qoZOPKVMaKcGSid51KBQrj8L9kEMu4oAlyCgXgEuA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 574
+		},
+		{
+			"name": "/feeds/alerts.goswift.ly.dmfr.json",
+			"hash": "p2ZN3T5+Qiz6+E+5BdhycS4ePkwoNFZzMpyulZJJVsE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 11920
+		},
+		{
+			"name": "/feeds/algarve.pt.dmfr.json",
+			"hash": "64FFI8l9P77Pi84FUQ1DUve3cIe+fKGsvbMWuC4Fzkg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 5565
+		},
+		{
+			"name": "/feeds/alilaguna.it.dmfr.json",
+			"hash": "TElXlwoQhWIMT6ST0M9mj70akuKZ6AlN0alBSz6c0/M=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 610
+		},
+		{
+			"name": "/feeds/ambmobilitat.cat.dmfr.json",
+			"hash": "1YyU6PDrpfHn5b4mZUjUnWQDHIsHby7NwrMjrD9iHmM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 651
+		},
+		{
+			"name": "/feeds/amtrak.com.dmfr.json",
+			"hash": "JWugiI8lw3FMUJnDUX3twrmJdT+REACCoMCzm3zgE88=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 5039
+		},
+		{
+			"name": "/feeds/amtran.org.dmfr.json",
+			"hash": "CjeXBj9O9+nfqyuTzJmKe4P+vtZRn8nDncy4NFi3jdw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1153
+		},
+		{
+			"name": "/feeds/anm.it.dmfr.json",
+			"hash": "XFLs3zDM3IGJ1ZQd4/G4Aa1gqPzR8sz0J7fKGFhNaG0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 807
+		},
+		{
+			"name": "/feeds/api.cityofkingston.ca.dmfr.json",
+			"hash": "lKsZdyOGJgBHaPNXZxxoyfu+n+aZgMaoQxnXUGv0U8M=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1461
+		},
+		{
+			"name": "/feeds/api.ginko.voyage.dmfr.json",
+			"hash": "n8mcQ7AiBr39bRI5C2iXwJKcPFKzsMlJGoBYUhA+Oqc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 619
+		},
+		{
+			"name": "/feeds/api.nextlift.ca.dmfr.json",
+			"hash": "tm1c73HlaXlsB+AALooQyYNdc6LElHVGagz4LUK4MxQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1162
+		},
+		{
+			"name": "/feeds/api.resrobot.se.dmfr.json",
+			"hash": "NMoJMnVZ6Av4p2CT0qEHqF3ADV6u5yBPNE4iXFYUN50=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 533
+		},
+		{
+			"name": "/feeds/api.ridedart.com.dmfr.json",
+			"hash": "KtOrP167KRH8zaxzV9ATsC+NLb9TrslML9oAbUOArE4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1502
+		},
+		{
+			"name": "/feeds/apps.kitsaptransit.com.dmfr.json",
+			"hash": "OXCDdwg+HwRCwgA4sEi1fX2DMbiV/FZDVN0xm+8W7ss=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 785
+		},
+		{
+			"name": "/feeds/apps.smartbus.org.dmfr.json",
+			"hash": "1QYD9EIZOtT6xJ6PlDZ91fmETuOXcrtNygna7M2ON7E=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1042
+		},
+		{
+			"name": "/feeds/apps.weekendbus.hu.dmfr.json",
+			"hash": "UTOjITc9aWAK4cG14MEtCiNQzM189QrBh04HzW/KKRU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 613
+		},
+		{
+			"name": "/feeds/apps2.saskatoon.ca.dmfr.json",
+			"hash": "8E+uGxkpFaOkDMlynxEUMtMFOo7DHLp0Ipg+Zp4Ldtc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1048
+		},
+		{
+			"name": "/feeds/arcgis.com.dmfr.json",
+			"hash": "Zkug8ScMJOST/9J0uzhyMYm4kivk2HSfQ7jb4xDaTH8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2704
+		},
+		{
+			"name": "/feeds/arlingtontransit.com.dmfr.json",
+			"hash": "J2VJvU+zO0T/LnQEzbTSpk2OV98PRyXs5Z6UYiqhuWM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1338
+		},
+		{
+			"name": "/feeds/armadina.hu.dmfr.json",
+			"hash": "UeRWKl6q68CSJqazq5pdJBwYN0EsZJQw7Smi57PLTKw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 747
+		},
+		{
+			"name": "/feeds/arstspa.info.dmfr.json",
+			"hash": "i6KTDWkM81A1XOYiv9IRm87N2iimM963UBegCXokFqA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 892
+		},
+		{
+			"name": "/feeds/assets.lawrenceks.org.dmfr.json",
+			"hash": "2x8PcaLfebpom9UT5C19zzesCVxcD5FoPdcsp6A1PVM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1072
+		},
+		{
+			"name": "/feeds/at.govt.nz.dmfr.json",
+			"hash": "vAF3ZOx0CGuZBXSIgdohUBLV1GuEokPF5+25a7wu9B4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 4154
+		},
+		{
+			"name": "/feeds/atd.lv.dmfr.json",
+			"hash": "4CAAyev+fJ48RPfQk8seSCdm+5KjYHViD0ElHG5oBYE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 453
+		},
+		{
+			"name": "/feeds/ati.pr.dmfr.json",
+			"hash": "Kqi5gpk1SHHEmgRK/9YFJijcnCS6+yCZNJ+bdYMjBLc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 799
+		},
+		{
+			"name": "/feeds/atlantaregional.com.dmfr.json",
+			"hash": "Zg1yl7VXBIwTFcYLUbbSJhTMDsEQWepJXGG4FU0ppIM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 926
+		},
+		{
+			"name": "/feeds/atm.messina.it.dmfr.json",
+			"hash": "gg37aV25UEvz/y+/0PDAyrU+2oJfphBTYrro7MYbHEc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 679
+		},
+		{
+			"name": "/feeds/auburn.ca.gov.dmfr.json",
+			"hash": "FcIP5/i1daCZGCN85G/2ze0UMtGAjXI6hqsOhsgmWzc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 788
+		},
+		{
+			"name": "/feeds/autna.es.dmfr.json",
+			"hash": "9JBeRiWny/zklqHvefMrFIFGJUrD2inQAnXznO0MzDU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 851
+		},
+		{
+			"name": "/feeds/availtec.com.dmfr.json",
+			"hash": "X7v72Z4waUiKml94jHOEkbLIzaxXzsukCrpda7lNiVI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3460
+		},
+		{
+			"name": "/feeds/avcog.org.dmfr.json",
+			"hash": "UnM+XLBrrB/Dl2Sy0nzq0cNNvIg00R3XO6+KwjGPFVQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 952
+		},
+		{
+			"name": "/feeds/avecbili.ca.dmfr.json",
+			"hash": "U4/WWVPeIBs2oUP7cfe16TV62ukCdUytzAIKQ4lbZ1U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 751
+		},
+		{
+			"name": "/feeds/avon.org.dmfr.json",
+			"hash": "6ahiLF0g6V5wKHH5F+Hz2pzNs6dBkj0Wxuhcn3JB5vc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 791
+		},
+		{
+			"name": "/feeds/avta.com.dmfr.json",
+			"hash": "10iw76FPVV7Vz2qNXjcOwlDFjmc4xoRGnZ9UxbzlD+8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1225
+		},
+		{
+			"name": "/feeds/avtvarese.it.dmfr.json",
+			"hash": "6ec8s5Tty1Zbbawu9kPm5NvGR/KEuoARwgUle181Fpc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 731
+		},
+		{
+			"name": "/feeds/avv-augsburg.de.dmfr.json",
+			"hash": "qAtaNp0vm+G16PNNG0Y1R1mcpggAISPSsny8+fQfD0A=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1068
+		},
+		{
+			"name": "/feeds/baltimorecity.gov.dmfr.json",
+			"hash": "bBrpFtx+rYF5RPp12t+LKvZwx+2/fEbLgkN2iPyMTf4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1241
+		},
+		{
+			"name": "/feeds/bartabus.com.dmfr.json",
+			"hash": "qkiLm0Em4G252MmLV7TftQVnfymsbGvIkelGpIByZb0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1344
+		},
+		{
+			"name": "/feeds/bata.net.dmfr.json",
+			"hash": "T67QnGLlfSA6nmMU7l1AnWtlCpMS6bPu4hr3wboYduY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1313
+		},
+		{
+			"name": "/feeds/baybus.co.nz.dmfr.json",
+			"hash": "rV56Iq93uPrLkYd3IMZclqk0xuTv4P8L2n/2ajnCp54=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 607
+		},
+		{
+			"name": "/feeds/bctracker.ca.dmfr.json",
+			"hash": "xDlQgZQrdN4RMh2++wdmMJmd5+KioEsPp6j0QdHLFsM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1062
+		},
+		{
+			"name": "/feeds/bctransit.com.dmfr.json",
+			"hash": "hJ+vEbBWgInDPbu0MtGMUxLL7Ns4Y9xixzXwyZbA20w=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 29168
+		},
+		{
+			"name": "/feeds/bft.org.dmfr.json",
+			"hash": "t7xaIljCvrTenZzBBKnwDmc1NaUMWnYe6pv94tupt2U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1259
+		},
+		{
+			"name": "/feeds/bizizmir.com.dmfr.json",
+			"hash": "2a8J5Xo5NKnsQqiYm4BinFbD5hEOTF2V1hTelUXpFuY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1770
+		},
+		{
+			"name": "/feeds/bkk.hu.dmfr.json",
+			"hash": "J5LfhSefiqHmIy+IoZERKPHe1/mBTiF7tEvxHwAdaV8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1485
+		},
+		{
+			"name": "/feeds/blablacar.com.dmfr.json",
+			"hash": "dv6ucLeXdUwTF7MuPsSeuvV3mLjAKdfOfppY/X3w4dw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 835
+		},
+		{
+			"name": "/feeds/blinetransit.com.dmfr.json",
+			"hash": "andT4ikgT44vJnH7xFVSwuGb/4lUEwRCAPsTRZLO/4M=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 988
+		},
+		{
+			"name": "/feeds/brampton.ca.dmfr.json",
+			"hash": "v6sClPvxM+KnLuuOvEWofPgBtqvW+IFE85pwRCMUGj8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1778
+		},
+		{
+			"name": "/feeds/brandontransit.ca.dmfr.json",
+			"hash": "cpo2IEG/vFpdO7rBemI8zXVnDZVSOH64GB0P05KvUgI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 574
+		},
+		{
+			"name": "/feeds/britebus.org.dmfr.json",
+			"hash": "FxDitmcLBC3VF2zf52/OC4IDy2ObAUnaP4tw1Hkzz28=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 374
+		},
+		{
+			"name": "/feeds/broward.org.dmfr.json",
+			"hash": "zMr85nkwJUhk4NeDRiPXUUJEOg3up38Z0A9tVveuhuA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1227
+		},
+		{
+			"name": "/feeds/bt4uclassic.org.dmfr.json",
+			"hash": "pOsO8YOXK0lSMrRdYrg/0dkDcg7VdYXEl4NVZIjiCLI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 646
+		},
+		{
+			"name": "/feeds/business.wsdot.wa.gov.dmfr.json",
+			"hash": "wuqgbuZpDJWbznjVWtFnSbthuNtkDXacwbF7241cNY0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3623
+		},
+		{
+			"name": "/feeds/busit.co.nz.dmfr.json",
+			"hash": "MGRMi14VqequoEH2NRLS7wRoVjbPOiVAakmXoF3Z32k=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 547
+		},
+		{
+			"name": "/feeds/bustracker.accgov.com.dmfr.json",
+			"hash": "VnrFhnSaTrcX7hcMljnRktDbEej3tWNCyldiagJxxvQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1329
+		},
+		{
+			"name": "/feeds/buswhere.com.dmfr.json",
+			"hash": "+9Lsy5xSLjakJPhzBHS0Z8ygQYKmneXfckbfWll8k0g=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 684
+		},
+		{
+			"name": "/feeds/butlercountyrta.com.dmfr.json",
+			"hash": "J9TolV36GEDtRriDOWhelhMTiiAEc862PSWrgW18YHQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 850
+		},
+		{
+			"name": "/feeds/butlertransitauthority.com.dmfr.json",
+			"hash": "Z0QBzD2PZ0lJc9REiAyDFY2xnZZ8pNM4ceYBwea4HI4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1198
+		},
+		{
+			"name": "/feeds/c-tran.com.dmfr.json",
+			"hash": "KNZUMwB78OagmKY7E3G/yw6n2N+usR89rx3GKvK8QjU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1978
+		},
+		{
+			"name": "/feeds/cacl-guyane.fr.dmfr.json",
+			"hash": "E3q3jt5Q8Gge9yvkdSVAJBQUgLa4nzj7p5HyUBjMNQA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 442
+		},
+		{
+			"name": "/feeds/cadavl.com.dmfr.json",
+			"hash": "0Bskh8+XgwBV3Y1ypR8FG63rNI6FXNaO31hk09+TAyM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 5693
+		},
+		{
+			"name": "/feeds/caltrain.com.dmfr.json",
+			"hash": "LhOsL5BTFcCliTzwwJc7UXBCUSU6zQBw+vMS+kaqvTU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1507
+		},
+		{
+			"name": "/feeds/camtranbus.com.dmfr.json",
+			"hash": "AFWkYZKFA72Mr+YXWx/p9a5MtJJbWmO27zwU7Ypx6kA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1213
+		},
+		{
+			"name": "/feeds/capcotentin.fr.dmfr.json",
+			"hash": "NLmsRFpKKjMKF5S6h+DijdFWqEN1pylCQ4DNtWs5RjI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1675
+		},
+		{
+			"name": "/feeds/carris.pt.dmfr.json",
+			"hash": "LQsweAAi5niCYDTBjKQLfmZUtX1v3L3CY/E/0wC/isM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 889
+		},
+		{
+			"name": "/feeds/carrismetropolitana.github.com.dmfr.json",
+			"hash": "pe5ohUP8BVqM6B+dVFKOoPx4kzRiRw2QUE67aRv/m/4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1809
+		},
+		{
+			"name": "/feeds/carson.org.dmfr.json",
+			"hash": "wnVL/qW3YSEasWe1z60du/dJeBkVEAMKeeCV4Ehs0/E=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 866
+		},
+		{
+			"name": "/feeds/cartgps.com.dmfr.json",
+			"hash": "VfaU9h5CvLYZpkBSI1T4Po5edMsN4M4NJyM5RDKfhQA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1210
+		},
+		{
+			"name": "/feeds/catabus.com.dmfr.json",
+			"hash": "EJWmLP45+MlFKuizwo31VTegkxyyvgTrCTkKeWSp+gA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1323
+		},
+		{
+			"name": "/feeds/catabus.org.dmfr.json",
+			"hash": "LBE0MAgs6uVoJhAD6NsLXzctcyjTrsbpGxVyxExoDvY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1268
+		},
+		{
+			"name": "/feeds/catchacat.org.dmfr.json",
+			"hash": "oGd3I08BiyWXlJfUmf4Rs8sb5ZCxHvVw73oDu+bZz64=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1928
+		},
+		{
+			"name": "/feeds/catchamax.org.dmfr.json",
+			"hash": "gjuEHl4kknuSTrVrMbzezqfXy++Q/ry5NF64TKqyZjk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 757
+		},
+		{
+			"name": "/feeds/cats.rideralerts.com.dmfr.json",
+			"hash": "CRCq+J3szF3uh7LaYtq7Qb/hx4lCGTaF7TdDR/Eiqwk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1314
+		},
+		{
+			"name": "/feeds/ccgov.org.dmfr.json",
+			"hash": "pJPbp9ZVZQMUPUI+GUVCvQwZ3iSjv5VDkBrK7B7TYbQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1104
+		},
+		{
+			"name": "/feeds/ccrta.org.dmfr.json",
+			"hash": "sx+VVXuPcrjNqnPQIZHFPXYrEhXJ2YV4Jz5eAD60cOk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 766
+		},
+		{
+			"name": "/feeds/cdmx.gob.mx.dmfr.json",
+			"hash": "I0d1ZNFyGbD5Bv4dyGjCRBOlmXIxrBd1HMluhgt8GzY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 608
+		},
+		{
+			"name": "/feeds/cdta.org.dmfr.json",
+			"hash": "9rpJ4RvXsFeMW9ReMV8SUBWr9UvBr95wnT69cfuRiOo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 963
+		},
+		{
+			"name": "/feeds/centrevaldeloire.fr.dmfr.json",
+			"hash": "xd1440YaEAmC+5Vgdz2WR1uBv+oHKoie+I7ueqB2Ibw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1638
+		},
+		{
+			"name": "/feeds/centro.org.dmfr.json",
+			"hash": "3luP/DJ6lM3QfS16bSx0OkQyhBNvXJpL3qUqIG7IXz8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 582
+		},
+		{
+			"name": "/feeds/cerritos.us.dmfr.json",
+			"hash": "zaISg+JetbFp91W+8h08h8l5CpcL2kXvHA8GUrM/3qk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 646
+		},
+		{
+			"name": "/feeds/chatham-kent.ca.dmfr.json",
+			"hash": "0fKuKyn7QuFh7wHgOCP7MRPeoXGsuMW256e9N7ZVrhg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 647
+		},
+		{
+			"name": "/feeds/cherriots.org.dmfr.json",
+			"hash": "muiJB3krrCJU+gQapPkinQCL1/N/pP2ne4TJ448jH8M=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1010
+		},
+		{
+			"name": "/feeds/ci.galesburg.il.us.dmfr.json",
+			"hash": "muOR9RNob1RdRQugPL8UDuFz/4PkERpNYeYYhuMyQXo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 771
+		},
+		{
+			"name": "/feeds/cimmt.pt.dmfr.json",
+			"hash": "/9fiNujrd+kc79dg2yFD1vswRIQjwN5kBEJLcFmkjFo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 922
+		},
+		{
+			"name": "/feeds/cimrl.pt.dmfr.json",
+			"hash": "hVO6oJRHTGASRoFifjtjn/CVtzF7dEl6853LjJYbovA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 967
+		},
+		{
+			"name": "/feeds/citrusbocc.com.dmfr.json",
+			"hash": "W8hoQv3SP69EKk2yFA4o5Mkaw8l3AnkL7h8gZxGwcRI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1139
+		},
+		{
+			"name": "/feeds/city.aomori.aomori.jp.dmfr.json",
+			"hash": "A1Jh9wVNtcWvlIjkgNYCza3DPQWviaEgtcGYBwiEoC8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1537
+		},
+		{
+			"name": "/feeds/city.fukuoka.lg.jp.dmfr.json",
+			"hash": "7KPgPF8mdRTeBTeJ744At97Sj7DHsQWE19BxK3wRB10=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 864
+		},
+		{
+			"name": "/feeds/city.nomi.ishikawa.jp.dmfr.json",
+			"hash": "o5ChwIX0nuQPq2iW9Ra7xIP0rPdmnaF9saleIBUuJ7A=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 875
+		},
+		{
+			"name": "/feeds/citybus.kroma.asia.dmfr.json",
+			"hash": "KUjQXpcOl8dLbKoZyBHDhuhitmpGNoIysSRL+W1zKk4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 708
+		},
+		{
+			"name": "/feeds/citycommbus.com.dmfr.json",
+			"hash": "cvT9XVITMQFOMISlEKo4P9UN9yLGRDf7CNOkWZYbuZU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1154
+		},
+		{
+			"name": "/feeds/cityofalhambra.org.dmfr.json",
+			"hash": "54COFUhYFZBIBtIIexQ0ci4P4MHoZngeEDsZ/3b9YIg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 836
+		},
+		{
+			"name": "/feeds/cityofbell.org.dmfr.json",
+			"hash": "F2Ikb1MtVLhTqge3K3Cq9naelnK277IQF1/bK2ttCjI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 889
+		},
+		{
+			"name": "/feeds/cityofcarlsbadnm.com.dmfr.json",
+			"hash": "waMjZkhEUqVQ1k3RICbee+sF+RsDKBc7D20GzwYDEG8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 858
+		},
+		{
+			"name": "/feeds/cityofclarksville.com.dmfr.json",
+			"hash": "R3u6ESQ9y3ky4EOelxR8i+WQmcUvQsAjChs3OJrpxaE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 522
+		},
+		{
+			"name": "/feeds/cityofdubuque.org.dmfr.json",
+			"hash": "zMih7OfLx3CSj2bGaouV0aWQ6VfpcLggTIrHuVdszt0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 850
+		},
+		{
+			"name": "/feeds/cityofgadsden.com.dmfr.json",
+			"hash": "B5QW2kQ1DlBgPVDgAEGrSsBw6YRK8Bpg8bOfshL39FE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 643
+		},
+		{
+			"name": "/feeds/cityofglendora.org.dmfr.json",
+			"hash": "gapJ8Bi9UwKLKt8Pc1jrczkjKHGX0qnqBuKuYZmXTbU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 879
+		},
+		{
+			"name": "/feeds/cityofgp.com.dmfr.json",
+			"hash": "AVO51i0U5OBmotnRy3h4eSZD4BXVrszIbPlKW7iFvvY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 622
+		},
+		{
+			"name": "/feeds/cityofinglewood.org.dmfr.json",
+			"hash": "siGs7CrL1XSwWvyhW/pqBxYhF1Q08gZ01pcfOKAeXJQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 456
+		},
+		{
+			"name": "/feeds/cityoflompoc.com.dmfr.json",
+			"hash": "/ka7oHpwaGpwcHz1FdR/+TiAbqJkFzF8owGP2W+Jnsg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1159
+		},
+		{
+			"name": "/feeds/cityofmadison.com.dmfr.json",
+			"hash": "a+oTmXX7H3UvVZBNvcSO9qGTP/A+B2Bu9xwZIzF6vlc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2137
+		},
+		{
+			"name": "/feeds/cityofsouthgate.org.dmfr.json",
+			"hash": "SywEps/MczzRStsHXxfXGMkUKnHD+vpkSnquY3d83xc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 954
+		},
+		{
+			"name": "/feeds/cityofspartanburg.org.dmfr.json",
+			"hash": "aJ15DOQOvbQwqFwqb/rjl5P2Vw0KQY48xjQoIFTf4WE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 643
+		},
+		{
+			"name": "/feeds/cityofwinona.com.dmfr.json",
+			"hash": "N8p3XVh3waNyikP0I+7kw4fSljOxWXYD/2HRnWyOG4w=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 798
+		},
+		{
+			"name": "/feeds/citypa.ca.dmfr.json",
+			"hash": "iXAU8bQp8iTQ3CB2wmVHEnySSRbE+YJgjbUAVSAePfs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1239
+		},
+		{
+			"name": "/feeds/citywindsor.ca.dmfr.json",
+			"hash": "HPTl2xsIVwSPsZ+HnHrTwShfznv3OStORO+kO43uZlk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1066
+		},
+		{
+			"name": "/feeds/cleanairexpress.com.dmfr.json",
+			"hash": "2ujUNDsZQJayG/x8Md0T+N2DNuLaoA+kazn+GDO9v18=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1074
+		},
+		{
+			"name": "/feeds/clk.rideralerts.com.dmfr.json",
+			"hash": "kaX0r2jpp7PqTn0N/3mRXC6ohMz1LvHn5Twe4SIU98U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1384
+		},
+		{
+			"name": "/feeds/co.fairbanks.ak.us.dmfr.json",
+			"hash": "DEnYS8B78qgs+xWsFlWvk5Aygr7YAoWWsi86jMrt1vo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 760
+		},
+		{
+			"name": "/feeds/coachusa.com.dmfr.json",
+			"hash": "J83GoFRbbOuPGczCuD6/kI6Qg0mR0drIndIf1jkqabc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1802
+		},
+		{
+			"name": "/feeds/coastbus.org.dmfr.json",
+			"hash": "7W+7HdekzIuIVcHIYFYEqRaiUfv0ES1LUoxg4x/ocoY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 643
+		},
+		{
+			"name": "/feeds/coasttransit.com.dmfr.json",
+			"hash": "QafNqGRHg3EvA5CJYjHijH2uZSmHUr6eoAhx4vvwifM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 713
+		},
+		{
+			"name": "/feeds/codeforkobe.github.io.dmfr.json",
+			"hash": "j06fQzFIXTmPajI3pWYE84BLqv3hCQ5wdrw6fF+hHqo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 753
+		},
+		{
+			"name": "/feeds/coloradosprings.gov.dmfr.json",
+			"hash": "Gk8E3QmudwtH+TiYoXqE/LXpS2hRuRA2Am/FDa3TUqc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1037
+		},
+		{
+			"name": "/feeds/coltsbus.com.dmfr.json",
+			"hash": "5Ef7a7eqnApOalfkYIGQThxZV5HF5swpcGoXwlqyoxY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1195
+		},
+		{
+			"name": "/feeds/columbusindianatransit.com.dmfr.json",
+			"hash": "Q1IRZqPD3WAP02S7FGIlQCD+lcS+4R6H2CthowYUiT8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1330
+		},
+		{
+			"name": "/feeds/comboiosdeportugal.pt.dmfr.json",
+			"hash": "vmk29aIXByKvON41vU1z6xeV+PzLX9dopwIVD0OfUVw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 842
+		},
+		{
+			"name": "/feeds/communitytransit.org.dmfr.json",
+			"hash": "uOUqIBPPoG7KWFTfNIJN3KFf2FGXsjWUn72ZDdl7Awk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1718
+		},
+		{
+			"name": "/feeds/comune.palermo.it.dmfr.json",
+			"hash": "8KCsdOVtLs9SzauF4bfx0BN95QWW9V/fn2RMlkzndnA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 809
+		},
+		{
+			"name": "/feeds/connect.ridetherapid.org.dmfr.json",
+			"hash": "F0aiXSC1lrbpkzuNwihsoYB3vP3I6j57wIO2qH0ZswQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1340
+		},
+		{
+			"name": "/feeds/connect-transit.com.dmfr.json",
+			"hash": "MahW/4MGlO3XpOfALCnWqsIDOhaJwUi1NUA/CNMT3ng=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1490
+		},
+		{
+			"name": "/feeds/connexionz.net.dmfr.json",
+			"hash": "DRgtBzBE6cTwqlAJOUxP34kRtjPFLE6YWR8x3dqAl8s=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 9972
+		},
+		{
+			"name": "/feeds/content.mankatomn.gov.dmfr.json",
+			"hash": "5wYNjzVo/DKx2hJNseuYtsqqfgmFO4q9YrbxLPIAIY0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 525
+		},
+		{
+			"name": "/feeds/contenu.sto.ca.dmfr.json",
+			"hash": "pwqCcDp+1n/7e4fUZxXu6biF/3Slz4fx2jx0DIJ2HSY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1141
+		},
+		{
+			"name": "/feeds/cordoba.gob.ar.dmfr.json",
+			"hash": "BJfJxyM12y436H2oRoNCA/s4sunm+LAjELNB7T8oZ2k=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 677
+		},
+		{
+			"name": "/feeds/corporate.sunrail.com.dmfr.json",
+			"hash": "lMg9H8/gPqcm23Mi7bl6NyxHph/Pq+mpd6VPlvGtYJ8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1038
+		},
+		{
+			"name": "/feeds/corvallistransit.com.dmfr.json",
+			"hash": "ou2ykE5slSrO6nY+IVcA58QOXJIpV/MkZ3uT/Z9bKWU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2973
+		},
+		{
+			"name": "/feeds/cota.com.dmfr.json",
+			"hash": "KobedG1qINOe85wPXdHihseEHw6kVT8PJTk1+rHvcqU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1572
+		},
+		{
+			"name": "/feeds/cotralspa.it.dmfr.json",
+			"hash": "tOklJTex9hVlrcBlYE2/sJBJt4EoIMbNt3/vgNksZyM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 507
+		},
+		{
+			"name": "/feeds/ctmcagliari.it.dmfr.json",
+			"hash": "QfJvUm0yEmFlStty10f4XmRs/s8g0I5FD8usrFv+uKQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 783
+		},
+		{
+			"name": "/feeds/ctpi.it.dmfr.json",
+			"hash": "9dwrIXsqccW6iz5UyLnLH8zl093/UADR+wcYeUzkv8I=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1051
+		},
+		{
+			"name": "/feeds/cttransit.com.dmfr.json",
+			"hash": "XH82pOfubSwNki97AYBEUzBse1rRMdeGPZr05adP3qI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3988
+		},
+		{
+			"name": "/feeds/culvercity.org.dmfr.json",
+			"hash": "1F5ImfcrznWOtdtvVciGPW/tHfhb9yvoEOJQb/EZb6o=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1693
+		},
+		{
+			"name": "/feeds/cvtdbus.org.dmfr.json",
+			"hash": "woExig3D8l1IXS8rwg45BK05uy4Cx8g+W11mdZYBO3M=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1407
+		},
+		{
+			"name": "/feeds/cyride.net.dmfr.json",
+			"hash": "hILl5InSy9g/BS37MSOKIuQcoLVFMuUoVN7P/z+PVCg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 743
+		},
+		{
+			"name": "/feeds/dados.pbh.gov.br.dmfr.json",
+			"hash": "GUXtR5uoLAclWsYq9yN/40JDHydCekLpNVbPHMjV3/s=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1938
+		},
+		{
+			"name": "/feeds/dadosabertos.cascais.pt.dmfr.json",
+			"hash": "5Xo6Ny5f0bBQKaK3dNV8IjtkMmAGVONxYDQLglcUH5g=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1142
+		},
+		{
+			"name": "/feeds/dadosabertos2.rio.rj.gov.br.dmfr.json",
+			"hash": "u3EALJivnGb4rf0Q1GvBUtNHmhCUys57N+N9ZYqMZAQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 768
+		},
+		{
+			"name": "/feeds/dart.org.dmfr.json",
+			"hash": "KER+WjV2oJGPfVbGHbisCFG4JFl7RQpAURrO4/MdDIM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 806
+		},
+		{
+			"name": "/feeds/dartfirststate.com.dmfr.json",
+			"hash": "PVxKdqjkq/QCtVDxTeE8j/rWjQHO9Niol5Ika88lVrw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 821
+		},
+		{
+			"name": "/feeds/dashbus.com.dmfr.json",
+			"hash": "I8x4JEEkReHDsVgJckFfloYZ5sl5wpDmD6qQDTaOq7Y=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1627
+		},
+		{
+			"name": "/feeds/data.agglo-royan.fr.dmfr.json",
+			"hash": "o7m0q3okezGlsZxBt/4CYm/UrMWILXEePE0W1GYl2BA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1125
+		},
+		{
+			"name": "/feeds/data.bordeaux-metropole.fr.dmfr.json",
+			"hash": "k9JIraySi8+6+fuBF97LVj/t9yvZ+2XQATXSuHCZW+c=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1644
+		},
+		{
+			"name": "/feeds/data.brno.cz.dmfr.json",
+			"hash": "TACiTK3/5wql127NK+SSY0NWStSpL1rA0OYcaDOoPHU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 927
+		},
+		{
+			"name": "/feeds/data.buenosaires.gob.ar.dmfr.json",
+			"hash": "6IS7De+u77A2YhemLy75wGux7mcTTaE0qguo7PhmH18=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1456
+		},
+		{
+			"name": "/feeds/data.cabq.gov.dmfr.json",
+			"hash": "GtLNdVc4B/CbR/00eNyNwydWpxS828/W9ZhXfwmaTIM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1021
+		},
+		{
+			"name": "/feeds/data.calgary.ca.dmfr.json",
+			"hash": "WX2gwiNg6CqW07Y9w5Rc3DjbfXGXfrz/vK6PDHgZ2/g=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1615
+		},
+		{
+			"name": "/feeds/data.detroitmi.gov.dmfr.json",
+			"hash": "kUNEbz3lyx+SwTE5PWZrfWQzYNh4NFhCwDNHt2919tk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 977
+		},
+		{
+			"name": "/feeds/data.foli.fi.dmfr.json",
+			"hash": "iAEa+x/EAP1K6nlTbGfTXOwcl60nxR9TNbUSkmMdNVg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2200
+		},
+		{
+			"name": "/feeds/data.gouv.fr.dmfr.json",
+			"hash": "qaWUSN8+0SH2PwhFXjK6EpWSb/Dp4AHtf6OOZIvRPsE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 24403
+		},
+		{
+			"name": "/feeds/data.gov.hk.dmfr.json",
+			"hash": "u4tYZg84ZO8ghAPb3ZFxLWYYn2JOBl7eTVvcRauRqLg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 612
+		},
+		{
+			"name": "/feeds/data.gov.my.dmfr.json",
+			"hash": "idejUzasFaTYGHz80R+LVkOHE7l0zfh4FqAmxW6KDu4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 6539
+		},
+		{
+			"name": "/feeds/data.gov.rs.dmfr.json",
+			"hash": "hyeZ3V+VFMD8ndIDmePO3BEM7jjgiv48DWY3gFjsA8c=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2579
+		},
+		{
+			"name": "/feeds/data.idelis.fr.dmfr.json",
+			"hash": "DFM/cZAKcIXRpkmX9NJgvQaVcH/tPlrTKiw2iT+EOxw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1278
+		},
+		{
+			"name": "/feeds/data.itsfactory.fi.dmfr.json",
+			"hash": "UspTf0hQE1UOBgUmP/zcGgS1eGVHLtFXVYgOQa0Ofkc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 886
+		},
+		{
+			"name": "/feeds/data.lpp.si.dmfr.json",
+			"hash": "FNF3sXzuTHfpNtAwDsX0U1P3i44alp1lNw/QYxITE58=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 668
+		},
+		{
+			"name": "/feeds/data.metropoletpm.fr.dmfr.json",
+			"hash": "xgQkLBpiR1uYJmmz3kV46/3u7qosBCcbIuFjr6YiD3c=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 832
+		},
+		{
+			"name": "/feeds/data.montpellier3m.fr.dmfr.json",
+			"hash": "5tRhniC3/4vtFg8g9a6ICfsCxPG/wRVPYiJT9La6Jns=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 974
+		},
+		{
+			"name": "/feeds/data.nantesmetropole.fr.dmfr.json",
+			"hash": "JeuiA5HiBU9ftdv1nPLeXtTMB90CZhdmiH///S7m9BM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1051
+		},
+		{
+			"name": "/feeds/data.oebb.at.dmfr.json",
+			"hash": "xbAVvrCUfLT7KGiB5oBucyVFA6NKHR2Ysi4ayD7x4eM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 532
+		},
+		{
+			"name": "/feeds/data.omnimodal.io.dmfr.json",
+			"hash": "7xG9XoYh0CEpkU+oABFsfCg+bPSWovR05ZKeXESIfXI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 745
+		},
+		{
+			"name": "/feeds/data.pid.cz.dmfr.json",
+			"hash": "1mUWhX2TDBRtuH6emxqrIl4swUz5JG4U6dZquvPH3As=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 863
+		},
+		{
+			"name": "/feeds/data.ptv.vic.gov.au.dmfr.json",
+			"hash": "J6tfl7ehTx0Z1UaXDKWzdceanK3p9NRE7FdESe5lEwE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 8161
+		},
+		{
+			"name": "/feeds/data.renfe.com.dmfr.json",
+			"hash": "Lrz3gXCk5xb3KzM3rgUYjngslbWUpiMbxOTfU+2cDsA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1213
+		},
+		{
+			"name": "/feeds/data.smtd.org.dmfr.json",
+			"hash": "JhKhZ3ANn1Fe1kcpcraq6DedVLMBeOrd622FKtrJ1ok=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1103
+		},
+		{
+			"name": "/feeds/data.texas.gov.dmfr.json",
+			"hash": "aB7ucNu7uE/cwAeNeWkEQxRXEllObVfHvIRfBGK/xKI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1363
+		},
+		{
+			"name": "/feeds/data.toulouse-metropole.fr.dmfr.json",
+			"hash": "3zCPofUP+4yqDHwRG/HJ5yRwFwM3DFTyYMc9EFofZS4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1000
+		},
+		{
+			"name": "/feeds/datagrandest.fr.dmfr.json",
+			"hash": "ToRB1KdVwpAA8Zq7RNoqgBTBEWWM6qQje6PVkX5HuZ4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 4695
+		},
+		{
+			"name": "/feeds/datahub.io.dmfr.json",
+			"hash": "Mm1orDm6i/Xb8QAeXC24xl5Ta5T5bv7As6apnBYFNqE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 4792
+		},
+		{
+			"name": "/feeds/datapoa.com.br.dmfr.json",
+			"hash": "IFI6H86r3PAv9Y1ztU9ktnbA+7LCD0A+8D32Qpz8r1A=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1164
+		},
+		{
+			"name": "/feeds/datasud.fr.dmfr.json",
+			"hash": "A3PtdWRvsQJHrUDoXUBAWvTAzGhfRFoXPmDT+la+oIQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 857
+		},
+		{
+			"name": "/feeds/datatools-nysdot.dmfr.json",
+			"hash": "iZgUHgjreIjI4std6kZ7Px2t7f0fPdLbXSSq7DC0fb0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 38557
+		},
+		{
+			"name": "/feeds/daten.transparenz.hamburg.de.dmfr.json",
+			"hash": "t6VaIGPk3Vu340fBLleNdQMKUIK7UHFxHlcYytvd10Y=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2152
+		},
+		{
+			"name": "/feeds/dati.comune.lecce.it.dmfr.json",
+			"hash": "cswQj2nIeAMOl5YPNRSmjYX7b+JJTdeaqxF0uPThl6I=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 997
+		},
+		{
+			"name": "/feeds/dati.comune.matera.it.dmfr.json",
+			"hash": "9Bl2JBiycwCGaFtbBVT7axuwPU1MNb3p9sAbpydcZHo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 800
+		},
+		{
+			"name": "/feeds/dati.lombardia.it.dmfr.json",
+			"hash": "vIlyB/XXm/l7Z5EGjbYto6EozdxA47IomdlByVPqUm8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 827
+		},
+		{
+			"name": "/feeds/dati.piemonte.it.dmfr.json",
+			"hash": "yvWmPJ6U3wbklkSKs2wr89IYy+aDfoEuu18vAqDbq1E=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 23380
+		},
+		{
+			"name": "/feeds/dati.toscana.it.dmfr.json",
+			"hash": "GDeLKkL3My6l0crxy5eyB7u+4PZ5HwJ6UKD7hkxUuOE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 39878
+		},
+		{
+			"name": "/feeds/datos.mapanica.net.dmfr.json",
+			"hash": "ykydYn7tv6L5CplZ/Yxt8PpkxcW50GJ6Pk4Z/IeFxdg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2817
+		},
+		{
+			"name": "/feeds/daytrip.com.dmfr.json",
+			"hash": "omvp1bBkSiVctc6fV/vo+QQKVQyhbqo+fD9Ken94siI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1320
+		},
+		{
+			"name": "/feeds/dccirculator.com.dmfr.json",
+			"hash": "9uSxiq8XC5sWhYqVj8nQAbfPWw84MSyH+9DPdsqmXpg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2143
+		},
+		{
+			"name": "/feeds/dcridestracker.com.dmfr.json",
+			"hash": "1J/IYd0LbVyvLcS03NpTe4/UpEpyJ/hZRGpjE0nX+1Y=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1165
+		},
+		{
+			"name": "/feeds/delijn.be.dmfr.json",
+			"hash": "5Qv+XNvt9GCS9dw+5p8f28VjMnIJ6P9gty2i3HSJ8AM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1567
+		},
+		{
+			"name": "/feeds/dev.hsl.fi.dmfr.json",
+			"hash": "5wzGRPjRMxpdwDgZI+bX65jMYx8/BfCJC+114Oxhr00=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 9032
+		},
+		{
+			"name": "/feeds/developer.cumtd.com.dmfr.json",
+			"hash": "za68i5nY+2TWR5xDb4qCEbiG/ExjJcEANEydookLK80=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 884
+		},
+		{
+			"name": "/feeds/developer.trimet.org.dmfr.json",
+			"hash": "kCnUjJys82j/CNTt2W6mBNRUgSgF8CgRqn9/8xr/TqM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2402
+		},
+		{
+			"name": "/feeds/developers.cata.org.dmfr.json",
+			"hash": "7xRem6MOst+9cCmbY/QuEntCw41Ze2CkFgnW5GrYJSY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1643
+		},
+		{
+			"name": "/feeds/dft.gov.uk.dmfr.json",
+			"hash": "0gQ6OqUPHdiCP4N63zW1okY+jtB5iQ/GWsh5GkrfcZo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 712
+		},
+		{
+			"name": "/feeds/dipl.nt.gov.au.dmfr.json",
+			"hash": "BeDO2jbEN8llACn+bkCoM1QI+UFeACzBsj7oxydeHnA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 854
+		},
+		{
+			"name": "/feeds/dot.nm.gov.dmfr.json",
+			"hash": "qauwkpLSytE0GjNxbh10c1k4P5L9Qcg20h87Dw/Bg4M=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1248
+		},
+		{
+			"name": "/feeds/download.vrsinfo.de.dmfr.json",
+			"hash": "BDl5vpiN5dGQov7/CszktNnG8Fxa61WXwwPiDPdRYy4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 10585
+		},
+		{
+			"name": "/feeds/downtownny.com.dmfr.json",
+			"hash": "pCY+IrEAqmdfc2OZLhDLfDEH0FibrhY+FP12ICVHAd4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1224
+		},
+		{
+			"name": "/feeds/dpmlj.cz.dmfr.json",
+			"hash": "orNBjZtpssFFA4+ZLtrRlrnoDDOqDSunCDpR/CJjwBE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 665
+		},
+		{
+			"name": "/feeds/dpmo.cz.dmfr.json",
+			"hash": "Zvbw+FuN0Xm5cZGz29BirFA2t+J2Joc+JJY+KFQHDeE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 700
+		},
+		{
+			"name": "/feeds/drummondville.ca.dmfr.json",
+			"hash": "iSyn0OuUvd+S2K4A+obnO/zicSXwsL9zdFTVCeJ5O3c=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 605
+		},
+		{
+			"name": "/feeds/dtpm.cl.dmfr.json",
+			"hash": "YqoVoLV7mAjvlehzGAN87MowEGPfFOVMxpEt6081Il8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 785
+		},
+		{
+			"name": "/feeds/duluthtransit.com.dmfr.json",
+			"hash": "SHPALdD1t6N1YWWiYlWRrTUyx0tqREP/mwRHuInSWj4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1464
+		},
+		{
+			"name": "/feeds/durangogov.org.dmfr.json",
+			"hash": "7ree7QTkVa7216WIVYH1u/fIq3MnzDcmAV++OUenzCM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 756
+		},
+		{
+			"name": "/feeds/durham.ca.dmfr.json",
+			"hash": "gZvtbmbujYh50KdWX5dvW3C9o+iFBLXQ1+0QAVNHCYE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1436
+		},
+		{
+			"name": "/feeds/eaglecounty.us.dmfr.json",
+			"hash": "lmHtsKvSk/Y76o0tp+80OsmoT+K/4UXsFwJ9IIUOVHs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 859
+		},
+		{
+			"name": "/feeds/edmonton.ca.dmfr.json",
+			"hash": "QVCFoWQf8ab/96AyBLaq+ijy4F58pnk+cQu5cmRqsXE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2283
+		},
+		{
+			"name": "/feeds/emap.mesacounty.us.dmfr.json",
+			"hash": "Tr+XYosHWLfPn3Fyula2It3ayC5PHYpNPpanRRKNrjk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 770
+		},
+		{
+			"name": "/feeds/embarkok.com.dmfr.json",
+			"hash": "VoSJ2J18qCumzACnqMRY6RMn4KnLAo0b2+7oPvMzht0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1927
+		},
+		{
+			"name": "/feeds/enroute.mobi.dmfr.json",
+			"hash": "G74F+ZxfuxrajacVNedIMcUp4WIzHFvndQDXCRlYOmE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2232
+		},
+		{
+			"name": "/feeds/enture.org.dmfr.json",
+			"hash": "qaZVGxMPeo5pN5kOtse74xfqmLnWczU65d4DjFOrdUA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 755
+		},
+		{
+			"name": "/feeds/etaspot.net.dmfr.json",
+			"hash": "PIgJ75AeV4aeLiYSyEYVG2nezgyPHUAuq18f/oLYXdI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 6784
+		},
+		{
+			"name": "/feeds/excellance.fr.dmfr.json",
+			"hash": "RwHoWrp23rTjq5auVbp/jgYBdKsCO9o+fn88sZ+r9hg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 637
+		},
+		{
+			"name": "/feeds/exo.quebec.dmfr.json",
+			"hash": "69zbFqXS1ucAe462pXDPto3uxYCiDoS6+x1ruhGjjZo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 18546
+		},
+		{
+			"name": "/feeds/factbus.com.dmfr.json",
+			"hash": "4JKZLxCtuzFFR16BDC4A/Zqceat+/wZf7BpgejXY6IA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1306
+		},
+		{
+			"name": "/feeds/fairfaxcounty.gov.dmfr.json",
+			"hash": "95TeUi5xxmgMruyPU3t9izup4RbR85EGRNJ5mNWkOfc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1496
+		},
+		{
+			"name": "/feeds/ferrovienordbarese.it.dmfr.json",
+			"hash": "3MrpFfCpBW1q6JgabiM2l3JjsnTJ/arAlvtztULhfjc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 799
+		},
+		{
+			"name": "/feeds/fertagus.pt.dmfr.json",
+			"hash": "35TqFY6hlCUA3NdgAOmm1sbsdvQycUMDX18zPGV+eXI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 842
+		},
+		{
+			"name": "/feeds/fgc.cat.dmfr.json",
+			"hash": "734XXAKD9cB1vGBQZK4sliNFV6Gtju40TSR8+mwXk9E=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 756
+		},
+		{
+			"name": "/feeds/files.opendatalapalma.es.dmfr.json",
+			"hash": "a+u8lUBSHq3Quhx9b7JxztmV87Oc9E83rTaTpczGl20=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 804
+		},
+		{
+			"name": "/feeds/findmycatbus.com.dmfr.json",
+			"hash": "dbs9SddwP8lAwkNvgQ9UTzcHefGnvzL3HuB7JLY8pM8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1348
+		},
+		{
+			"name": "/feeds/flix.tech.dmfr.json",
+			"hash": "KHN6x+UJ63UQet7rOlwL31S3XQ/m0j4ZK7WzNJTaqH0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1858
+		},
+		{
+			"name": "/feeds/flylax.com.dmfr.json",
+			"hash": "5fdIJLi4S1WuxtEuckZ0p/Oz1I+T09eteA8n4/waMC4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 422
+		},
+		{
+			"name": "/feeds/foothilltransit.org.dmfr.json",
+			"hash": "sTohq7XrbzElxsp3NkfYV2v0oCHpmWVvQtIB7W+auNY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1812
+		},
+		{
+			"name": "/feeds/frederickcountymd.gov.dmfr.json",
+			"hash": "qdnJ8+v5Lmxq3oDL/2TeZUiHCnwGWuM0yf5OD9gZAmY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 980
+		},
+		{
+			"name": "/feeds/fredericksburgva.gov.dmfr.json",
+			"hash": "O6hxrDsXn6DYVmjMrUR6unx5qHO6/V9kGbRnwkpP7IE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 902
+		},
+		{
+			"name": "/feeds/fredericton.tmix.se.dmfr.json",
+			"hash": "uZdYCU0UNLLOnvBO8jeUT8jFvAoBwNKI9Dj+jBuIWTo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 707
+		},
+		{
+			"name": "/feeds/freedom.rideralerts.com.dmfr.json",
+			"hash": "Zv6zo9oQ0N/D6+HdFLAuYl14yR/ox5WUXVBTNwHXYa8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1280
+		},
+		{
+			"name": "/feeds/frenchbrothers.co.uk.dmfr.json",
+			"hash": "4opnBWXnMiEQ8fxyYvziMOAEXKecXpY7apd55tvTksQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 792
+		},
+		{
+			"name": "/feeds/fresno.gov.dmfr.json",
+			"hash": "lPUbzEAsifWMcVTSZWFYy/IeyhCvXBfNdA1FT4QE1k4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1370
+		},
+		{
+			"name": "/feeds/gdynia.pl.dmfr.json",
+			"hash": "NUZ1gx6/uRoqKkwO60NzIpFBFVVWaQYdqEMD0GBa5MU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 557
+		},
+		{
+			"name": "/feeds/geodata.gov.gr.dmfr.json",
+			"hash": "csrm6OuUzcIk4xFkeb/vQbzFQehCO3Ao+pIjWSU02Vg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 983
+		},
+		{
+			"name": "/feeds/getbus.org.dmfr.json",
+			"hash": "S982RJDcVMivVQorc9gjLZZtEf1r4bWMrBrgQ2sPqwA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 900
+		},
+		{
+			"name": "/feeds/gfgis.com.dmfr.json",
+			"hash": "jT7e/8ySKCULMLJRNGx/Fra143H9103NAkspOI6sAbo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1149
+		},
+		{
+			"name": "/feeds/gioialab.it.dmfr.json",
+			"hash": "6ZDFzlyhLKUHwQ4+JJJocz7cCN5YLA459FeoT3o+i68=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1514
+		},
+		{
+			"name": "/feeds/git.digitaltransport4africa.org.dmfr.json",
+			"hash": "Iz05fH824CzHyBmVEpmqGIs8f4kswfZWqwxjtlAlZcA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 4318
+		},
+		{
+			"name": "/feeds/github.com.dmfr.json",
+			"hash": "J9johxNhY4SWSUfwNCWJRELwr6Y5LrOQ92jcrlRJZDI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 9749
+		},
+		{
+			"name": "/feeds/glendaleca.gov.dmfr.json",
+			"hash": "ZqazaO5aO9Cbz6m74cvW6Pyp2bG9S02g3KpFs34FPCE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 952
+		},
+		{
+			"name": "/feeds/glenntransitservice.com.dmfr.json",
+			"hash": "uw+lk1MEoEJETb0dVUbDdUwHIDLP69cxeTjPl5g0EcE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 920
+		},
+		{
+			"name": "/feeds/go-metro.com.dmfr.json",
+			"hash": "M09d0H4IW/ERCLCVNGyWxi4+gXyfjEJfqcYcqdiWv/M=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1889
+		},
+		{
+			"name": "/feeds/go-rts.com.dmfr.json",
+			"hash": "Ar2QuY7RLPptrz60jse/6sMRiDbDLNoP5VgpYl/dbHQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1296
+		},
+		{
+			"name": "/feeds/go-sts.com.dmfr.json",
+			"hash": "jkOBv8S6wwNCx64qM6CK+mK4CeV2Dm0y8aFdI2WyOgU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1200
+		},
+		{
+			"name": "/feeds/gobesttransit.com.dmfr.json",
+			"hash": "iRO9vJfTQKWY5MnDdA2IVF+1Uslsdf+Q1gPtq5gGkao=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1369
+		},
+		{
+			"name": "/feeds/gobrightline.com.dmfr.json",
+			"hash": "TvEVEIt6p+0OD0PgYwsEGkSLz+GO/WXH0V8xagKQwv4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1121
+		},
+		{
+			"name": "/feeds/gobroomecounty.com.dmfr.json",
+			"hash": "5ayzYA/xnZgNwvuLTdgHB4etMxpxPfOpJ3YM+YwTafs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1809
+		},
+		{
+			"name": "/feeds/gocarta.org.dmfr.json",
+			"hash": "uwhW8lsZ2Ruda8CHpUoIeen5vuqBFhumXeU+X1xsl1o=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1170
+		},
+		{
+			"name": "/feeds/gocary.org.dmfr.json",
+			"hash": "Yt9k72mUoe5mv2bqxLMKEgb84iJHZZIx2+5syp1o67c=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1676
+		},
+		{
+			"name": "/feeds/gocitybus.com.dmfr.json",
+			"hash": "KIgTtmt1Hb85dUOnRG01IQBHB91Yp5oT93JbRhKq9cw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1614
+		},
+		{
+			"name": "/feeds/godurham.rideralerts.com.dmfr.json",
+			"hash": "pCbi0TnV7W3bPMLkskRCoo8h4WsX/dK7Ev6HyTXfigQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1839
+		},
+		{
+			"name": "/feeds/goecrider.com.dmfr.json",
+			"hash": "l/iLKnjdxi0xsH+KZxNP6TB8QtWpl7jJ7Z/574Dbbmo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1466
+		},
+		{
+			"name": "/feeds/gohart.org.dmfr.json",
+			"hash": "TsGmwbonC3sILN/j6ergUZcvU4cwyssonTwmpH+IhH8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1239
+		},
+		{
+			"name": "/feeds/gohrt.com.dmfr.json",
+			"hash": "a/KrNjRb56zGiGb+J7iFKD22l4qe8LRzgdO/SGno9zg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1272
+		},
+		{
+			"name": "/feeds/goldcoasttransit.org.dmfr.json",
+			"hash": "uZCpaPP7KS1I5WCZJk2nHwQCr4e3HTIXtsBZZ64xArA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 745
+		},
+		{
+			"name": "/feeds/golineirt.com.dmfr.json",
+			"hash": "y2QRjGOqRH4GCgjmL0Beej579UrgXORdl3rSAnX95wc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 590
+		},
+		{
+			"name": "/feeds/golynx.com.dmfr.json",
+			"hash": "RP3TnLdyx39Y3ZQfn5X1Htl1LIBQO9giuuvXTIPRCX8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1818
+		},
+		{
+			"name": "/feeds/gomcta.com.dmfr.json",
+			"hash": "QvvyXTYGC4VttsuMJI/ZW2JEoZ6nSyTQAVllqBSZ6n8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1220
+		},
+		{
+			"name": "/feeds/gonctd.com.dmfr.json",
+			"hash": "VwTYQSOombI7vLRPu/bg4GdSsRHCTac4YJ7xFqYEL5o=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1218
+		},
+		{
+			"name": "/feeds/goraleigh.org.dmfr.json",
+			"hash": "GCmjGbYw0y1lUdYPbIKPBi2zKR3JldwK+9GU+FYKa3k=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1731
+		},
+		{
+			"name": "/feeds/gotransit.com.dmfr.json",
+			"hash": "DVqHnBman4qMjI7bJpN+JrxVi1VwWx+kPn/eHHL5ow8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2658
+		},
+		{
+			"name": "/feeds/gotriangle.org.dmfr.json",
+			"hash": "FpHkFNNjf5/rC9Hsfv0YLwPrHJcDDFZb7uJAb+aaJ2U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1852
+		},
+		{
+			"name": "/feeds/govcbus.com.dmfr.json",
+			"hash": "17jpj9cuWKPekjDMtBpqqx6J7cKFeeKRzTy7Y1zm0xY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1715
+		},
+		{
+			"name": "/feeds/gowata.org.dmfr.json",
+			"hash": "SlgTJi40wi6lvcUz3s52NjnZliaFocPIV739w65xMdo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 841
+		},
+		{
+			"name": "/feeds/gps.sncft.com.tn.dmfr.json",
+			"hash": "dKUI4I8nixhhIgcDfrZkpzGVnqyp9q5GGnrOxz38rfM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1328
+		},
+		{
+			"name": "/feeds/grandlyon.com.dmfr.json",
+			"hash": "oe+nfB8/NNLYm11pu/HEzZYsvp6OCz17wvQZfJrO/z8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 893
+		},
+		{
+			"name": "/feeds/grandpoitiers.fr.dmfr.json",
+			"hash": "PUmZ4rCbwIRsOkVr+wtDRFryPFNYuh4x3m7pcLrRQEU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 566
+		},
+		{
+			"name": "/feeds/greatersudbury.ca.dmfr.json",
+			"hash": "CEDdZw7XAGF10kn2CHQRzgTzyPzmWQOQLx+noDe7ZZI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1360
+		},
+		{
+			"name": "/feeds/gt.bcta.com.dmfr.json",
+			"hash": "pFWQx1KScsTrqk9muUzyobkZAL5sXTDhb7aPniWVixM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 743
+		},
+		{
+			"name": "/feeds/gtfs.beanshuttle.com.dmfr.json",
+			"hash": "yg+jpP/GPo6hWU6i0BeOeP6YLkjbb92hzsCHFE9Vxsw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 497
+		},
+		{
+			"name": "/feeds/gtfs.bigbluebus.com.dmfr.json",
+			"hash": "LAnuF2ygXwx0Q6ecqrPSa+y2QEXCLFOJni1//daqh04=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1711
+		},
+		{
+			"name": "/feeds/gtfs.calitp.org.dmfr.json",
+			"hash": "jhxHU33Vg6S/8sAH36hOQkBRT+7faHsiwEBZdG4b6RY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 9465
+		},
+		{
+			"name": "/feeds/gtfs.de.dmfr.json",
+			"hash": "EgIJN5tPQ4NGL47Ye3kM/LxKMrCyoTlOffUWWPGPd98=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1403
+		},
+		{
+			"name": "/feeds/gtfs.gpmmom.ca.dmfr.json",
+			"hash": "KpsvbMF2xcoLpBfILDdBLYOMadd1XzmTBDxpBUqYaL0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 891
+		},
+		{
+			"name": "/feeds/gtfs.halifax.ca.dmfr.json",
+			"hash": "IkM3jQehLy0tyr1PSZB+gTXCjGndVWNMryJxDLZh2b4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1435
+		},
+		{
+			"name": "/feeds/gtfs.irail.be.dmfr.json",
+			"hash": "oh6iiwywXIpPHZ+Z8/Jp5HkiNkvzCc8LBuqU9aSGHKs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3015
+		},
+		{
+			"name": "/feeds/gtfs.mot.gov.il.dmfr.json",
+			"hash": "kkSxp1wG0hpzc9qt1ZDXqJ/jlSusl7GRnBxfhZ9Jlgs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 717
+		},
+		{
+			"name": "/feeds/gtfs.muni.org.dmfr.json",
+			"hash": "aO/ocIMzAzSriiltu6BvWD7I96rduFHGgBvd9PZ4ux0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1246
+		},
+		{
+			"name": "/feeds/gtfs.ovapi.nl.dmfr.json",
+			"hash": "K47Id+PcmwqZ45BEKYUia4JkGtmD+tbLoIuEh8p0o9A=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 292
+		},
+		{
+			"name": "/feeds/gtfs.pyrfekt.com.dmfr.json",
+			"hash": "MZdLZu2GZ0+k6QR/tfriFNsSKBT7/np3H/4ebLqVWjo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1601
+		},
+		{
+			"name": "/feeds/gtfs.remix.com.dmfr.json",
+			"hash": "hsCOKozGtpaOMtKSs4yIoQGk3tI8TuT1I7p72mkkdDQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 5320
+		},
+		{
+			"name": "/feeds/gtfs.swu.de.dmfr.json",
+			"hash": "ZyvBOzawKWj34dhma2Z9zu9PLNrnFRsaevgCrchl9To=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 697
+		},
+		{
+			"name": "/feeds/gtfs.transitportal.org.dmfr.json",
+			"hash": "N9D7aBqYpusyEbmHp3cwcVQrzHz2OOCMeGYwcOvXvCw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 15711
+		},
+		{
+			"name": "/feeds/gtfs.winnipegtransit.com.dmfr.json",
+			"hash": "m02FkiXHbeEeRJMFPailo3OKU7DMkeI2GtYYPmeut1s=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 518
+		},
+		{
+			"name": "/feeds/gtfs-rt.codeforanchorage.org.dmfr.json",
+			"hash": "Uyr7LtLQkQUKOA769sWOMr5zidvrcAPGRR+2dBSH4p4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 331
+		},
+		{
+			"name": "/feeds/gtt.to.it.dmfr.json",
+			"hash": "MVF5/rTCE45zE1pUa6T+ZFj8h9lzQUvyWrc0cNJb9OE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2682
+		},
+		{
+			"name": "/feeds/guaguas.com.dmfr.json",
+			"hash": "tlmiQ89NReC1z7hMf7yPzOXuWZyKzgGbTGTAehyz224=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 635
+		},
+		{
+			"name": "/feeds/guelph.ca.dmfr.json",
+			"hash": "s9GKBc5sAw+4aQYaJnvl3JRRNGCmZwEgC+Q0kYtv30Y=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1357
+		},
+		{
+			"name": "/feeds/gwinnettcounty.com.dmfr.json",
+			"hash": "MmYqdPD7xr9TXoYEos1I/Qgt3rFJIvBrJxIOFL0at0o=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1506
+		},
+		{
+			"name": "/feeds/hamilton.ca.dmfr.json",
+			"hash": "2o7yGaeer5L6if+iwgp3VF+jeLZwAxzCgFawsk5o90M=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1647
+		},
+		{
+			"name": "/feeds/hautsdefrance.fr.dmfr.json",
+			"hash": "f9qj4VMMppxyFzfJ/e4zbZQ2/5xHv9FkiWA18inkW0w=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 6087
+		},
+		{
+			"name": "/feeds/hernandocounty.us.dmfr.json",
+			"hash": "Fm3Hut0QJOpX0RnN5alG5VAFxTXEIvaB4O26Wc0Up38=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 935
+		},
+		{
+			"name": "/feeds/highpointnc.gov.dmfr.json",
+			"hash": "dFAvTQaF6plXcLEbx+afkVE4xpH5lGzUFBS9nBf42qY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 538
+		},
+		{
+			"name": "/feeds/hinton.ca.dmfr.json",
+			"hash": "Rtm5eY7+Xr2e+jPDLNfG1d1ubnUE6TpNvfhJt5jId/E=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 310
+		},
+		{
+			"name": "/feeds/hmrl.co.in.dmfr.json",
+			"hash": "ywAZELaPsAYonGSLx34lIcH+SwZ/wE85hMe03oY6sF4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1331
+		},
+		{
+			"name": "/feeds/horariosdofunchal.pt.dmfr.json",
+			"hash": "yr/bKMcX3rRYe9JghdlKX49yAigFqldiqAru5ybfaRg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1166
+		},
+		{
+			"name": "/feeds/horizons.govt.nz.dmfr.json",
+			"hash": "ccke18hgaPKIqSqb+jUopi1BsS4rzQklxCCe5PM7CZA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 356
+		},
+		{
+			"name": "/feeds/hosted-gtfs-feeds.s3.amazonaws.com.dmfr.json",
+			"hash": "9ra4jsynEga4ZFmB3xPw5XxxLAhotSPlhAiapoyFm44=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 4222
+		},
+		{
+			"name": "/feeds/hpca.gov.dmfr.json",
+			"hash": "C2oWApr1haFp/yTibNR433cfUmqdnRoV7fX5RbW3sIE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 806
+		},
+		{
+			"name": "/feeds/hub-mndot-prod.camsys-apps.com.dmfr.json",
+			"hash": "EVZINx38wcLTHMk7C2mvSmNrIWtxWFyEcNEUNlRYuQU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1823
+		},
+		{
+			"name": "/feeds/ilcao.org.dmfr.json",
+			"hash": "/Lvb1WD0BdOBYuSO6hYDC5T5XzH4BVuxDb7ai1RTWCU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 621
+		},
+		{
+			"name": "/feeds/iledefrance-mobilites.fr.dmfr.json",
+			"hash": "+A6XOauSmwuqhk9BS2Nu22du/ml/m7hYY6Q/zWJhi8k=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 840
+		},
+		{
+			"name": "/feeds/indigobus.com.dmfr.json",
+			"hash": "SwK8thvgEi2dTgxxcQ2vOAggymhYtnk0eQaVSSfpfe8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1222
+		},
+		{
+			"name": "/feeds/indygo.net.dmfr.json",
+			"hash": "AvgRqygJNRLCK0hJlE7deK9E8WOVEJDgyJ19/R1IDOw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1082
+		},
+		{
+			"name": "/feeds/infra-hubup.fr.dmfr.json",
+			"hash": "/L1iHcJFO7gABQ1nImMJTtaRWSzqcJnJos3AuVsk8fs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2972
+		},
+		{
+			"name": "/feeds/intercitygroup.co.nz.dmfr.json",
+			"hash": "qeRoDpdECJGSULoQRxBIDyOOSoRDiSw1Pz8JSOiRn04=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 448
+		},
+		{
+			"name": "/feeds/itinisere.fr.dmfr.json",
+			"hash": "qxG5d9hVsQZoityBPk+kRoNpVvc/5sPTt36Ue1NSV/k=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1151
+		},
+		{
+			"name": "/feeds/itransitnw.com.dmfr.json",
+			"hash": "4j28t7kyFVmAcyVwY3Dmd5cddPZZtYU248245Ga7Z08=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1285
+		},
+		{
+			"name": "/feeds/its.rideralerts.com.dmfr.json",
+			"hash": "ug5XjNe3qS1kUvkylkH9q1IyjYs8125Z+Se8x9Wlzr0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1497
+		},
+		{
+			"name": "/feeds/itsmarta.com.dmfr.json",
+			"hash": "UmgMQ96Za6Lj1yVrttAwMbJXgbaMb80k+CYTePW84SY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1556
+		},
+		{
+			"name": "/feeds/ivtransit.com.dmfr.json",
+			"hash": "Tyr+3YtWcKgeqcMvGDtMFgiimxQtf5U8ws9HqaKkfUY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 797
+		},
+		{
+			"name": "/feeds/jalisco.gob.mx.dmfr.json",
+			"hash": "VWQGFEonrh0yxVHF+OBF3UPU5lHbRrYDwu4eIIjIZRE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 947
+		},
+		{
+			"name": "/feeds/janesvillewi.gov.dmfr.json",
+			"hash": "XWaPX5UVhrRGQs0hD+u/qdoGcfUEFJglWbk/zcsqpKk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1222
+		},
+		{
+			"name": "/feeds/jfact0ry.com.dmfr.json",
+			"hash": "/W0hUmH//rNZE25lWLXR6n5f3zoaPOtPfsWf2aq3eyM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 600
+		},
+		{
+			"name": "/feeds/jizdnirady.pmdp.cz.dmfr.json",
+			"hash": "CqviF59LnPZDk2YCOh9jmnil8x9vNZTfuvboaXbjugU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 781
+		},
+		{
+			"name": "/feeds/johnsoncitytransit.org.dmfr.json",
+			"hash": "fZPxzjUFWGW2f+szv2D5InkF+IZQ8rCCfww/VFkGkK4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 623
+		},
+		{
+			"name": "/feeds/jonesboro.org.dmfr.json",
+			"hash": "SyAnZTQXNcc4D3bleD7t+xLas/rFZjfe5m3mJXH6zVw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 606
+		},
+		{
+			"name": "/feeds/jptransit.org.dmfr.json",
+			"hash": "yEfw8KBA8ohQNFnJq+H4xoOoIgakeytXUthR27okVwY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1403
+		},
+		{
+			"name": "/feeds/jungle-bus.github.io.dmfr.json",
+			"hash": "ECGVoW8YNvZ8U0dTVRKQoahobIXmVBLmrZgaFzHFeiw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 619
+		},
+		{
+			"name": "/feeds/karttapalvelu.kuopio.fi.dmfr.json",
+			"hash": "LztQYu1TDlgaGVuQrxbEKq/H+4nhGZEbi+bMP/bhNCE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1959
+		},
+		{
+			"name": "/feeds/kc-metro.com.dmfr.json",
+			"hash": "HvmKxldod/qYmDd+YNJz3id8qe0YHTvd2NJQPnGSG3s=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 888
+		},
+		{
+			"name": "/feeds/kmetro.com.dmfr.json",
+			"hash": "oj1YOc9jmIJ0QGZADUbBHqcNoRVE1cehoZ9oKQjD/AE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1406
+		},
+		{
+			"name": "/feeds/kochimetro.org.dmfr.json",
+			"hash": "jPG7pRE9jK04IigFywCncFXrBO2nqbL7c15E7jaAnfM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 863
+		},
+		{
+			"name": "/feeds/kolej-lka.pl.dmfr.json",
+			"hash": "MpaSN7Ef8kHJRJbh3i7I6xFgXDtAO78L2jeMkCPVd9k=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 811
+		},
+		{
+			"name": "/feeds/koleje-ks.dmfr.json",
+			"hash": "cMC6TJVExW6R2lGUIHA4eVTTkZjGJQdQt+GNXmsPKYw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 722
+		},
+		{
+			"name": "/feeds/kolejedolnoslaskie.pl.dmfr.json",
+			"hash": "B/E8h2XJsUdUJB7NO7ofQCGrcsPU96JnOEuUvYl2zcw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1531
+		},
+		{
+			"name": "/feeds/kolejemalopolskie.com.pl.dmfr.json",
+			"hash": "L0JxJ4B9mBrBVKWJ+T+IcATfiNFdAiEkO+9+NtO49zQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1021
+		},
+		{
+			"name": "/feeds/kolejewlkp.pl.dmfr.json",
+			"hash": "Xy2Ik2gULByino0vWFt0l6M3G6YWif/1Xy98jyUO3Hc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 845
+		},
+		{
+			"name": "/feeds/komunikacja.bialystok.pl.dmfr.json",
+			"hash": "D4Hx5M734UgyKCUyOWNGQcHpqIFUgbv2lytw92IpZFY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 593
+		},
+		{
+			"name": "/feeds/korrigo.bzh.dmfr.json",
+			"hash": "zrOkweoouZEUynZjXI5KqrRph9X08QkzXwvME5yc5GM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1388
+		},
+		{
+			"name": "/feeds/kti.hu.dmfr.json",
+			"hash": "gcDGnkfPKZgJ1ujAq3XXYPYKmaVS1e1fbD6R7Clwg18=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 408
+		},
+		{
+			"name": "/feeds/kvv-efa.de.dmfr.json",
+			"hash": "7XcJ2dBM7HYPlC4qESxct1GqNbSsZQqlmneDrpNcFIg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 464
+		},
+		{
+			"name": "/feeds/lacitydot.com.dmfr.json",
+			"hash": "V2X8XSGFiwmQv2fQrmWgi/w0lZvFSjWqjpkryMMF4pc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1345
+		},
+		{
+			"name": "/feeds/lacmta.github.com.dmfr.json",
+			"hash": "FsU6v7PTil8o7/UOH6+UBAgIMgQaxa/ba/3k9hdDti8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 6698
+		},
+		{
+			"name": "/feeds/lacmta.gitlab.com.dmfr.json",
+			"hash": "CSEc0Hl40ynjhxZkjLrI4YoW1btdw78bwAEna8rmLyo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2538
+		},
+		{
+			"name": "/feeds/lakeerietransit.com.dmfr.json",
+			"hash": "/pAqhrUlzcHc63mmBOwMJBqrKCn0nQPURnSdY6PFb8o=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 589
+		},
+		{
+			"name": "/feeds/lautta.net.dmfr.json",
+			"hash": "S++0Gzc5PTYF2pUhPd4Vkd88WwI0g7eabTyjKkC/NtY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1152
+		},
+		{
+			"name": "/feeds/lctabus.dmfr.json",
+			"hash": "I7oQjSh36vZOJ9KQaXPUKBq7dndkrp0DQmB5j9EeWK4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1248
+		},
+		{
+			"name": "/feeds/lebanontransit.org.dmfr.json",
+			"hash": "0+l67mW3ncSlDHF4j8gbhtddi1a7zve0PuCfLO2UG7s=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1302
+		},
+		{
+			"name": "/feeds/leegov.com.dmfr.json",
+			"hash": "3ljL3LHLqGWFfRdqTMp8FNEd/fsGTfr3yD0oGcpKNks=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 729
+		},
+		{
+			"name": "/feeds/lemet.fr.dmfr.json",
+			"hash": "fZ1zO/2PSHTPwfr/1aDFh83CE5FKwAQ1Ykd5L3xJp4U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 823
+		},
+		{
+			"name": "/feeds/lethbridge.ca.dmfr.json",
+			"hash": "7QJPNhADM75G4b6NsY7E4/VeTzNNzpGx+G/d2+yodhs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1085
+		},
+		{
+			"name": "/feeds/lexingtonma.gov.dmfr.json",
+			"hash": "uqdSZ/gtzy5Kz9v78Mhuh0/sagJ0wePS3g591ey2eGQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 696
+		},
+		{
+			"name": "/feeds/lextran.com.dmfr.json",
+			"hash": "cRMrfL8yIJ86Y20lIWwM3bv4Ft5vLRf5M8HeHIJLV3g=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1684
+		},
+		{
+			"name": "/feeds/lickingcounty.gov.dmfr.json",
+			"hash": "4xYMlv4VcaYhOC0c0Nobc2IQg1db9cZc0zn8MJAbJXE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 608
+		},
+		{
+			"name": "/feeds/lillemetropole.fr.dmfr.json",
+			"hash": "dZELrmMi2vvrXU5HzOsXaHUps8ujMDWD8VIHWzlhMkM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1267
+		},
+		{
+			"name": "/feeds/linktransit.com.dmfr.json",
+			"hash": "frnjxdpu2zVm9BDX2iDLvv21bOszNyX9kaP0XElIQpQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1476
+		},
+		{
+			"name": "/feeds/lodi.gov.dmfr.json",
+			"hash": "p5Ae2lQJjgdAW/JNQNA1rn4usnLpNm+K0J3zQrC5gY4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 834
+		},
+		{
+			"name": "/feeds/loudoun.gov.dmfr.json",
+			"hash": "Wd3M8g+AsIROsP2uLiEuJl+T6c7PbwtgCWz+rMwy49I=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1022
+		},
+		{
+			"name": "/feeds/lovgov.org.dmfr.json",
+			"hash": "lCDN6XQ+faKKvK/Rg/+v/Yfz3D/LYem0dpqvBkN4pqE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 809
+		},
+		{
+			"name": "/feeds/loweranthracitetransit.com.dmfr.json",
+			"hash": "0yNI9h6u1ERiYvh/CtmOXRM5Q4uS/BzCmvp0POXeSWE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1309
+		},
+		{
+			"name": "/feeds/ltconline.ca.dmfr.json",
+			"hash": "cXarCBnLjPlbLawFu+2PyPFZM3MxQKLa9wqEDfijuX0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1741
+		},
+		{
+			"name": "/feeds/ltd.org.dmfr.json",
+			"hash": "i7ZJx49FqRqErDTICIn1l45AdY0O60Nv4CnLvDjZ7hA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1104
+		},
+		{
+			"name": "/feeds/macog.com.dmfr.json",
+			"hash": "+i+MlEmbkWskIpbWznosg+G8vxSV+jxwMQydWtu/gjY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 433
+		},
+		{
+			"name": "/feeds/magellanoprogetti.it.dmfr.json",
+			"hash": "mJpGI35s+tHlhp4yIaLcd/VYVuwnSU+Vo+Ibe96j1YQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 708
+		},
+		{
+			"name": "/feeds/maps.hsvcity.com.dmfr.json",
+			"hash": "HEdGyjO92ugqCED+T6Dt+3N1kXqhUsyWaQ/3S5HdmiE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1025
+		},
+		{
+			"name": "/feeds/marchiquita.tk.dmfr.json",
+			"hash": "cWONNO3s2NlMwx2JS6yJ+KjFmsrCD6QBwRLMnkxt2t8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 434
+		},
+		{
+			"name": "/feeds/martin.fl.us.dmfr.json",
+			"hash": "1fgW+5g5tgjZtTdsC0AjFWYZGZUzxmTDgJ9e8crPtSg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 668
+		},
+		{
+			"name": "/feeds/massdot.state.ma.us.dmfr.json",
+			"hash": "edabnfu0Oc8ylk/7f4c7rEK4xEcEdJC5jNGH5PJ8/5Y=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2712
+		},
+		{
+			"name": "/feeds/matatransit.com.dmfr.json",
+			"hash": "qDBmqaYn+JRv8NDD4MCbbZ3XZSkbZi8Zzf2lSmBLFBw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1131
+		},
+		{
+			"name": "/feeds/matbus.com.dmfr.json",
+			"hash": "U34jDJ1v5H+88ufr8ufzI0Q2yIwy6aYaPPGaj0Rh4u4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 943
+		},
+		{
+			"name": "/feeds/mauibus.org.dmfr.json",
+			"hash": "tEnlcrRaOhlYWp4gUI2hQrYC3V6UTfk5Gq+95A2GEiQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1074
+		},
+		{
+			"name": "/feeds/maxtransit.org.dmfr.json",
+			"hash": "powllk6ZiQsdunMJY1IvOrjU8cZ1s88pi8c+Fv2wxoA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1354
+		},
+		{
+			"name": "/feeds/mazzarino.gq.dmfr.json",
+			"hash": "aPmAmQO61Voa5/11aLeu7WrJgomPqQhMYa2HJ2u2/qk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1517
+		},
+		{
+			"name": "/feeds/mbcta.net.dmfr.json",
+			"hash": "+Z7aDa9GOa9oVhqyhyvEugZDy0Iqdr9RocqhqfsdomI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 638
+		},
+		{
+			"name": "/feeds/mbl.rideralerts.com.dmfr.json",
+			"hash": "JWU2H16TeJY9DmIZLG6tREoNfIfZ9Bo5beLwHgUd+nY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1406
+		},
+		{
+			"name": "/feeds/mbta.com.dmfr.json",
+			"hash": "Y9PLw2cldM99xO7xVZS4IPSkkryOit+VS0Edj34wqGc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2564
+		},
+		{
+			"name": "/feeds/mcrcog.com.dmfr.json",
+			"hash": "xmOaijmqmfZwjP26w7xjhPPsFkbIRe+9Kxg1EAREDGo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1213
+		},
+		{
+			"name": "/feeds/mct.org.dmfr.json",
+			"hash": "VB59bGMZ6ux+wqNuY8FELpFQYFSkhSkVwZIRGvC697k=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 676
+		},
+		{
+			"name": "/feeds/mcts.org.dmfr.json",
+			"hash": "jiJSH5pgpelpHHqIEvnnlVdT4s3NrOwR/IcLKVM4+Lc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1458
+		},
+		{
+			"name": "/feeds/mecatran.com.dmfr.json",
+			"hash": "qhwRA9miFuwENqO8VjKGKNb+SKtNxHdWEXJtxcBwFEE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 6092
+		},
+		{
+			"name": "/feeds/medicinehat.ca.dmfr.json",
+			"hash": "Xx2zoSJ0JzpGAkjAocGI7zJhi0PbbjITLPCkCWngBUg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1174
+		},
+		{
+			"name": "/feeds/members.upc.hu.dmfr.json",
+			"hash": "LsHVPi1IqHMOve2CpncwypsdyWeAMYeja0aUoqNPGqA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 849
+		},
+		{
+			"name": "/feeds/metlink.org.nz.dmfr.json",
+			"hash": "7jmPOIWy4OV86gXtROXwXN93At/EvQ9vo03jmM5q5C0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 4996
+		},
+		{
+			"name": "/feeds/metracolumbus.com.dmfr.json",
+			"hash": "Vz1iJN1+Kh7+Qj5FhP9WhAIw39wbX99bnoJm7JjyaKw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 987
+		},
+		{
+			"name": "/feeds/metrarail.com.dmfr.json",
+			"hash": "9jkmgoB5GbdIlsUeQatQKmgh0rPI9mHoOmQv9ea8i8A=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1619
+		},
+		{
+			"name": "/feeds/metro.kingcounty.gov.dmfr.json",
+			"hash": "GaT5ewCAmUNXUqQkMflDdAk4ofSM9lTUsfKM/xH0jS4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1809
+		},
+		{
+			"name": "/feeds/metrobustransit.ca.dmfr.json",
+			"hash": "nZQc7omShrmMlX8lnMuHzMCbzbBUfOmw5UlbrOvuQsQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 604
+		},
+		{
+			"name": "/feeds/metrodoporto.pt.dmfr.json",
+			"hash": "b8NRI6ECyvIdePlq2ed3ODXP7OvgKO+9MoHxARlYu+E=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 925
+		},
+		{
+			"name": "/feeds/metrofor.ce.gov.dmfr.json",
+			"hash": "ZC4orRcGE4DEgE+gaz0bSuv3mkMq7mfiEn2ao3Jl0jk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 872
+		},
+		{
+			"name": "/feeds/metroinfo.co.nz.dmfr.json",
+			"hash": "tqeU6Wpkb2EYgN9vRCEDHZpczwqE+k+pyimkU8NuPxI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2267
+		},
+		{
+			"name": "/feeds/metrolinktrains.com.dmfr.json",
+			"hash": "GIJZhwGU9C+6N3jynbUGiQsgCujdwiA+LASEmUdYtqY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1620
+		},
+		{
+			"name": "/feeds/metrolinx.tmix.se.dmfr.json",
+			"hash": "QpgiRM6J0Tq82f+5CzEY5TEC781K4Pay9Kmb6aplorU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 13220
+		},
+		{
+			"name": "/feeds/metrolisboa.pt.dmfr.json",
+			"hash": "EHCzKRLVjlOz7OKOT2U9yYxeE02bv8tmsFxRYC5CnaM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 959
+		},
+		{
+			"name": "/feeds/metroqc.com.dmfr.json",
+			"hash": "dGN102Ow/BLxPosZ8BPonGXJxDOxrhHD2IL6Mll7V58=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 910
+		},
+		{
+			"name": "/feeds/metrostlouis.org.dmfr.json",
+			"hash": "1fUnzGGCT2wcOUT0P7HoWR8s87gSOWFlLUvJUG+WCwM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1852
+		},
+		{
+			"name": "/feeds/metrotas.com.au.dmfr.json",
+			"hash": "aMlb3hpUE5/9w3XiYa1pDb54Adla1CULOXMX83W0GAk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1471
+		},
+		{
+			"name": "/feeds/metrotenerife.com.dmfr.json",
+			"hash": "IBVhfjcjUmEJz0UH9mtfDBioocyz6TSeSdVg1lWrmfE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 592
+		},
+		{
+			"name": "/feeds/mettransit.org.dmfr.json",
+			"hash": "2fhbCGlCVsHs1xTmJvo3EMWTC4rWY7gPtL7H0+Z5RU4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1037
+		},
+		{
+			"name": "/feeds/miamidade.gov.dmfr.json",
+			"hash": "9rPcg+g5V5EkF5JVc9HDnaxqVDpMGouP8mOfmDsatck=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1100
+		},
+		{
+			"name": "/feeds/miapp.ca.dmfr.json",
+			"hash": "pL7gnwpLMy3FrR4qiBwTvodKHdah+JXOhnFPJXYJU0E=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1203
+		},
+		{
+			"name": "/feeds/michielbdejong.com.dmfr.json",
+			"hash": "1/y092wxs+aAWbbhNa485suxl4soiqPCNVc0ZC5xPhI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 874
+		},
+		{
+			"name": "/feeds/middlesex.ca.dmfr.json",
+			"hash": "msx9nCG5LEy1Zn7lLPZLWkOExm5bDYhwhD7KQFQvjmU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 702
+		},
+		{
+			"name": "/feeds/midland.ca.dmfr.json",
+			"hash": "i2DANQXEt1+3//VJ2mHp45pym8NDqPSMIzwvEYc9Q7c=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 663
+		},
+		{
+			"name": "/feeds/milano.it.dmfr.json",
+			"hash": "zZgQGg8rLvA0tysJjPVCch9mOKcuYujdVIybllKhl2w=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 916
+		},
+		{
+			"name": "/feeds/miramichitransit.ca.dmfr.json",
+			"hash": "cFIG77qs2yQGDdH89UUjJVKTWaVY2m7cghGCV3rD9nE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 635
+		},
+		{
+			"name": "/feeds/mitsbus.org.dmfr.json",
+			"hash": "48PVDT3MESkMIVoZggPhiUtWBuKsoivhKNLSVyF1qVY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 957
+		},
+		{
+			"name": "/feeds/mjcaction.com.dmfr.json",
+			"hash": "5P/AdhgaaRCiJpeGJqmxaeysuOLLo/xSjDDp1cPtgAc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 9592
+		},
+		{
+			"name": "/feeds/mkuran.pl.dmfr.json",
+			"hash": "HFv3bryQGVEPINl/ai2rVulpWKEjd7ZNHwwl7tWPUxU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 16445
+		},
+		{
+			"name": "/feeds/mmvta.rideralerts.com.dmfr.json",
+			"hash": "1OYJiGJYC+yx0uo7EeyjnIp4RPnqVlY7uv5ysG/WF3w=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1349
+		},
+		{
+			"name": "/feeds/mobigo.cityway.fr.json",
+			"hash": "3zqCkO8aT2wYmx6ClIxJy5WP6YdjJCLfLoZB/kchyR4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2544
+		},
+		{
+			"name": "/feeds/mobilis.pt.dmfr.json",
+			"hash": "tgXikSfdyzbzxWEZT9/U6dFaGF+vneyrL9kmXFN6BNw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 981
+		},
+		{
+			"name": "/feeds/mobilitas.biokom.hu.dmfr.json",
+			"hash": "ykVlbmLOtQHU4pkQx1Q/Wm3CczNXqQcZbpBztvPaARE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 506
+		},
+		{
+			"name": "/feeds/mobilites-m.fr.dmfr.json",
+			"hash": "O9t4LwFlBBA0yC3b2FhfUS2SaI+TrNcXomC3ZmH8qls=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2255
+		},
+		{
+			"name": "/feeds/mobilityeqity.github.com.dmfr.json",
+			"hash": "qMck220+v5E7yY9+iljAEWtTjFs7kPYJvwk/pXd+KJk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 7399
+		},
+		{
+			"name": "/feeds/moncton.ca.dmfr.json",
+			"hash": "4V6//qFHmvGBQ7kv6cR7RDn+08ETeHwNhPaZwkqsD8U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 944
+		},
+		{
+			"name": "/feeds/monroela.us.dmfr.json",
+			"hash": "NB+46GPL7UXGKTvsL1w7BI22sz5FeNj/KcD6ZMOPD+4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 783
+		},
+		{
+			"name": "/feeds/montgomerycountymd.gov.dmfr.json",
+			"hash": "ZOAwBbNjSmF6lx833xmPiqYYzRSZAYsSwjhz6ODdBsQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 888
+		},
+		{
+			"name": "/feeds/moosejaw.ca.dmfr.json",
+			"hash": "R9n/0GvnRLbIKQhEeNa8jmC2qrGXf1UPSHoYlbwxN40=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 390
+		},
+		{
+			"name": "/feeds/morrobayca.gov.dmfr.json",
+			"hash": "ZeG/6DH5NxEq5IjvJMUCkIe0XQU87NLwsEhInr/YO+k=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 801
+		},
+		{
+			"name": "/feeds/motionbuscard.org.cy.dmfr.json",
+			"hash": "EpqPDT6cbRcWykmMuXl1e30Id22sRyK/zqbP7z4EcbQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3025
+		},
+		{
+			"name": "/feeds/mountainline.com.dmfr.json",
+			"hash": "4iG8/zV/oytsu8TQNwaHI+ZGm7IJX3jn7VqfYmStJ/k=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1459
+		},
+		{
+			"name": "/feeds/mountaintransit.org.dmfr.json",
+			"hash": "PnmZOrTa1fViMFNXefHxLadIoXATvrQfYKPoZKAV9g8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1027
+		},
+		{
+			"name": "/feeds/movilidadgranada.org.dmfr.json",
+			"hash": "1uAaXfhVkORM5mKIbahHyRFkj33GfwD1c0BII4TZLRU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 411
+		},
+		{
+			"name": "/feeds/mst.org.dmfr.json",
+			"hash": "3j9orMbXf2y596nQT9Gt8toM2irqjSetKV/WvPH98os=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1452
+		},
+		{
+			"name": "/feeds/mta.info.dmfr.json",
+			"hash": "qxppjVfnt4usscNwQkXAwpqtVZyoi4XWGbi3RWAMxxY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 11929
+		},
+		{
+			"name": "/feeds/mta.maryland.gov.dmfr.json",
+			"hash": "WgW1EQ65z6Tfa7qf5b5gAH0jqkpwubDzpv3IP8tDZXs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3348
+		},
+		{
+			"name": "/feeds/mtawv.com.dmfr.json",
+			"hash": "plgcHLVBRZdfs1wEgR3QwCzH6wH3R9RU9ZYKwU15ZyA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 628
+		},
+		{
+			"name": "/feeds/mtmmolfetta.it.dmfr.json",
+			"hash": "UHymoyaNRw/iOX/S6Ejob1Ze2YwBw5BBnVjDTdUozgw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 700
+		},
+		{
+			"name": "/feeds/mts.pt.dmfr.json",
+			"hash": "GClcB8Ha9pwcEAj7bDtfuhFWULSae3hUPXZmPWJGSrk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 629
+		},
+		{
+			"name": "/feeds/multimediagdansk.pl.dmfr.json",
+			"hash": "nEYUUYzGUtXq2/Fz58cK14f+jbv+UlTNykAsmxDo6o4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1131
+		},
+		{
+			"name": "/feeds/mvta.com.dmfr.json",
+			"hash": "O/x+LyzYSKKrkV2Uq0uP11quGFlBRjAtlIyqtY1xRkY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1511
+		},
+		{
+			"name": "/feeds/mvv-muenchen.de.dmfr.json",
+			"hash": "95K4nf24dXxvzWdNH0sq29c6JKsKRGlFCKk4BUQFLKY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1224
+		},
+		{
+			"name": "/feeds/mwasalat.om.dmfr.json",
+			"hash": "uFifne+8u9ocU8RuAMLJtvbfcKL50HFtrRZT9CCkZhI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1333
+		},
+		{
+			"name": "/feeds/mychtransit.org.dmfr.json",
+			"hash": "5/uY5nOmxmlRspz8IfjMQJIV/1JC1LrIzRy+J3VIosk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1730
+		},
+		{
+			"name": "/feeds/mylinktransit.org.dmfr.json",
+			"hash": "8WIjh/pnkMBS/P1WQlHC2pyyZ2G88OeGyjH0VlKha4o=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1215
+		},
+		{
+			"name": "/feeds/myridebarrie.ca.dmfr.json",
+			"hash": "t6Q8NaQDYEmPavVizX4qhAdATaVIIgqlpHa165um1Hs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1363
+		},
+		{
+			"name": "/feeds/mysouthshoreline.com.dmfr.json",
+			"hash": "BrncfZwLt2O6GSTAmB+NDTTPF5ieBPF54V17kFs2uN4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 826
+		},
+		{
+			"name": "/feeds/mytclink.com.dmfr.json",
+			"hash": "yi8dufh+MGlz0lqxoODeamsauEvwZpY0I8E5dW261b4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1183
+		},
+		{
+			"name": "/feeds/nabsa.github.com.dmfr.json",
+			"hash": "T3QT0jvFAspjEk4D6GLF2clFgahUoDdBBqGv5J9Kx1c=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 179509
+		},
+		{
+			"name": "/feeds/namtang.otp.go.th.dmfr.json",
+			"hash": "wUzgtiKWt1czEQEitfCvqm9ndVMoj4iyMw4+R8A08dM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 538
+		},
+		{
+			"name": "/feeds/nap.transportes.gob.es.dmfr.json",
+			"hash": "BEFGJQAEXYWbPzCzEbGLuAIE0ILQGeZi+P7lWIAwryY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 121614
+		},
+		{
+			"name": "/feeds/nashvillemta.org.dmfr.json",
+			"hash": "6c6qdlFLumwUQOrZQ9W4dvVJ0RAv9fqt9CwfXVkR7gU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2415
+		},
+		{
+			"name": "/feeds/nationalrtap.org.dmfr.json",
+			"hash": "9LU0yM/Jsgg7ojZxh7ZGoRz0V5fDay6AYlfMjX70/6U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 31319
+		},
+		{
+			"name": "/feeds/ncrtd.org.dmfr.json",
+			"hash": "HPA0zz1+OkuOrgm6qfKufRatBhNKJiNfy4ylvYgmRkI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1548
+		},
+		{
+			"name": "/feeds/newcastletransit.org.dmfr.json",
+			"hash": "orT95UzZ0vJjmP4SoOXjj6mVQD3pW70GDL49hucHwWo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1315
+		},
+		{
+			"name": "/feeds/nextcloud.agglo-casa.fr.dmfr.json",
+			"hash": "ioSR72wIK8Rf0DH1Zobte4Xth/PcsPmlQo4mGZpQ0a8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1468
+		},
+		{
+			"name": "/feeds/nfta.com.dmfr.json",
+			"hash": "kqXqToIp+VHlY3F8HutR1dZ1umaWbGwVhnpqINOSNrc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1335
+		},
+		{
+			"name": "/feeds/nicebus.com.dmfr.json",
+			"hash": "2YI+D+4IGR1dPBXRvV9apaYolLbdwsvjWNEcaZfuW24=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1345
+		},
+		{
+			"name": "/feeds/nj-transit.dmfr.json",
+			"hash": "u9AQujmgH/k3uuu0DKi7R2t9tE/ywZ4rBL6vTawUNOc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1367
+		},
+		{
+			"name": "/feeds/norta.com.dmfr.json",
+			"hash": "X3xi792FRro9L9JNGefM7iOF9s6Jr2et6nCNtjJ2imQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1330
+		},
+		{
+			"name": "/feeds/northbay.ca.dmfr.json",
+			"hash": "ga0c7eFgZyVbOD+N/lMjl3jGVIxECwW2XqW5IaNf7fs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1431
+		},
+		{
+			"name": "/feeds/norwalktransit.com.dmfr.json",
+			"hash": "pe5+6hQscNqZTILd+AE9tOKqRiuHTxr3rRCMpwgJPXs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1610
+		},
+		{
+			"name": "/feeds/nps.gov.dmfr.json",
+			"hash": "CsQEk9xXKmOCB69XiOtmsxaTBSSWXf+Uk0nV77fgrs4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 7652
+		},
+		{
+			"name": "/feeds/nrtransit.ca.dmfr.json",
+			"hash": "F8cpBif3bN4IERWdyKBI6MDlT2nuDhCUxFRCpy0eZgs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 672
+		},
+		{
+			"name": "/feeds/nts.rideralerts.com.dmfr.json",
+			"hash": "SJJRj8BKGQmxpP5WEMpLLCUe7K9qTX4f5hmLDfS7PZY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1453
+		},
+		{
+			"name": "/feeds/nvbw.de.dmfr.json",
+			"hash": "Uk1YaXILL6PNJpWaFzcCPd4oFz422nQUS2GzK6d7cPU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 11754
+		},
+		{
+			"name": "/feeds/nyc.gov.dmfr.json",
+			"hash": "Nrn/NeS54xqH8xRTKULkg6UMd+3/1zFdPHsxPnV7G7k=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1515
+		},
+		{
+			"name": "/feeds/obaweb.org.dmfr.json",
+			"hash": "pbvdXvtU+Rc8L8FWmQKfikLLFa3EnEIp8P2wgwpL9vw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 8973
+		},
+		{
+			"name": "/feeds/ocalafl.gov.dmfr.json",
+			"hash": "3+GN9XsV0oznjNxFHCcSKuXulrH9pK62tNAXmVoqYMo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 841
+		},
+		{
+			"name": "/feeds/octa.net.dmfr.json",
+			"hash": "vi+JKY7DDT5vcrw3V4MlHiy6J2eFq6s54VsuiHKoUbA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1330
+		},
+		{
+			"name": "/feeds/octranspo.com.dmfr.json",
+			"hash": "68n0ldfoCRv/S1ofGyxfBQdf+grok6HVqmtuVz5HVpM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1803
+		},
+		{
+			"name": "/feeds/odata.tfgm.com.dmfr.json",
+			"hash": "N7CsGfHoFWHdulFthMKlRfCzOg/TCHYt6N9s6jkKr4U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 9204
+		},
+		{
+			"name": "/feeds/okina.fr.dmfr.json",
+			"hash": "o+L2u3YjTc4WZAhngqcCbDxo4Apk66mwwAjQ/UB7+Vo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1804
+		},
+		{
+			"name": "/feeds/omnitrans.org.dmfr.json",
+			"hash": "rAHxA+b7/uhe1KTsQ1YllV8BnujUgVCfDou8SscgynM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 707
+		},
+		{
+			"name": "/feeds/onmetro.com.dmfr.json",
+			"hash": "KGy83e1fhHUN0aoMteoMDvZwPHQmjFRNjCNEf34QKAU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 804
+		},
+		{
+			"name": "/feeds/ontarionorthland.ca.dmfr.json",
+			"hash": "7bUcuB3rAIC7SPPckxjZni5udouRKhv3dD1AVO4tHOU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1104
+		},
+		{
+			"name": "/feeds/openbasilicata.org.dmfr.json",
+			"hash": "lgLoeDafnaz6ssjuPTarIUqXHt5Mupe5B9nrdjCLkI8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 863
+		},
+		{
+			"name": "/feeds/opendata.bratislava.sk.dmfr.json",
+			"hash": "b41IE4B7WZCdfnPuz4khSFXtzMUQrCa6i3zaIc2RuxA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 702
+		},
+		{
+			"name": "/feeds/opendata.burlington.ca.dmfr.json",
+			"hash": "NbpouwhYcEf2wjUfYE+bLFhgf2Pwv+GJOeniocOWbVY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1605
+		},
+		{
+			"name": "/feeds/opendata.busmaps.jp.dmfr.json",
+			"hash": "4IW+4z6l/gKkGYaIYNvLTqA7Yl102AG9dX4ywS6GE/4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2193
+		},
+		{
+			"name": "/feeds/opendata.citymapper.com.dmfr.json",
+			"hash": "0dcL2MNKZDbe9oOgN4gBMSfUM6D2vzX5YSYMD87hmng=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1074
+		},
+		{
+			"name": "/feeds/opendata.cts-strasbourg.fr.dmfr.json",
+			"hash": "voHSi4vuFEJY1tO8E3oJ2EXqx07ELA+m/0mOhu5aU3M=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 887
+		},
+		{
+			"name": "/feeds/opendata.grandnancy.eu.dmfr.json",
+			"hash": "FMo9hmSqr76xCRn5axE52feFdt6qGIVj9LlFyEI3MZ8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 969
+		},
+		{
+			"name": "/feeds/opendata.iiitd.edu.in.dmfr.json",
+			"hash": "wJd6uA16Iv9EZGBEn5y3nA/zuTmB2sN3qi29REYRo5o=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 436
+		},
+		{
+			"name": "/feeds/opendata.iprpraha.cz.dmfr.json",
+			"hash": "0oYlgv7hc5cmzVtdk4zoTs9BoG1PFS0FUYtZXUHQFSk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 4744
+		},
+		{
+			"name": "/feeds/opendata.leipzig.de.dmfr.json",
+			"hash": "/tKpv7oB6Ad9B+Kf3IpDQYWHWaXgvwK3EbeFxtWtJpw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1309
+		},
+		{
+			"name": "/feeds/opendata.oakville.ca.dmfr.json",
+			"hash": "xUysn1nJ4mWQC9BRp1VWLsn2NkApih+j8sTIcFv6mI0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 735
+		},
+		{
+			"name": "/feeds/opendata.rnv-online.de.dmfr.json",
+			"hash": "/jFGp7ODcgI7LxrhS9e26EjgLp9yL1UwjBqAD1t68w0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 929
+		},
+		{
+			"name": "/feeds/opendata.straeto.is.dmfr.json",
+			"hash": "TiltsxYnXFRz9/pKEQtYLExgu6rTKXTy3IQILmyOhmk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 926
+		},
+		{
+			"name": "/feeds/opendata.transport.nsw.gov.au.dmfr.json",
+			"hash": "tFFE9NnAUEWOio/UWAYKsAk9IEO7oMxxZfPmqw3fmEo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 34476
+		},
+		{
+			"name": "/feeds/opendatagoogletransit.comune.genova.it.dmfr.json",
+			"hash": "QYwtCbgxPhEDSVmKPfJZys4MBqf4ck2iNe8f84sYdok=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 793
+		},
+		{
+			"name": "/feeds/opengis.regina.ca.dmfr.json",
+			"hash": "/nGopUdlxFLrwggqrVr73xLaDQL4DtfXnMrzzBcIqmU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 515
+		},
+		{
+			"name": "/feeds/openov.lu.dmfr.json",
+			"hash": "Lm+oexQIeinRe9Je6iOSHY+U4GTLSJ8+mCBuLB0MRZY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1751
+		},
+		{
+			"name": "/feeds/opentrans.it.dmfr.json",
+			"hash": "6RXgxthA7G5uL8FZIf7h5Ku8aC2cLVT2+ghr1KZ6pE8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3647
+		},
+		{
+			"name": "/feeds/opentransportdata.swiss.dmfr.json",
+			"hash": "iSi2l58gyyOUOyw7JCwB1RInB12NSwFjdZSNXyGeIaY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 6424
+		},
+		{
+			"name": "/feeds/optne.com.dmfr.json",
+			"hash": "bkuUPgfxTSjddetDeuI2XLBSET/Y/eyT6SfsBFDle7c=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 531
+		},
+		{
+			"name": "/feeds/orc.govt.nz.dmfr.json",
+			"hash": "vFykUBOhSbqnBryJlkN4B3mb75YnlgUOr5prTevZzR8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1421
+		},
+		{
+			"name": "/feeds/oregon-gtfs.com.dmfr.json",
+			"hash": "tXstfYFsLDsK3bhoNjqNY12NTLPz8ZaiOBf/Cy4iQsM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 40613
+		},
+		{
+			"name": "/feeds/orleansexpress.com.dmfr.json",
+			"hash": "myGV2AU/jWHyxz0Uk5Y6bfZO3wP5ky9B9ydJQcI66c0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 566
+		},
+		{
+			"name": "/feeds/pacebus.com.dmfr.json",
+			"hash": "Ys1mAO/I3v1k/3dSS4SFHT39VxgTiBTdF3uaDoR0l10=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1130
+		},
+		{
+			"name": "/feeds/palmtran.org.dmfr.json",
+			"hash": "5dhQcF3VnOVS22I8vKuqsXynLb2BNt0KmQXXBsen/Cg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1391
+		},
+		{
+			"name": "/feeds/parkcity.org.dmfr.json",
+			"hash": "X/8n8ff35+wY/8qttI5LvABATv4v7oBUrr/ToHL+fcE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1145
+		},
+		{
+			"name": "/feeds/passio3.com.dmfr.json",
+			"hash": "dQZAlyzscBHthHXOiaUBf1WA8NvVh7sDmeXAgzabeXs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 38328
+		},
+		{
+			"name": "/feeds/paysdelaloire.fr.dmfr.json",
+			"hash": "oPSqUXY4zh9KbZ0pXJa6dxPLHxnx/LoztSuw0l86n1U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1446
+		},
+		{
+			"name": "/feeds/peatus.ee.dmfr.json",
+			"hash": "u2s9EEznjUKm9vMuJXi0FyTuAMmJSVOzOTr/14Qr+sA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 16350
+		},
+		{
+			"name": "/feeds/perthcounty.ca.dmfr.json",
+			"hash": "vGZkuaTvnhy9K4INzlcGWXRN7wAlqVImX8/FX2mePuk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 749
+		},
+		{
+			"name": "/feeds/pigma.org.dmfr.json",
+			"hash": "dc12dImoaB4btpxpFs8KNOf50fnMIF1DVVZ5tVFEWPM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 15713
+		},
+		{
+			"name": "/feeds/planar.network.dmfr.json",
+			"hash": "Y/4Yf4tLJ0kMYebxnA9C6bEG4RsnAVH0JIF6ky5uORE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 10179
+		},
+		{
+			"name": "/feeds/poa.br.dmfr.json",
+			"hash": "f+8w0gsQtjmPsRvi39f96aMDCyRLIyh1CJbfhYO6ir4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 613
+		},
+		{
+			"name": "/feeds/pocatellotransit.com.dmfr.json",
+			"hash": "LQPx4JLyI44bsHT7HNZcd8dslh309XiZjj0Yz3TC0zc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 780
+		},
+		{
+			"name": "/feeds/porolakka.github.com.dmfr.json",
+			"hash": "ukV+k8pGRPIH4a+qSqwBDJrtoyyIJhLVzT15UdKHDk0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 918
+		},
+		{
+			"name": "/feeds/portauthority.org.dmfr.json",
+			"hash": "hYFQHGYkj5plhsjQI3ujdL3kBmnuH+6kxAM54jEODGw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2752
+		},
+		{
+			"name": "/feeds/porto.digital.dmfr.json",
+			"hash": "9J7EPO0NuOl6ViLilEQmfuRS9zcBVlgJyqjFaZ4ThcI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1182
+		},
+		{
+			"name": "/feeds/pottstownarearapidtransit.com.dmfr.json",
+			"hash": "08iCTW5+0WX2ta3cQPmrKxUS9OLjEZflM4JRoYfGcJ4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1289
+		},
+		{
+			"name": "/feeds/presidiobus.com.dmfr.json",
+			"hash": "t9XqkQ2nVBGh5RC3g6YBFXzHNB2fYbQjS5+GnUjEXNw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1071
+		},
+		{
+			"name": "/feeds/proc.greaterdaytonrta.org.dmfr.json",
+			"hash": "zTdh4JCr2Sfu7GIbzLIc1NvpHBUIbWsy0NWByVkRgqU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 776
+		},
+		{
+			"name": "/feeds/prtctransit.org.dmfr.json",
+			"hash": "IuBDlD/LLeLrAjs6kydFzrI0ddy2N39cbrtcggnFNao=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 762
+		},
+		{
+			"name": "/feeds/przyjazdy.pl.dmfr.json",
+			"hash": "Rvojolarg9ADDZETMPeoGJdZYlD5y+sF01SmQyFnqU0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3587
+		},
+		{
+			"name": "/feeds/psta.net.dmfr.json",
+			"hash": "AYJvI04t7iUCwiL/ysFSx1/ybSrPSUdYZcIwsJznxMI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 930
+		},
+		{
+			"name": "/feeds/pullmanbusbeacon.com.dmfr.json",
+			"hash": "NM6W/DUnXWDenC9aXLwHN0K2txOM/GwZvAJJOXoIpAg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1076
+		},
+		{
+			"name": "/feeds/pv.lv.dmfr.json",
+			"hash": "cW4EnQVPr87/VJwuUthobvzFq8Hq+toIATa8XJICe8s=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 482
+		},
+		{
+			"name": "/feeds/pvta.com.dmfr.json",
+			"hash": "+FRgsT4iJyDhDPI1fkq7CjobROQgp0orfx1MwY57EpQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1450
+		},
+		{
+			"name": "/feeds/pysae.com.dmfr.json",
+			"hash": "LdymUmLdgp63gIOO61bWFwgP84kQZ7yDbi8GG5Wz6YI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 643
+		},
+		{
+			"name": "/feeds/quintetransit.ca.dmfr.json",
+			"hash": "i+HcPR7EQyHXM8Wi0m52cZnSUJLgMfwQTIDrZg8cDzs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 510
+		},
+		{
+			"name": "/feeds/rabbittransit.org.dmfr.json",
+			"hash": "XyjM+iy9gWSHXpcC4HobCB4RPsp7Z12ZrG8G/J4O+CM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1396
+		},
+		{
+			"name": "/feeds/realtimelanta.availtec.com.dmfr.json",
+			"hash": "u9gp4zYuJ9X93ub5z5E6rR1SagCmRgJ13oYEfFRh0yE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1493
+		},
+		{
+			"name": "/feeds/realtimemcat.availtec.com.dmfr.json",
+			"hash": "25kP+PXto+0RkzzK/TTQ/5/MOgtti6OzvRu+ezXgpCw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1723
+		},
+		{
+			"name": "/feeds/realtimevotran.availtec.com.dmfr.json",
+			"hash": "jmFaD6VufakTseUvjCu9pgAFGTaxeABGfbenOx3kneA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1290
+		},
+		{
+			"name": "/feeds/reddeer.ca.dmfr.json",
+			"hash": "01ord8zbvPAH1X+DJy5LqJUsy54GAHXUFFqqoOqxFmY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 962
+		},
+		{
+			"name": "/feeds/redrosetransit.com.dmfr.json",
+			"hash": "YZLWEnYWVNJvRGnxP4cWSC2juR+ObM8RfQbBM4u3Ns4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1351
+		},
+		{
+			"name": "/feeds/regionofwaterloo.ca.dmfr.json",
+			"hash": "VHz7wYb3PFbin1RKOGRhvNempPbP5C54jcOwEhAvQzg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1342
+		},
+		{
+			"name": "/feeds/rejseplanen.dk.dmfr.json",
+			"hash": "kaEsBRe9tkf2btvhweMHCJQk+FYIhdWzycOfzzQ17Is=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 486
+		},
+		{
+			"name": "/feeds/rfta.com.dmfr.json",
+			"hash": "qWa1eAo7ZmjXS0E02e7EujrJuc44Xt9BY8VzPu50S7o=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 961
+		},
+		{
+			"name": "/feeds/rgrta.com.dmfr.json",
+			"hash": "qic4DVFTNiIznxRgAO5wCiYSuM6I4ZPoRO/E87HXmpk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2650
+		},
+		{
+			"name": "/feeds/rideata.com.dmfr.json",
+			"hash": "wkfvoC1NoaG8naJEUugiShgQi5Rwwc1bmkyfR87nl9k=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1241
+		},
+		{
+			"name": "/feeds/rideburbankbus.com.dmfr.json",
+			"hash": "vLHdGI3cjhHwa+1nAxaTKTYaSDDhFTiJnawrogVfm2Q=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1180
+		},
+		{
+			"name": "/feeds/ridecarts.com.dmfr.json",
+			"hash": "IregxVOoC2Eb9MHU6knwdOL19/WoJFo+emmuJ2jtV8g=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 716
+		},
+		{
+			"name": "/feeds/ridecitrus.com.dmfr.json",
+			"hash": "zN1hhfsLXuJB5duIK950J8dmJK8nHUqjL6LNJWHfT4U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1509
+		},
+		{
+			"name": "/feeds/ridedata.com.dmfr.json",
+			"hash": "0qNVhACt0auxEKvv4myh3NO/Xz5xGIzao5FiuLD/y+w=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 734
+		},
+		{
+			"name": "/feeds/ridedmt.org.dmfr.json",
+			"hash": "mTf3j13VMuj7im8w2Oz2ReyQ6dI4P8sYKPqIpzPOHfU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 857
+		},
+		{
+			"name": "/feeds/ridegrtc.com.dmfr.json",
+			"hash": "0PHUheE5DPFcpZMaZ5cKkFTUaP3DU53p5F9jyvrO4uk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 986
+		},
+		{
+			"name": "/feeds/ridegtrans.com.dmfr.json",
+			"hash": "BFpgkrZVgxvEASd00vYkdIbZxSNRVInYD41B3yWJLng=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 777
+		},
+		{
+			"name": "/feeds/ridehpt.com.dmfr.json",
+			"hash": "Nqybb2B1wb6GKfUKEBvDu9FUQbX6LNdJyS4n4JKBOGw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1175
+		},
+		{
+			"name": "/feeds/ridejaunt.org.dmfr.json",
+			"hash": "Ymoo40bPTXK/XPgQbhsLza2w72GBFCL9hwBipEtFQKo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 588
+		},
+		{
+			"name": "/feeds/ridelakexpress.com.dmfr.json",
+			"hash": "+ggUxTU8gWqpWx6Do+hlnRQ1oGriDv4tS992H0loYDs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 931
+		},
+		{
+			"name": "/feeds/ridelbt.com.dmfr.json",
+			"hash": "GRm2MhITWxZpyMUDpQ2ujJj9IEbPxe1zgYUUNZEYD9Y=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1806
+		},
+		{
+			"name": "/feeds/ridemetro.org.dmfr.json",
+			"hash": "uunmyRQznxPgNV3z6vVU3d63JCesBD1K+1V0uXpRzso=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1861
+		},
+		{
+			"name": "/feeds/ridemetrobus.com.dmfr.json",
+			"hash": "mHt8VwB831IwEiMoLTnXt0Sb5l3DOqb0ITcfo4+xZoM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 724
+		},
+		{
+			"name": "/feeds/ridepatco.org.dmfr.json",
+			"hash": "6qlJnTpUw9TGQ1Czg8VIS7K33I5EGyC475W4zCY7Se0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 852
+		},
+		{
+			"name": "/feeds/riderta.com.dmfr.json",
+			"hash": "h4wpAbdNvQy7ObNKHUMIZo5nUVMLS8MJcXCj9w+WwXA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1561
+		},
+		{
+			"name": "/feeds/ridervt.com.dmfr.json",
+			"hash": "GuI16/YBticd3PRwZZCKJxybqIqIdkeIHP6wx+cYWsI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1228
+		},
+		{
+			"name": "/feeds/ridesystems.net.dmfr.json",
+			"hash": "z4V0KBsR2AgVmDtEKv7zCBI7v0o3P34CzBRrybunHB8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 6788
+		},
+		{
+			"name": "/feeds/ridetarc.org.dmfr.json",
+			"hash": "XlgyTaMHIbbYEDP6vLssOSjf4ZumhmyIZF6CunW/Pdw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1489
+		},
+		{
+			"name": "/feeds/ridetransfort.com.dmfr.json",
+			"hash": "knLwa9e5jFbzhxoJLtYQiXUlbp20u8DtPtQs+s+Xkpo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1120
+		},
+		{
+			"name": "/feeds/ridetransit.org.dmfr.json",
+			"hash": "pzqKZw4KEWHf7mYDaXGePbEBnXwBV1A58j0qbEKDeME=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1577
+		},
+		{
+			"name": "/feeds/rideuta.com.dmfr.json",
+			"hash": "Z7S/ODgg5r3hplXfgYVhx3DMwmKFlH8oILPQhIAWk/U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1325
+		},
+		{
+			"name": "/feeds/ridewsta.com.dmfr.json",
+			"hash": "ywDpLlxMXLcwVwzY7Lg+KCPrdHH1K2rIvs1+16GL7x0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 722
+		},
+		{
+			"name": "/feeds/ridewta.com.dmfr.json",
+			"hash": "5x/70BS9tZqNGPESKQge1YjE115XMjbpucJj1joe3GQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1295
+		},
+		{
+			"name": "/feeds/rimouskibus.com.dmfr.json",
+			"hash": "tIIeNdW2hpXgMvdXLXyRgPqhpstt817K3IiAYPl0qEI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1052
+		},
+		{
+			"name": "/feeds/riometro.org.dmfr.json",
+			"hash": "GnHktCrK8QzdRSSEx27zgJkWnT4m93usNgSe2s/R3D0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 967
+		},
+		{
+			"name": "/feeds/ripta.com.dmfr.json",
+			"hash": "jNUMAUMXmRCA8JtugBRPFkzkePtUl1hFjA6IGeScuI0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1558
+		},
+		{
+			"name": "/feeds/riversidetransit.com.dmfr.json",
+			"hash": "iEgCN8Hb9IPwZdhMUO8M3NKdHGu/GgYwgDg9ibxZ3Gg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1152
+		},
+		{
+			"name": "/feeds/rkt.no.dmfr.json",
+			"hash": "1uwEKIw/OJ6C1jO3p/f4qmcju9p9dow5m77tuBMzkUQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 541
+		},
+		{
+			"name": "/feeds/rmtd.org.dmfr.json",
+			"hash": "erEUJYphXM5zKHlPwg8JSJ9/1UTAzJCnaMU1tSIzQ7s=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 789
+		},
+		{
+			"name": "/feeds/rmwb.ca.dmfr.json",
+			"hash": "v+2UsWYwQ6JWqYdc7qBquq//qEP54ZXL15zi4i0Hl0c=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1161
+		},
+		{
+			"name": "/feeds/romamobilita.it.dmfr.json",
+			"hash": "Iqb1Kf+b23Kgx325UdtCR/lEPv0kfIrzja+1Vo1y8nM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1693
+		},
+		{
+			"name": "/feeds/rouyn-noranda.dmfr.json",
+			"hash": "qtEEVeWIxXHgmVUrCeYoQvvqCxM67fl5hIUCZ9l5dd8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 706
+		},
+		{
+			"name": "/feeds/rrmetro.org.dmfr.json",
+			"hash": "ImLM2Qnl69nmipAdwNPFzGESmTEY831SK3vb089m7e4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1351
+		},
+		{
+			"name": "/feeds/rt.pasadenatransit.net.dmfr.json",
+			"hash": "vkjdDGlus/xopeCnB6pkQqG+e3HcudrIR4mWblFOGjk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1427
+		},
+		{
+			"name": "/feeds/rtcquebec.ca.dmfr.json",
+			"hash": "10mKMcfeQIPbIoIYEo3d7I36IKxJj+sMtu1Ck9ga5Ck=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 726
+		},
+		{
+			"name": "/feeds/rtcws.rtcsnv.com.dmfr.json",
+			"hash": "W3KypnF2nPMfMAf4UMfQnjLISFwPdJw0YO/9Jg59C2Y=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1237
+		},
+		{
+			"name": "/feeds/rtd-denver.com.dmfr.json",
+			"hash": "Bb/1bX4lJco5sfUlyPf7DSf9YXneGs7l1SFsURDEUVA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2753
+		},
+		{
+			"name": "/feeds/rtl-longueuil.qc.ca.dmfr.json",
+			"hash": "Azsdeh+rztoTLVPAYQS2XN7iI3tlZF9GEflxFhmPioI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 892
+		},
+		{
+			"name": "/feeds/rushtrail.app.dmfr.json",
+			"hash": "JQWOi8u8bVgG7dGnmqaNcIbRwIuR1eG2cvJVj2SC3KE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 832
+		},
+		{
+			"name": "/feeds/s3.amazonaws.com.dmfr.json",
+			"hash": "AENrZM6vBAO33UPW61u0hsffgoAuPDL8Rvu9yinGwlk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3066
+		},
+		{
+			"name": "/feeds/sacrt.com.dmfr.json",
+			"hash": "4e7NR2W/tA++O2qmH6HVBXBw9WTTvOvUkPGeaySU+Yg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 4166
+		},
+		{
+			"name": "/feeds/saint-etienne-metropole.fr.dmfr.json",
+			"hash": "QiAoe+ymknBdrvXmEW3MQSNYdOJSM6PxrLOoGvTOPcM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 966
+		},
+		{
+			"name": "/feeds/saintjohn.ca.dmfr.json",
+			"hash": "hDhau1dSF3Xslj7t0L58RVYm6KtEtWJ7GytMOseFWlo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 762
+		},
+		{
+			"name": "/feeds/salinacitygo.com.dmfr.json",
+			"hash": "BQl3XOy1+chL2Y5DmCPUx7IbFSk9f+8Urbh0oxyTx28=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 703
+		},
+		{
+			"name": "/feeds/samtrafiken.se.dmfr.json",
+			"hash": "t4jBpTUt8QMB/wFWbZy8GxKOm5iQ2YQiFQ5FtBJtstQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 619
+		},
+		{
+			"name": "/feeds/sanjoaquinrtd.com.dmfr.json",
+			"hash": "EGZSlRRcXcuvJxpAeTTy4mEi38+UeKyE49H11fIpsOA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1419
+		},
+		{
+			"name": "/feeds/santaclaritatransit.com.dmfr.json",
+			"hash": "2rHH7uSRZQwrXgicWPNQL+lJ3EvNMCPPXhOpRF+6RRQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1260
+		},
+		{
+			"name": "/feeds/saraksti.rigassatiksme.lv.dmfr.json",
+			"hash": "rhx0iA6q6715pjYU4xaqNaAzkJ9WAExDsHf89AJR1xg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 660
+		},
+		{
+			"name": "/feeds/sardegnamobilita.it.dmfr.json",
+			"hash": "DCYDmJxty5OghDoWb7Ze9nXYGeGMO55R6VNaemL89EE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 16892
+		},
+		{
+			"name": "/feeds/sarkshippinggtfs.fly.dev.json",
+			"hash": "DsrtYMIVsgw80ouZ28pBLkDppVCD7Q6EdMmZQz+fVnM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 517
+		},
+		{
+			"name": "/feeds/sbmtd.gov.dmfr.json",
+			"hash": "J0yAiuFgdqgz0lj+VDCTLOACXEZwezKaNQvVvs0qFzE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1139
+		},
+		{
+			"name": "/feeds/scgov.net.dmfr.json",
+			"hash": "OR2vwVmpZtW/f0N7rq717unAyeTDp+1ASRM/dBhz/qI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2293
+		},
+		{
+			"name": "/feeds/sched.ridetm.org.dmfr.json",
+			"hash": "VcgLDaW3ngSM+QnnugwUEJ85YRqDtp+eCcXTg7eRp0A=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1107
+		},
+		{
+			"name": "/feeds/schedules.jtafla.com.dmfr.json",
+			"hash": "bycY+qYnWMeOj9fJ+76OtHf9bO8K9BznbPtCS60Qf94=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1531
+		},
+		{
+			"name": "/feeds/scmtd.com.dmfr.json",
+			"hash": "BUlnejFncOdbht4KtBvdBKLov8whPwZfsMpkvaeRkxI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1590
+		},
+		{
+			"name": "/feeds/sdmts.com.dmfr.json",
+			"hash": "EDUP5s+wawwCUx8PFWZy586LianFgJ3OYa4/4O6C4fA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2444
+		},
+		{
+			"name": "/feeds/sea-shuttles.com.dmfr.json",
+			"hash": "61PQ3MhECYJSvAA0zAheApwSUeCM0LYgHjbw19xcAQw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 619
+		},
+		{
+			"name": "/feeds/seastreak.com.dmfr.json",
+			"hash": "WhDqxfVJL9cVYCtqkrUENx7riYDcnZ6VfmHDOajWq38=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 717
+		},
+		{
+			"name": "/feeds/seldoviabayferry.com.dmfr.json",
+			"hash": "lMfSXiSzGfWMcWVhkPOYPU4zMU5lNA57oIJsgBptfEY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 577
+		},
+		{
+			"name": "/feeds/septa.org.dmfr.json",
+			"hash": "36UycjQyWdzub+x3IiSQjgVs8019e4ZtLjjv1YzrH6w=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2483
+		},
+		{
+			"name": "/feeds/servicios.emtmadrid.es.dmfr.json",
+			"hash": "tNMNFCEgfwOEeuTc8dnRzXDrhOnmC4H70eQ8ZvwIiI8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 773
+		},
+		{
+			"name": "/feeds/sgcity.org.dmfr.json",
+			"hash": "Zbc4QqGwP+Df/6TGPwK29pDw4kAJm31zRv9sz9y04Pg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 911
+		},
+		{
+			"name": "/feeds/shawinigan.ca.dmfr.json",
+			"hash": "c8xiILsgue8wbO9HGxW82AFswtZ56VWBiglKyw7K0z0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 920
+		},
+		{
+			"name": "/feeds/shoretransit.org.dmfr.json",
+			"hash": "vn1P/uuJsRTHpzEV3ADlbXB86oKxom6Hxy6G+RZlmbk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 997
+		},
+		{
+			"name": "/feeds/shuttle.txst.dmfr.json",
+			"hash": "6EQUJGFTMyQxwosoK7d6xzXdYY9vHVpIdjNKLsRvTdU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1130
+		},
+		{
+			"name": "/feeds/siri.ktikmk.hu.dmfr.json",
+			"hash": "aJG6KAoQ4zE24bpH4A1rHa9loo/tG4GeY8AwRdVJaFw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 625
+		},
+		{
+			"name": "/feeds/site.busride.org.dmfr.json",
+			"hash": "ARa4C5mPbVx2EERdXk9P70DTX+Wvw6noaoQCUnnqqfg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 739
+		},
+		{
+			"name": "/feeds/skagittransit.org.dmfr.json",
+			"hash": "tgusb1GQrWIsnQm9Hr5Jp1394XEZTMlzrrT/25WEkI4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1013
+		},
+		{
+			"name": "/feeds/skm.pkp.pl.dmfr.json",
+			"hash": "2Wxtzh/LqDYm7HLd24SGIQ8rEcIGNHjW4ORQcO9X8DM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 850
+		},
+		{
+			"name": "/feeds/smartme-data.unime.it.dmfr.json",
+			"hash": "gt+kG7LDe0ydTzp8ynAV5/olFsXyykUzpj4CWV4aOQY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 797
+		},
+		{
+			"name": "/feeds/smttracker.com.dmfr.json",
+			"hash": "xBxveNiLQtU+jVp+/nA8XhgArDx7I8YW11V/CSg6biA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1655
+		},
+		{
+			"name": "/feeds/sncf.com.dmfr.json",
+			"hash": "MHotAhkITSXbZA5MKt26c1yp81NGaKXxXC7cX4Xm00s=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 5171
+		},
+		{
+			"name": "/feeds/solweb.tper.it.dmfr.json",
+			"hash": "EU0PByp2Sm4QBTq3raB3USDclHtlap3qOlMe930kb6w=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2824
+		},
+		{
+			"name": "/feeds/southeastareatransitdistrict.com.dmfr.json",
+			"hash": "+d8l77mkoy7VMS28tLpPhPcJZkRMltpIOQ0Y+kW/N+Q=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1020
+		},
+		{
+			"name": "/feeds/spokanetransit.com.dmfr.json",
+			"hash": "GlvW0Km1ZClweTGaoQdgmEH2jLK0ISmq0KjUEaNFVoE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1629
+		},
+		{
+			"name": "/feeds/sportranbus.com.dmfr.json",
+			"hash": "VOi+EM3LPQPPL0iBoTvxssHEO9grQyTMb1z1W6fu7xw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 850
+		},
+		{
+			"name": "/feeds/sptrans.com.br.dmfr.json",
+			"hash": "s2oiew/kYT2IayHiABaoTxt2QGB867LvP37JG8JMF6U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 933
+		},
+		{
+			"name": "/feeds/stanford.edu.dmfr.json",
+			"hash": "J+iqdxPeYvssDy076nGOlfXAiB6RzeEbwX1Ht4ybTWY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 625
+		},
+		{
+			"name": "/feeds/stanrta.org.dmfr.json",
+			"hash": "XceD66qYpOFe89vYD3+X2R8kMjjOjAJ+3KFt5mMiLxk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1890
+		},
+		{
+			"name": "/feeds/stl.laval.qc.ca.dmfr.json",
+			"hash": "9JIE9T0PxywzmxHBjDHcFoBjHpTQbye0oHT4vux7joM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1052
+		},
+		{
+			"name": "/feeds/stlevis.ca.dmfr.json",
+			"hash": "nsI0rIaW3omwPp3Qvxzu8x+MpIw3JulyEqHwJPMEce0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 726
+		},
+		{
+			"name": "/feeds/stm.info.dmfr.json",
+			"hash": "a1tkLqunZikLhva1tcGgBdu/axvRMnsruWRLN0uyI0U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1284
+		},
+		{
+			"name": "/feeds/stmarysmd.com.dmfr.json",
+			"hash": "JqDtBiqx4GFsRkU9Z6MIEM7ag47XEyKzxGQtu95/3SM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 896
+		},
+		{
+			"name": "/feeds/stops.lt.dmfr.json",
+			"hash": "kDFmYFhJJ9a5KJQqGciC7xUUp9JjR/10YqVE4nj6/7Q=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 6598
+		},
+		{
+			"name": "/feeds/storage.googleapis.com.dmfr.json",
+			"hash": "Ee9HI5Ep5GMVG3vqD2IoGlHKAs6hyHIz7Axq8iBJN4I=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 755
+		},
+		{
+			"name": "/feeds/stpbrindisi.it.dmfr.json",
+			"hash": "RAIZQL7+IZonSyNSypE+IiKbR/x6JNK6t8TKbbNoflM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2099
+		},
+		{
+			"name": "/feeds/sts.qc.ca.dmfr.json",
+			"hash": "jZliOrhMv2VLl47L8j0iM/bj+XJZBNA1TMOb+izHrv4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2333
+		},
+		{
+			"name": "/feeds/stsv.ca.dmfr.json",
+			"hash": "GEgwjNBtQtjOFOHX+mvkf41Oji7IbsR/bVw+qU8CijY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 997
+		},
+		{
+			"name": "/feeds/sttr.qc.ca.dmfr.json",
+			"hash": "+jVY2dTinrxdKLvpIFOW9SjuSJM2c+NlqxTz2EtDJw0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1026
+		},
+		{
+			"name": "/feeds/suffolkcountyny.gov.dmfr.json",
+			"hash": "+zyyesP4dUyEeVrUGafwBqVdkrcYU3nZz76DqNc7Vm0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1232
+		},
+		{
+			"name": "/feeds/suffolkva.us.dmfr.json",
+			"hash": "tj/FFT43b8Z+L9bbz/aQ/dUdZDaZeKjzZnDiDd0wStQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 593
+		},
+		{
+			"name": "/feeds/sunline.org.dmfr.json",
+			"hash": "ANf3HGKNCqJ1d30fNSX5oH4R3iSw3/eHNwmOFaeIEcQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1426
+		},
+		{
+			"name": "/feeds/suntran.com.dmfr.json",
+			"hash": "ejOd+AsXdJCydlUdLQgqBfBAaq+/HUTenJHg2SMeR1U=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 975
+		},
+		{
+			"name": "/feeds/svc.metrotransit.org.dmfr.json",
+			"hash": "StuSpXogYTRhWHPjV4aITxzFlVhngYjyl2WW41wTHww=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 4466
+		},
+		{
+			"name": "/feeds/swrpc.org.dmfr.json",
+			"hash": "RHUogZ+8vJsAOqSA5gnqaF9UnzjwiGrQuCK8woBjxtI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 751
+		},
+		{
+			"name": "/feeds/swrta.com.dmfr.json",
+			"hash": "jTdTsNjdeZrksMzKD9pTLkxBo17hOWeakH8nflpgUTM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1022
+		},
+		{
+			"name": "/feeds/syncromatics.com.dmfr.json",
+			"hash": "qziBvV4PXv1qqIRRFWD8acAmaf/nnNKxFVWA5jA8XdU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 18339
+		},
+		{
+			"name": "/feeds/szombathely.utas.hu.dmfr.json",
+			"hash": "pOpxfgI3PTSaKRbSG+4xnxi7ltQDxhOR1W/Ofvt75mc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 345
+		},
+		{
+			"name": "/feeds/t3.thebus.ca.dmfr.json",
+			"hash": "XxDPwmvSzwl1qmQACdWQ/pK3LB072B+SBc6AsqhkKGw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 682
+		},
+		{
+			"name": "/feeds/tact.rideralerts.com.dmfr.json",
+			"hash": "xYRCEGF34RudzRKkw6AZPar8+p40zh7B75wFp6+RMpw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 648
+		},
+		{
+			"name": "/feeds/talgov.com.dmfr.json",
+			"hash": "5UwBuC8Qxt7izLGJTRvoYN7mNRKVCbbfFsrq//8F+PU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 806
+		},
+		{
+			"name": "/feeds/tankbus.org.dmfr.json",
+			"hash": "WxphRq4q88CnWViMKdndHY3fdVLnnkZh2ae0O1VjeR8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1697
+		},
+		{
+			"name": "/feeds/taps.ucsc.edu.dmfr.json",
+			"hash": "w5Ko0Fvoz36smko/L00uOIND/we2H/0KRA0LP+OcKAY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 668
+		},
+		{
+			"name": "/feeds/taranto.it.dmfr.json",
+			"hash": "43VxvzAJcH08izExTMxKqfWxD4pEWUB8G5+bBsw3fK8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 419
+		},
+		{
+			"name": "/feeds/tcatbus.com.dmfr.json",
+			"hash": "TtMQ4SKWKlrgSZZqNa+OKw+1Zh/sZXWJbV6b4t9zefM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1385
+		},
+		{
+			"name": "/feeds/tcbarreiro.pt.dmfr.json",
+			"hash": "v9r6mHCVQ2SqW5bwVZnzlp/fdNFxKAT3/WWzbGbUPuI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 807
+		},
+		{
+			"name": "/feeds/tcbnb.maxwin.com.tw.dmfr.json",
+			"hash": "GAQyqNxezbtH/LtYZjqTnA7BcnSS4rYWEdnt4EtN3sk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 9711
+		},
+		{
+			"name": "/feeds/tcra2.cityway.fr.dmfr.json",
+			"hash": "EexdSTeZ12lce0t4pOnIcC1/4Rkw4ifylS+/y9J8TTk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1310
+		},
+		{
+			"name": "/feeds/tds.ai.dmfr.json",
+			"hash": "bxFSgaDBmbxFWH2c7UP4guHVROU+bQj/9qgPzSVVLto=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2154
+		},
+		{
+			"name": "/feeds/tfwm.org.uk.dmfr.json",
+			"hash": "wHDeC0URapLX13aDLzzpyDBr8bIe1Vu/re7Fr2SeYJY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 492
+		},
+		{
+			"name": "/feeds/thebuslive.com.dmfr.json",
+			"hash": "im3542vJ1AYJOV5Bg6UNI1ipYqkXBuutadW/Oczy/sA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1062
+		},
+		{
+			"name": "/feeds/thello.axelor.com.dmfr.json",
+			"hash": "qWTNa55/tgUpRwtLKrpZRqIoL1cbdKUKpD6uTkLtvPU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 947
+		},
+		{
+			"name": "/feeds/theride.org.dmfr.json",
+			"hash": "lSWB/QsgX2u45RHRknfAMDH8CQIDGKnzfRif/htPehA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1132
+		},
+		{
+			"name": "/feeds/tib.org.dmfr.json",
+			"hash": "/TQyyJyntO1mGi2dGPERv9F17nZ3kd4S1p8MQk5t8oo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 704
+		},
+		{
+			"name": "/feeds/ticpoi.com.dmfr.json",
+			"hash": "MBfGEpA8+ZRKQ5/CrKOAhyNPIpwKsTMTWIEBRCFQZ4A=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 485
+		},
+		{
+			"name": "/feeds/titsa.com.dmfr.json",
+			"hash": "7eMp7q9S2wTKQhYObDajLI3Muf95cko14u9WoFPu+vY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 718
+		},
+		{
+			"name": "/feeds/tmb.cat.dmfr.json",
+			"hash": "7s1vIoNI87ZGhN2RXVi+vYkFSuq60WWbLzgsqWeFQQs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 887
+		},
+		{
+			"name": "/feeds/topekametro.org.dmfr.json",
+			"hash": "NPcsymkn3+6Q2YM2hBKyutOi6b6nNqAIt2VRzA/xdeQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1008
+		},
+		{
+			"name": "/feeds/toronto.ca.dmfr.json",
+			"hash": "PIBiHE2peFkVAfvCsyoES9j5NeNENghwZYIMXHJCU30=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2998
+		},
+		{
+			"name": "/feeds/tours-metropole.fr.dmfr.json",
+			"hash": "Qdg3p3YcKkjtJSvOeDKZeM9+HiZtbZsdLDnBF0mglzU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 857
+		},
+		{
+			"name": "/feeds/trackmygta.com.dmfr.json",
+			"hash": "5o2QX3btbvJnEIC5jEkY5nTL4r0N/T2FkFn7Vd1+xUw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1413
+		},
+		{
+			"name": "/feeds/trackthebreeze.com.dmfr.json",
+			"hash": "PXyY5GXG4oKDTDLwSIcslOS1ThZjw8C4/56bRWzPlLI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1052
+		},
+		{
+			"name": "/feeds/tram.cat.dmfr.json",
+			"hash": "H6GJoJ4UmkDKz23Hhha3Sap6is291la7mY846zxrZlU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1011
+		},
+		{
+			"name": "/feeds/transcollines.github.dmfr.json",
+			"hash": "0GiaP/ILSTb5CaZsqb31zyFv2+pufL7i/zC7XhZklrQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1402
+		},
+		{
+			"name": "/feeds/transit.sunmetro.net.dmfr.json",
+			"hash": "bLLUZe5ziJP6Mm/tSEWCko23v/5mB5YfpaWc9jalqzY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 601
+		},
+		{
+			"name": "/feeds/transit.torranceca.gov.dmfr.json",
+			"hash": "+PFBZnIFi21ipLiYDemep7ZNdj1d4bjkY2G9pUVm910=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1682
+		},
+		{
+			"name": "/feeds/transitchicago.com.dmfr.json",
+			"hash": "rkdsiF7BnwZhcSQLr1Efqn18fYDnx31REo3HjIeJwrw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 950
+		},
+		{
+			"name": "/feeds/transitdata.phoenix.gov.dmfr.json",
+			"hash": "kXkXpTRDBu0rl2aMpheYGj+GkjtRWexHWJS00rHcZUE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1860
+		},
+		{
+			"name": "/feeds/transitland.github.com.dmfr.json",
+			"hash": "SvqZGIt4lqOLIdAPlVxBhSdLEc53d8u3WGLsAppeTiw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 8590
+		},
+		{
+			"name": "/feeds/transitrta.com.dmfr.json",
+			"hash": "7t7FW9iMCzHxPe8vjzRvuWOE3sXfUHmSeV9PloKMjqw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1295
+		},
+		{
+			"name": "/feeds/transjakarta.co.id.dmfr.json",
+			"hash": "lJWhYQD7Lw3hNuw0jSh65CFNLjlzkon5OqhD2fdSves=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 379
+		},
+		{
+			"name": "/feeds/translink.ca.dmfr.json",
+			"hash": "y9PtsDJ39TCoSpKw2F2fw5WhlQfDkF5L0Mt3wUQMKJQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2812
+		},
+		{
+			"name": "/feeds/translink.com.au.dmfr.json",
+			"hash": "qnKvr3igadML9cb2vLXeYLfQWqf5+vJI1bT1GrjGWQA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 16296
+		},
+		{
+			"name": "/feeds/transloc.com.dmfr.json",
+			"hash": "gV6cuoxeRtTtg+6SRiBUx6bbQXSMJY4dZhCNtisWnt0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 9071
+		},
+		{
+			"name": "/feeds/transmilenio.gov.co.dmfr.json",
+			"hash": "tGEs0l8YSVC4vbE0teyoKa+VMhYCl10KYBpMvpEZ35Q=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2982
+		},
+		{
+			"name": "/feeds/transperth.wa.gov.au.dmfr.json",
+			"hash": "ESkPz/nZBLhPoDY1eKbUAOCkwtFGQdyH30UcCepdmtc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 4983
+		},
+		{
+			"name": "/feeds/transpiedade.com.br.dmfr.json",
+			"hash": "rF4U2soBYm0upIxd1AzUs38VwX0iZykSxl7k4q4+EvY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 720
+		},
+		{
+			"name": "/feeds/transport.act.gov.au.dmfr.json",
+			"hash": "OsYYeuy4Qy4Fh3dzd2X+zHvycdL4qwDAHIGjqu3Orno=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1337
+		},
+		{
+			"name": "/feeds/transport.orgp.spb.ru.dmfr.json",
+			"hash": "A+0gd7aSifab0vpKktV/nEz/ABwOazDHTWNQcINISVE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1181
+		},
+		{
+			"name": "/feeds/transportdata.tw.dmfr.json",
+			"hash": "iiy9cPvvbb1NoaWT+6y5+9BepGvr5n9sVJZWClLeHGc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2045
+		},
+		{
+			"name": "/feeds/transportforireland.ie.dmfr.json",
+			"hash": "M6Ffk7GiDrK1NO/MTSnW8C2/HV5HjNUuK8b4l7lbiGU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 60753
+		},
+		{
+			"name": "/feeds/transportgzm.pl.dmfr.json",
+			"hash": "24KVR1LqcmfydtLmDvgyK4zf0V4sYFkkhl1FI0DFgzQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1729
+		},
+		{
+			"name": "/feeds/trasporti.marche.it.dmfr.json",
+			"hash": "u0g2p8az3mDhl9KEdMdDxTkBe+zzMSReDFGEiHjIEog=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2077
+		},
+		{
+			"name": "/feeds/trentinotrasporti.it.dmfr.json",
+			"hash": "35BYFXL04vkrlOGXb3riE8wh2WkiQAFKWNNFfFGwfxI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1453
+		},
+		{
+			"name": "/feeds/tri-rail.com.dmfr.json",
+			"hash": "wNUQT1g/KSC6zqlpA+VfWlUup/BOtS3KxKJnWI9J/Pw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1435
+		},
+		{
+			"name": "/feeds/tricountytransit.org.dmfr.json",
+			"hash": "vaX7W6exPBprp525TuFqNO2Ju+R5JGgaW0lIPy1x1j4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 672
+		},
+		{
+			"name": "/feeds/trilliumtransit.com.dmfr.json",
+			"hash": "ezC5wGC2jy2qzWVXAeJh5T3/xp4JM5ele4VsG0o/4OQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 203492
+		},
+		{
+			"name": "/feeds/tripshot.com.dmfr.json",
+			"hash": "nflFE+nR681cCsebABC3/88wpAvXrZ2N/BBqqsIWKj4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 5456
+		},
+		{
+			"name": "/feeds/tshimada291.github.com.dmfr.json",
+			"hash": "hDmOcC8SJv1J/7aC77UZkXlzVz1bCG+oszIUr1Mp4u8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 310599
+		},
+		{
+			"name": "/feeds/tu-vp.goswift.ly.dmfr.json",
+			"hash": "2OgU2AlbQXTsnwn5gWfs4/SMS6wpiQb8foxWggbnfB8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 39543
+		},
+		{
+			"name": "/feeds/tub.pt.dmfr.json",
+			"hash": "74EX0MbVy3og4p7yVJ7KnCA3ttSJej9et53behC91p8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 596
+		},
+		{
+			"name": "/feeds/tularecog.org.dmfr.json",
+			"hash": "aEG/PMFmbKiK+bczixYa6VYEoB/WStcEL1XiuDyxxlU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 951
+		},
+		{
+			"name": "/feeds/tulsatransit.org.dmfr.json",
+			"hash": "OkqeSwYPrg69cUmzP4tIdnxLunpgzbAtCZYfBpYG0iw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1644
+		},
+		{
+			"name": "/feeds/tursib.ro.dmfr.json",
+			"hash": "kXAQtfQ0ur+cmJPrl5lXz+t9IcOVcPrKbSmR0dKK8vs=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 760
+		},
+		{
+			"name": "/feeds/ucdavis.edu.dmfr.json",
+			"hash": "PKn/n6lmF4ykVBTf3A5RD5ry/GINUzVKO8hu9bmNOaQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 879
+		},
+		{
+			"name": "/feeds/umich.edu.dmfr.json",
+			"hash": "2zFFpD/X+qZXHseYhoGRj9TCtoueXGqEkJPlZKVO/qE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 917
+		},
+		{
+			"name": "/feeds/umoiq.com.dmfr.json",
+			"hash": "3LNI3N+7SJF3uvdjSgiokplXSz31sd8R8Jxd/Ql9GT4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 551
+		},
+		{
+			"name": "/feeds/urbanosvilareal.pt.dmfr.json",
+			"hash": "ygQN7KN4Hzhl2Sl04vrhoTutsRF05V+rl0V+9IJVYo0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 783
+		},
+		{
+			"name": "/feeds/vag-freiburg.de.dmfr.json",
+			"hash": "sD7CGkbDQmBLoE3SI+uwBPTVpYUFVp97Ep+N8uunPgo=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1378
+		},
+		{
+			"name": "/feeds/vbb.de.dmfr.json",
+			"hash": "g+umjtw2EHC8GB8LKcZzyq4LHDDZVRxG6ro6uaqU9kM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 12393
+		},
+		{
+			"name": "/feeds/vgn.de.dmfr.json",
+			"hash": "gm63C84EtkukI4dV7aoE7HmT9t8ZRJdqQE8HcEiU5ME=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 925
+		},
+		{
+			"name": "/feeds/viainfo.net.dmfr.json",
+			"hash": "smiw4vFRlo6CSgZNpcqLcGvKAheF+oXan56/LxsydqQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1517
+		},
+		{
+			"name": "/feeds/viarail.ca.dmfr.json",
+			"hash": "b4mwopsyJxC1G8fxGPyue2IM+6tKWYyAC7mzuARHTRc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 991
+		},
+		{
+			"name": "/feeds/visaliatransit.info.dmfr.json",
+			"hash": "v0zq+hRNqpfSQSNagjs2zjUCTH4gZYr/NIU4DN+zFI4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1285
+		},
+		{
+			"name": "/feeds/vmgoapp.com.dmfr.json",
+			"hash": "7AD1KrHr4k9mgGzndjlEparZfino1JuvYHIWQjefC88=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1177
+		},
+		{
+			"name": "/feeds/vmt-thueringen.de.dmfr.json",
+			"hash": "qgcL27oVPUWYe1YPdEMAWT10i+D5itcWXCilvrg4Bdw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 4672
+		},
+		{
+			"name": "/feeds/vre.org.dmfr.json",
+			"hash": "fcTmRAOxCUU92nhgi4es/j72EEO2VaRDuv33Ln1SVb4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1216
+		},
+		{
+			"name": "/feeds/wavetransit.com.dmfr.json",
+			"hash": "GwkOzvoDB+tTCTazhAc7/CNbh4XlH5aNV6AaIuG2MeA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1460
+		},
+		{
+			"name": "/feeds/wcta.rideralerts.com.dmfr.json",
+			"hash": "ChQ462eWW9Xb9jXn/eg1RXlceEc2XwvNLn8yapRwQ0Y=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1200
+		},
+		{
+			"name": "/feeds/webapps.thebus.org.dmfr.json",
+			"hash": "qcH3dj4RaTdYz8Zixl9CPThq6oZvPD4AXe6DHBofof8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 900
+		},
+		{
+			"name": "/feeds/weho.org.dmfr.json",
+			"hash": "L6lH86R6LI8gjD/gMT/TQzPzA9doxlabdmLTIjP4IWU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1358
+		},
+		{
+			"name": "/feeds/westbusservice.com.dmfr.json",
+			"hash": "KAxO06eT0xHHFHFcZygPDpBKQ4dTyl45mXsK8S4t6zY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 566
+		},
+		{
+			"name": "/feeds/westchestergov.com.dmfr.json",
+			"hash": "Rm1zdWBgC353PLqOjdvVS4bJJ9PsUEy7XR/BotBpuoQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1880
+		},
+		{
+			"name": "/feeds/whereispdrta.com.dmfr.json",
+			"hash": "SQoXauK4kX/PiCYbjy82JLPhOAf77xz3s/5iF4fJ6rA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1108
+		},
+		{
+			"name": "/feeds/wienerlinien.at.dmfr.json",
+			"hash": "txI9kTj1dj4jyP85PCsHiAC7Rizegd6UFTOCMH9lLik=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1219
+		},
+		{
+			"name": "/feeds/wimob.it.dmfr.json",
+			"hash": "yK3b5h9hmVwwpGxeq++P0jbY4/XzdeHRlOHB+RfaCV4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 399
+		},
+		{
+			"name": "/feeds/wmata.com.dmfr.json",
+			"hash": "Ou7sXTHYQUQRJmC/U3j5O+l/d+T/qIe1iUceQic0PAc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2799
+		},
+		{
+			"name": "/feeds/wmtsbus.org.dmfr.json",
+			"hash": "NzhuVNLagfTLld3BQWQC+WLEadCwzTzYlHfz0jcCrTA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 774
+		},
+		{
+			"name": "/feeds/wroclaw.pl.dmfr.json",
+			"hash": "pqBk4RHNUrB9P004iC6Z5JhuHagvgEANBl6BxoAaVH8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2238
+		},
+		{
+			"name": "/feeds/wrtaonline.com.dmfr.json",
+			"hash": "6hBU/5u+wTOgiWHBsgATo9/8wIJvmFMCc7pmq05zf2Y=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1596
+		},
+		{
+			"name": "/feeds/wvu.edu.dmfr.json",
+			"hash": "SrpdSB1bFH1vcU/U0nWtRvaCHvrXzwtRma5sFepru+8=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 973
+		},
+		{
+			"name": "/feeds/ww3.whitehorse.ca.dmfr.json",
+			"hash": "MzFPvOMZr0F/9I/g6SDF+zEsfZYe6zVNxwhYmYnkfNk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1015
+		},
+		{
+			"name": "/feeds/www-ecbus-org.site.atfni.com.dmfr.json",
+			"hash": "srD0M7A1QsnnhoONx6t4BmHzAhPJHJuZoa5Sxng1WqU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 629
+		},
+		{
+			"name": "/feeds/www3.unobus.co.jp.dmfr.json",
+			"hash": "hGNZACtgrIZNHtwNHDpV+nzL6Qp/Fb5/0MQNvlvVEsI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1239
+		},
+		{
+			"name": "/feeds/xpressga.com.dmfr.json",
+			"hash": "BFteI3L2Ok6YbG7WYQsd44tfuMQ5lGNWchzyueDGncU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1541
+		},
+		{
+			"name": "/feeds/yakimatransit.org.dmfr.json",
+			"hash": "l27ohSEonZHt1oSuat4jNySzJFnuNqQgvOwURX3QlRM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 936
+		},
+		{
+			"name": "/feeds/ycipta.org.dmfr.json",
+			"hash": "aB3OzEIPlriZaQohhb1GhBGdd1l9WnfYfUhzRTceqI0=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 941
+		},
+		{
+			"name": "/feeds/yellowknife.ca.dmfr.json",
+			"hash": "bxGjbO9zX1eC1L4psggGKgN8vGvNW20M9TM+5ChYiuk=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 754
+		},
+		{
+			"name": "/feeds/yolobus.com.dmfr.json",
+			"hash": "dDRMI8tdiInBNCWhYR1e8henS23xD861eE4Y4jvCqHA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 921
+		},
+		{
+			"name": "/feeds/yourmetrobus.org.dmfr.json",
+			"hash": "oAMccGou1X0x1wS2idrZImOF/TZAekYQnFXYGE6pSXw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1853
+		},
+		{
+			"name": "/feeds/yrt.ca.dmfr.json",
+			"hash": "GSL+6BD2Z66s43LrODMMqO4OYDt4iud1AHHWyDV+oJg=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1186
+		},
+		{
+			"name": "/feeds/zditm.szczecin.pl.dmfr.json",
+			"hash": "0i7sWNb4rvDmW5g4zFjDmkDop0RcRscFHiFyHVltDS4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1486
+		},
+		{
+			"name": "/feeds/zenbus.net.dmfr.json",
+			"hash": "zDJ1Ev+Ir28YWmqtNoAbE7WOH6RD8u2aWT51+x4TLZw=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 42638
+		},
+		{
+			"name": "/feeds/zet.hr.dmfr.json",
+			"hash": "FZWR1XDChECqkoyv7ZvNcZgFM9BVtZG4IZvd+DmKYT4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1592
+		},
+		{
+			"name": "/feeds/zsr.sk.dmfr.json",
+			"hash": "auFgGT3RG8XKA8kmLSBZx/+nC/ROE6RkTLse8qQtlQA=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 521
+		},
+		{
+			"name": "/feeds/ztm.poznan.pl.dmfr.json",
+			"hash": "Qu76hBiVhbFaBRayX9WMxXIwL7ueAv/Hmai4HEt6mHM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 6494
+		},
+		{
+			"name": "/feeds/ztp.krakow.pl.dmfr.json",
+			"hash": "nWsvHGMmT+zIWh8CVLJ3LSfxuhGplYLiDFnSJLdPJZI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1941
+		},
+		{
+			"name": "/LICENSE.txt",
+			"hash": "pSzGNssDJ8RfRPw3RADa9hjFujmE7ljZpBEPisaxZEc=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 10357
+		},
+		{
+			"name": "/README.md",
+			"hash": "eUSNroTOZ02MZTHqWSm78ZSyn0ib5XoVnPRKRU1YXJM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 8041
+		},
+		{
+			"name": "/scripts/check-feed-urls.py",
+			"hash": "5KIKpiRGo9qZFBbn55o8NYBlUyRIxxzb5w10R5AkdaE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 5182
+		},
+		{
+			"name": "/scripts/convert-gbfs-csv-to-dmfr.py",
+			"hash": "XwaDk00Tutbo82jlqBvsXXt4L4uF/1U6I7QAN20Z/Y4=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1287
+		},
+		{
+			"name": "/scripts/convert-jp-list-csv-to-dmfr.py",
+			"hash": "PI13uGxhtiE5PSuYj26S/VPVMBaY3yzXd/NYHePPFis=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 6706
+		},
+		{
+			"name": "/scripts/convert-mds-csv-to-dmfr.py",
+			"hash": "G1UWEWUUnHfNuhg4RSPtCl0PmpmpFOAkGjBTv4ApAEU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 871
+		},
+		{
+			"name": "/scripts/debug/check-feed-urls.sh",
+			"hash": "neWokGXSF4vyP5Y8mqpV1A4CbW5yJlnMYfefO4lO0tY=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 119
+		},
+		{
+			"name": "/scripts/debug/convert-trillium-csv-to-dmfr.py",
+			"hash": "sd5hzOOq9MzzEgLTTkSH/Rdu7UNHGDcUC4Kfo1Eo6aI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 367
+		},
+		{
+			"name": "/scripts/debug/feed_maintenance.py",
+			"hash": "lpjEU05Sbi2ucd8S9a3uepMm+wTYmKdoOf2Uk7ZngaI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 5696
+		},
+		{
+			"name": "/scripts/debug/lowercase_feed_onestop_ids.py",
+			"hash": "HXv18aNn+ya73STfXWM/Fv2qwGp9SFYaPvyt8IPWZWM=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 2509
+		},
+		{
+			"name": "/scripts/debug/merge_csv_changeset.py",
+			"hash": "9peRYhRXeSy2UNMjk7hWi5eB2FouijVpd4oOHheT9EQ=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 8132
+		},
+		{
+			"name": "/scripts/debug/scrape-spanish-nap.py",
+			"hash": "40cLW+kSA4Q4KK5rP2c7OKOi6K/uy47A8vzfO9EM0ug=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 12587
+		},
+		{
+			"name": "/scripts/debug/sheet_add_twitters.py",
+			"hash": "2msBZ7sJ26P36aKmrh3t3tScKRzEETIiRvS7UJFO6YI=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 1464
+		},
+		{
+			"name": "/scripts/install-transitland-lib.sh",
+			"hash": "txcwAzolQrTbql+bIWF02BtGVNr4ZxK+I8p3iWrwPyE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 189
+		},
+		{
+			"name": "/scripts/ntd-gtfs-weblinks/readme.md",
+			"hash": "mZtz9/Q3+lVzE8foPtiFTq/2LDaDc1jieiVFPPYbIxE=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 135
+		},
+		{
+			"name": "/scripts/Pipfile",
+			"hash": "EMMuWkSoyCn5V0vpkGdWhOz0NWYtnPl2aDkTrUotT6c=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 184
+		},
+		{
+			"name": "/scripts/Pipfile.lock",
+			"hash": "ijRWwKbI3jHBh2t7JnJQGEk03EnQ2p7JarLGO7XJjqU=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 14992
+		},
+		{
+			"name": "/scripts/validate-feeds.py",
+			"hash": "kukV2jI8eJmZ/vAun/98HsfIJLk4dw9Bai4WRjytU7Q=",
+			"time": "1985-10-26T08:15:00.000Z",
+			"size": 3311
+		}
+	]
+}

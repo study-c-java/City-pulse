@@ -1,0 +1,13 @@
+{
+  "updates": [
+    {
+      "train_id": "USER-T01",
+      "line_id": "2",
+      "direction": 1,
+      "current_station": "xizhimen",
+      "next_station": "jishuitan",
+      "observed_at": "now",
+      "remaining_seconds": 90
+    }
+  ]
+}

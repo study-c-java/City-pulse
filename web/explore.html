@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地区公共交通数据源 · Transit Data Lab</title>
+  <link rel="stylesheet" href="/style.css?v=20261015-zhlobin-import">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand region-brand" href="/" aria-label="城脉首页"><span class="brand-icon">脉</span><span>城脉 <small>CITY PULSE · TRANSIT DATA</small></span></a>
+      <nav class="page-nav" aria-label="页面导航"><a href="/" id="region-home-link">北京地铁</a><a href="/health">数据健康度</a><a href="/explore" aria-current="page">地区数据源</a></nav>
+      <div class="topbar-right"><button type="button" class="button outline" data-storage-open>清理存储</button><button id="page-refresh" class="button outline page-refresh" type="button" aria-label="刷新当前页面数据">↻ 刷新</button><span class="mode-badge">GTFS / OSM</span></div>
+    </header>
+    <main id="region-page">
+      <section class="health-intro region-intro">
+        <p class="eyebrow">GLOBAL TRANSIT DATA / GTFS</p>
+        <h1>选择国家，选择城市，<br><em>发现可用公共交通数据。</em></h1>
+        <p>选择国家和城市，搜索数据源时右侧同时加载城市及区、县等行政区的黑白轮廓地图，标出地区名称。选择 GTFS 或 OpenStreetMap 数据源后叠加线路；目录提供 GTFS Realtime 时，可读取车辆位置或到站更新。</p>
+      </section>
+      <section class="region-layout">
+        <section class="region-search-card">
+          <div class="panel-heading"><div><p class="eyebrow">01 / REGION</p><h2>搜索覆盖地区的数据源</h2></div></div>
+          <form id="region-search-form" class="region-search-form" autocomplete="off">
+            <label><span>国家 / 地区</span><select id="region-country" class="input" aria-describedby="region-country-status" required disabled><option value="">正在加载国家 / 地区…</option></select></label>
+            <label><span>可选城市 / 地区</span><select id="region-city" class="input" aria-describedby="region-city-status" required disabled><option value="">先选择国家 / 地区</option></select></label>
+            <div id="region-country-status" class="region-city-status" role="status" aria-live="polite">正在读取可查询的国家和地区。</div>
+            <button id="region-country-retry" class="text-button" type="button" hidden>重新加载国家列表</button>
+            <label class="region-city-filter"><span>筛选城市</span><input id="region-city-filter" class="input" type="search" placeholder="输入城市中文、英文或地区名称筛选" disabled></label>
+            <div id="region-city-status" class="region-city-status" role="status" aria-live="polite">选择国家后显示可选择的城市。</div>
+            <button id="region-city-retry" class="text-button" type="button" hidden>重新加载城市列表</button>
+            <div class="region-search-actions"><button id="region-search-submit" class="button dark" type="submit" disabled>搜索数据源</button><button id="region-search-reset" class="button outline" type="reset">重置</button></div>
+            <div class="region-outline-actions"><button id="region-outline-import" class="button dark" type="button" disabled>导入到路线图</button><button id="region-outline-upload" class="button outline" type="button" disabled>上传 GeoJSON 轮廓</button><input id="region-outline-file" type="file" accept=".geojson,.json,application/geo+json,application/json" hidden disabled></div>
+            <p class="region-outline-status">上传文件须为 WGS84 经纬度的 Polygon / MultiPolygon。</p>
+            <p id="region-outline-status" class="region-outline-status" role="status" aria-live="polite">搜索时自动加载城市、区县边界与名称；导入同城线路后叠加显示。</p>
+          </form>
+          <p class="region-catalog-note" id="region-catalog-note">选择国家后选择城市，即可查看对应数据源。</p>
+          <p class="region-catalog-note" id="region-search-progress" role="status" aria-live="polite" hidden></p>
+          <div id="region-results" class="region-results" role="region" aria-label="数据源列表，可在此区域上下滚动" tabindex="0" aria-live="polite"></div>
+          <button id="region-more-sources" class="text-button region-more-button" type="button" aria-controls="region-results" aria-expanded="false" hidden>点击查看更多</button>
+        </section>
+        <section class="region-map-card">
+          <div class="map-heading region-map-heading"><div><p class="eyebrow">02 / NETWORK</p><h2 id="region-map-title">地区线路图</h2></div><div class="region-map-actions"><select id="region-line-select" class="input" aria-label="选择线路" disabled><option>等待导入数据</option></select><button id="region-translate" class="button outline" type="button" title="翻译当前选择的线路；显示全部时翻译全部线路，未完成的名称可重试" disabled>翻译当前线路</button><button id="region-set-home" class="button dark" type="button" disabled>将此数据源设为常驻城市</button></div></div>
+          <p id="region-translation-status" class="region-rt-note" role="status" aria-live="polite"></p>
+          <p class="region-rt-note"><span id="region-map-range-hint">默认显示城市范围，跨城市线路仅显示附近路段；可切换查看完整线路。站点圆圈保持适中大小，放大可查看完整站点。</span> <button id="region-map-scope" class="text-button" type="button" hidden>查看完整线路</button></p>
+          <p id="region-map-source" class="region-rt-note" hidden></p>
+          <div class="region-background-note" id="region-background-note" hidden><span id="region-background-status" role="status" aria-live="polite"></span><button id="region-background-retry" class="text-button" type="button" hidden>重试背景</button></div>
+          <div class="region-background-note" id="region-map-outline-note" hidden><span id="region-map-outline-status" role="status" aria-live="polite"></span><button id="region-outline-remove" class="text-button" type="button">移除导入轮廓</button></div>
+          <div id="region-status" class="region-status" role="status" aria-live="polite">选择国家后选择城市，再导入数据源。</div>
+          <div class="map-wrap region-map-wrap"><svg id="region-map" viewBox="0 0 1000 650" role="img" aria-label="已导入地区的公共交通线路图"></svg><div id="region-map-controls" class="map-controls region-map-controls" aria-label="地区地图缩放控制"><button id="region-zoom-in" type="button" aria-label="放大地区地图" title="放大">+</button><button id="region-zoom-out" type="button" aria-label="缩小地区地图" title="缩小">−</button><button id="region-zoom-reset" type="button" aria-label="重置地区地图" title="重置">⌂</button></div></div>
+          <section class="region-route-tool"><div class="region-journey-heading"><div><p class="eyebrow">03 / JOURNEY</p><h3>计算两站之间的乘车时间</h3></div><div class="journey-actions"><button id="region-query-toggle" class="button dark" type="button" aria-pressed="false" disabled>开启两站查询</button><button id="region-query-reset" class="button outline" type="button" hidden>重新选站</button></div></div><p id="region-query-prompt" class="journey-prompt">默认点击站点只显示站名；开启两站查询后，点选两站计算路线。</p><div class="region-route-fields"><label>起点<input id="region-origin-search" class="input journey-station-search" type="search" placeholder="输入起点站名或线路筛选" aria-label="搜索起点站" disabled><select id="region-origin" class="input" disabled><option>先导入交通数据</option></select><small id="region-origin-count" class="journey-choice-count"></small></label><label>终点<input id="region-destination-search" class="input journey-station-search" type="search" placeholder="输入终点站名或线路筛选" aria-label="搜索终点站" disabled><select id="region-destination" class="input" disabled><option>先导入交通数据</option></select><small id="region-destination-count" class="journey-choice-count"></small></label><button id="region-route-button" class="button dark" type="button" disabled>计算路线</button></div><div class="journey-departure"><label>出发日期<input id="region-journey-date" class="input" type="date" disabled></label><label>出发时间<input id="region-journey-time" class="input" type="time" disabled></label></div><p id="region-journey-time-hint" class="journey-time-hint"></p><div id="region-route-result" class="region-route-result">选定数据源后选择起点和终点。</div></section>
+          <div id="region-capabilities" class="region-capabilities"></div>
+          <div id="region-realtime" class="region-realtime" hidden></div>
+          <p id="region-disclaimer" class="disclaimer">选择数据源后显示数据覆盖与能力说明。</p>
+          <section id="region-import-report" class="quality-report-card" aria-label="本次导入质量报告" hidden></section>
+        </section>
+      </section>
+    </main>
+    <footer><span>TRANSIT DATA LAB / REGIONAL EXPLORER</span><span>翻译时，仅发送线路与站名至翻译服务；结果缓存在本机</span></footer>
+  </div>
+  <script src="/map-markers.js?v=20261007-markers"></script>
+  <script src="/map-colors.js?v=20261014-seq-rail-groups"></script>
+  <script src="/journey.js?v=20261007-markers"></script>
+  <script src="/quality-report.js?v=20261105-storage"></script>
+  <dialog id="region-home-confirm" aria-labelledby="region-home-confirm-title" style="max-width:420px;padding:28px;border:1px solid #ccc">
+    <form method="dialog"><h3 id="region-home-confirm-title">您没有选择相关数据源，是否设置为常驻？</h3><p>继续后可稍后选择数据源。</p><div style="display:flex;gap:12px;justify-content:flex-end"><button class="button outline" value="back" autofocus>返回选择</button><button class="button dark" value="continue">继续</button></div></form>
+  </dialog>
+  <script src="/region-map.js?v=20261102-calgary-names-v3"></script>
+  <script src="/map-views.js?v=20261102-vancouver"></script>
+  <script src="/region.js?v=20261102-vancouver-city-scope"></script>
+  <dialog id="storage-dialog" aria-labelledby="storage-title" style="max-width:620px;width:calc(100% - 32px);padding:24px;border:1px solid #bbb">
+    <h2 id="storage-title">清理存储</h2>
+    <p>清理无引用的旧时刻表、过期临时文件，并精简质量明细。保留已保存城市、有效地图、内置数据、数据源目录及导入备份。</p>
+    <p><label><input type="checkbox" id="storage-downloads"> 同时清除下载缓存（再次导入需联网下载）</label></p>
+    <p><label><input type="checkbox" id="storage-diagnostics" checked> 清除 7 天前的测试截图与日志</label></p>
+    <p><label><input type="checkbox" id="storage-unused-maps" checked> 清除已不在城市列表中的旧图包、图标（保留 7 天）</label></p>
+    <p>质量报告保留完整统计，每类最多 50 条示例、每份最多 2000 条；最近 24 小时生成的文件暂不回收。</p>
+    <div id="storage-summary" style="white-space:pre-line" role="status" aria-live="polite"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button type="button" class="button outline" id="storage-scan">重新扫描</button><button type="button" class="button dark" id="storage-clean" disabled>清理所列文件</button><button type="button" class="button outline" id="storage-close">关闭</button></div>
+  </dialog>
+  <script src="/storage.js?v=20261105-storage"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+{
+  "line": {
+    "id": "2",
+    "name": "北京地铁 2 号线",
+    "loop": true,
+    "source_note": "站序参考北京地铁官网；站点坐标为 OpenMetro/Amap 的 GCJ-02 数据，站间耗时为演示示意值"
+  },
+  "stations": [
+    {
+      "id": "xizhimen",
+      "name": "西直门",
+      "order": 0,
+      "x": 17,
+      "y": 18,
+      "segment_seconds": 150,
+      "lon": 116.355426,
+      "lat": 39.940474
+    },
+    {
+      "id": "jishuitan",
+      "name": "积水潭",
+      "order": 1,
+      "x": 30,
+      "y": 10,
+      "segment_seconds": 150,
+      "lon": 116.373126,
+      "lat": 39.948653
+    },
+    {
+      "id": "guloudajie",
+      "name": "鼓楼大街",
+      "order": 2,
+      "x": 45,
+      "y": 8,
+      "segment_seconds": 130,
+      "lon": 116.393776,
+      "lat": 39.948972
+    },
+    {
+      "id": "andingmen",
+      "name": "安定门",
+      "order": 3,
+      "x": 60,
+      "y": 8,
+      "segment_seconds": 120,
+      "lon": 116.40824,
+      "lat": 39.94918
+    },
+    {
+      "id": "yonghegong",
+      "name": "雍和宫",
+      "order": 4,
+      "x": 74,
+      "y": 13,
+      "segment_seconds": 150,
+      "lon": 116.417069,
+      "lat": 39.949336
+    },
+    {
+      "id": "dongzhimen",
+      "name": "东直门",
+      "order": 5,
+      "x": 85,
+      "y": 25,
+      "segment_seconds": 140,
+      "lon": 116.435842,
+      "lat": 39.941626
+    },
+    {
+      "id": "dongsishitiao",
+      "name": "东四十条",
+      "order": 6,
+      "x": 90,
+      "y": 38,
+      "segment_seconds": 140,
+      "lon": 116.434137,
+      "lat": 39.933704
+    },
+    {
+      "id": "chaoyangmen",
+      "name": "朝阳门",
+      "order": 7,
+      "x": 90,
+      "y": 52,
+      "segment_seconds": 160,
+      "lon": 116.434584,
+      "lat": 39.924499
+    },
+    {
+      "id": "jianguomen",
+      "name": "建国门",
+      "order": 8,
+      "x": 86,
+      "y": 70,
+      "segment_seconds": 130,
+      "lon": 116.435806,
+      "lat": 39.908501
+    },
+    {
+      "id": "beijingzhan",
+      "name": "北京站",
+      "order": 9,
+      "x": 75,
+      "y": 82,
+      "segment_seconds": 130,
+      "lon": 116.427287,
+      "lat": 39.904983
+    },
+    {
+      "id": "chongwenmen",
+      "name": "崇文门",
+      "order": 10,
+      "x": 62,
+      "y": 88,
+      "segment_seconds": 130,
+      "lon": 116.417093,
+      "lat": 39.901063
+    },
+    {
+      "id": "qianmen",
+      "name": "前门",
+      "order": 11,
+      "x": 47,
+      "y": 90,
+      "segment_seconds": 130,
+      "lon": 116.397937,
+      "lat": 39.900192
+    },
+    {
+      "id": "hepingmen",
+      "name": "和平门",
+      "order": 12,
+      "x": 32,
+      "y": 88,
+      "segment_seconds": 120,
+      "lon": 116.384209,
+      "lat": 39.900098
+    },
+    {
+      "id": "xuanwumen",
+      "name": "宣武门",
+      "order": 13,
+      "x": 20,
+      "y": 82,
+      "segment_seconds": 120,
+      "lon": 116.374314,
+      "lat": 39.899765
+    },
+    {
+      "id": "changchunjie",
+      "name": "长椿街",
+      "order": 14,
+      "x": 12,
+      "y": 70,
+      "segment_seconds": 130,
+      "lon": 116.363355,
+      "lat": 39.899433
+    },
+    {
+      "id": "fuxingmen",
+      "name": "复兴门",
+      "order": 15,
+      "x": 9,
+      "y": 56,
+      "segment_seconds": 140,
+      "lon": 116.356866,
+      "lat": 39.907242
+    },
+    {
+      "id": "fuchengmen",
+      "name": "阜成门",
+      "order": 16,
+      "x": 9,
+      "y": 40,
+      "segment_seconds": 130,
+      "lon": 116.356009,
+      "lat": 39.923686
+    },
+    {
+      "id": "chegongzhuang",
+      "name": "车公庄",
+      "order": 17,
+      "x": 10,
+      "y": 27,
+      "segment_seconds": 130,
+      "lon": 116.354357,
+      "lat": 39.932397
+    }
+  ]
+}

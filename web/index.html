@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>北京地铁 · 数据观测台</title>
+  <link rel="stylesheet" href="/style.css?v=20261007-markers">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">脉</span><span>城脉 <small>CITY PULSE · TRANSIT DATA</small></span></div>
+      <nav class="page-nav" aria-label="页面导航"><a href="/" id="home-page-link" data-page-link="map">北京地铁</a><a href="/health" data-page-link="health">数据健康度</a><a href="/explore" data-page-link="explore">地区数据源</a></nav>
+      <div class="topbar-right"><button type="button" class="button outline" data-storage-open>清理存储</button><button id="page-refresh" class="button outline page-refresh" type="button" aria-label="刷新当前页面数据">↻ 刷新</button><span id="mode-badge" class="mode-badge">读取中</span><time id="clock">--:--:--</time></div>
+    </header>
+
+    <main id="map-page" class="page-view">
+      <section class="intro">
+        <p id="intro-eyebrow" class="eyebrow">TRANSIT INTELLIGENCE / BEIJING</p>
+        <h1 id="intro-title">看见下一站，<br><em>也看见数据的可靠程度。</em></h1>
+        <p id="intro-copy" class="intro-copy">覆盖北京地铁全网，查看线路站点、站间时间估算与数据异常。</p>
+        <div id="intro-facts" class="intro-facts">
+          <div><span>采集周期</span><strong>60<span class="unit">秒</span></strong></div>
+          <div><span>过期阈值</span><strong>120<span class="unit">秒</span></strong></div>
+          <div><span>本地时间</span><strong id="date-label">--</strong></div>
+          <div class="home-city-control"><label for="home-city-select">常住城市</label><select id="home-city-select" class="input"><option value="beijing">北京</option></select><div class="home-city-actions"><button id="change-home-source" class="text-button" type="button" disabled>修改数据源</button><button id="update-home-city" class="text-button" type="button" disabled>更新所选城市</button><button id="delete-home-city" class="text-button" type="button" disabled>删除所选城市</button></div><span id="home-city-message" class="home-city-message" aria-live="polite"></span></div>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <aside class="side-panel station-panel">
+          <div class="panel-heading"><div><p class="eyebrow">01 / STATIONS</p><h2>选择车站</h2></div><span id="station-count" class="quiet">-- 站</span></div>
+          <label class="field-label" for="line-select">地铁线路</label>
+          <select id="line-select" class="input"></select>
+          <label class="field-label" for="station-search">搜索车站</label>
+          <input id="station-search" class="input" type="search" placeholder="输入车站名称" autocomplete="off">
+          <div id="station-list" class="station-list"></div>
+        </aside>
+
+        <section class="main-panel">
+          <div class="map-heading">
+            <div><p class="eyebrow">02 / ROUTE VIEW</p><h2 id="map-title">北京地铁全线网</h2></div>
+            <div id="map-legend" class="legend"><span><i class="legend-dot active"></i> 当前车站</span><span><i class="hub-legend">◆</i> 机场 / 铁路枢纽</span><span>线路配色 · 浅色自动增强对比</span><span>滚轮缩放 · 拖动平移 · 缩小时自动疏显站点</span></div>
+          </div>
+          <div class="map-wrap"><canvas id="route-canvas" aria-hidden="true"></canvas><svg id="route-map" role="img" aria-label="北京全市行政区划与地铁线路图" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet"></svg><div class="map-controls" aria-label="地图缩放控制"><button id="zoom-in" type="button" aria-label="放大地图" title="放大">+</button><button id="zoom-out" type="button" aria-label="缩小地图" title="缩小">−</button><button id="zoom-reset" type="button" aria-label="重置地图视图" title="重置">⌂</button></div></div>
+          <div class="map-foot"><span id="map-caption">正在载入线路</span><span id="map-foot-detail">黑线为区界 · 东城、西城、朝阳、海淀重点显示</span></div>
+          <p class="region-background-note"><button id="home-map-scope" class="text-button" type="button" hidden>查看完整线路</button></p>
+          <p id="home-background-note" class="region-background-note" role="status" aria-live="polite" hidden></p>
+
+          <section class="journey-tool" aria-labelledby="journey-title">
+            <div class="journey-tool-head">
+              <div><p class="eyebrow">QUICK JOURNEY</p><h3 id="journey-title">两站耗时查询</h3></div>
+              <div class="journey-actions"><button id="route-query-toggle" class="button dark" type="button">开始选站</button><button id="route-query-reset" class="button outline" type="button" hidden>重新选站</button></div>
+            </div>
+            <div class="journey-departure"><label>出发日期<input id="journey-date" class="input" type="date" disabled></label><label>出发时间<input id="journey-time" class="input" type="time" disabled></label></div>
+            <p id="journey-time-hint" class="journey-time-hint"></p>
+            <p id="journey-prompt" class="journey-prompt" aria-live="polite">开启后，在地图上依次点击起点和终点。</p>
+            <div id="journey-result" class="journey-result">选择两站后显示预计乘车时间。</div>
+          </section>
+
+          <div class="arrival-section">
+            <div class="panel-heading arrival-heading"><div><p class="eyebrow">03 / ARRIVAL ESTIMATE</p><h2 id="arrival-title">预计到站</h2></div><span id="eta-refresh" class="quiet">--</span></div>
+            <div id="arrival-list" class="arrival-list"><div class="empty-state">选择车站后查看预计到站</div></div>
+            <p class="disclaimer">预计到站按最近一次列车观测与站间演示耗时计算；演示列车不代表北京地铁官方实时信息。</p>
+          </div>
+        </section>
+
+        <aside class="side-panel activity-panel">
+          <div class="panel-heading"><div><p class="eyebrow">04 / RECENT VIEWS</p><h2>最近查看</h2></div><span class="quiet">最多 10 次</span></div>
+          <div id="history-list" class="history-list"></div>
+          <div class="activity-note"><span class="note-mark">↗</span><p>点击历史记录可在地图中重新定位对应车站。记录保存在本机服务中。</p></div>
+        </aside>
+      </div>
+
+    </main>
+
+    <main id="health-page" class="page-view" hidden>
+      <section class="health-intro">
+        <p class="eyebrow">DATA OBSERVABILITY / BEIJING</p>
+        <h1 id="health-intro-title">数据源健康度，<br><em>按线路与时间持续追踪。</em></h1>
+        <p id="health-intro-copy">查看每条线路的接收成功率、匹配率、异常比例和更新时间；质量趋势从新采集的数据逐步累积。</p>
+      </section>
+      <section class="operations">
+        <div class="operations-heading"><div><p class="eyebrow">05 / DATA PIPELINE</p><h2>数据采集与质量</h2></div><span id="source-status" class="source-status">等待数据</span></div>
+        <section class="health-card" aria-labelledby="health-title">
+          <div class="health-heading">
+            <div><p class="eyebrow">SOURCE RELIABILITY</p><h3 id="health-title">数据源健康度与质量趋势</h3></div>
+            <div class="health-filters">
+              <select id="health-window" class="input" aria-label="统计时间范围"><option value="1h">最近 1 小时</option><option value="24h">最近 24 小时</option></select>
+              <select id="health-line" class="input" aria-label="选择线路"><option value="all">全网汇总</option></select>
+              <select id="health-metric" class="input" aria-label="趋势指标"><option value="success_rate">接收成功率</option><option value="matched_rate">匹配率</option><option value="stale_rate">过期比例</option><option value="discard_rate">导入丢弃比例</option><option value="duplicate_rate">重复比例</option><option value="out_of_order_rate">乱序比例</option><option value="missing_fields_rate">缺字段比例</option></select>
+            </div>
+          </div>
+          <div id="health-summary" class="health-summary"></div>
+          <div class="health-chart-wrap"><svg id="health-chart" viewBox="0 0 960 220" role="img" aria-label="线路数据质量趋势图"></svg></div>
+          <p id="health-note" class="health-note">趋势按线路和采集批次统计。</p>
+          <div class="health-table-wrap"><table class="health-table"><thead><tr><th>线路</th><th>最近观测</th><th>接收成功率</th><th>匹配率</th><th>过期</th><th>重复</th><th>乱序</th><th>缺字段</th></tr></thead><tbody id="health-lines"></tbody></table></div>
+        </section>
+        <section id="import-quality-report" class="quality-report-card" aria-label="原始导入质量报告"></section>
+        <div class="operations-grid">
+          <div class="quality-card">
+            <h3>数据质量记录</h3>
+            <div id="quality-counts" class="quality-counts"></div>
+            <div id="issue-list" class="issue-list"></div>
+          </div>
+          <div class="source-card">
+            <h3>接入自己的数据</h3>
+            <p>上传线路或列车更新 JSON / CSV；也可填写返回更新数据的 HTTP 地址，服务端每 60 秒采集一次。</p>
+            <div class="import-row"><select id="import-kind" class="input"><option value="updates">列车更新</option><option value="stations">线路站点</option></select><input id="data-file" type="file" accept=".json,.csv,application/json,text/csv" class="file-input"><button id="import-button" class="button dark">导入文件</button></div>
+            <label class="field-label" for="source-url">定时采集地址 · JSON 或 CSV</label>
+            <div class="url-row"><input id="source-url" class="input" type="url" placeholder="https://example.com/train-updates.json"><select id="source-format" class="input"><option value="json">JSON</option><option value="csv">CSV</option></select><button id="save-source" class="button outline">保存</button></div>
+            <div class="source-actions"><button id="demo-reset" class="text-button">恢复演示数据 ↗</button><a href="/api/state" target="_blank" rel="noopener">查看原始状态 API ↗</a></div>
+            <p id="action-message" class="action-message" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><span>BEIJING METRO DATA LAB / INITIAL PROTOTYPE</span><span>线路站序参考北京地铁官网 · 坐标与站间时长仅供演示</span></footer>
+  </div>
+  <script src="/map-markers.js?v=20261007-markers"></script>
+  <script src="/map-colors.js?v=20261014-seq-rail-groups"></script>
+  <script src="/journey.js?v=20261007-markers"></script>
+  <script src="/quality-report.js?v=20261105-storage"></script>
+  <script src="/region-map.js?v=20261102-calgary-names-v3"></script>
+  <script src="/map-views.js?v=20261102-vancouver"></script>
+  <script src="/app.js?v=20261102-calgary-names-v3"></script>
+  <dialog id="storage-dialog" aria-labelledby="storage-title" style="max-width:620px;width:calc(100% - 32px);padding:24px;border:1px solid #bbb">
+    <h2 id="storage-title">清理存储</h2>
+    <p>清理无引用的旧时刻表、过期临时文件，并精简质量明细。保留已保存城市、有效地图、内置数据、数据源目录及导入备份。</p>
+    <p><label><input type="checkbox" id="storage-downloads"> 同时清除下载缓存（再次导入需联网下载）</label></p>
+    <p><label><input type="checkbox" id="storage-diagnostics" checked> 清除 7 天前的测试截图与日志</label></p>
+    <p><label><input type="checkbox" id="storage-unused-maps" checked> 清除已不在城市列表中的旧图包、图标（保留 7 天）</label></p>
+    <p>质量报告保留完整统计，每类最多 50 条示例、每份最多 2000 条；最近 24 小时生成的文件暂不回收。</p>
+    <div id="storage-summary" style="white-space:pre-line" role="status" aria-live="polite"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button type="button" class="button outline" id="storage-scan">重新扫描</button><button type="button" class="button dark" id="storage-clean" disabled>清理所列文件</button><button type="button" class="button outline" id="storage-close">关闭</button></div>
+  </dialog>
+  <script src="/storage.js?v=20261105-storage"></script>
+</body>
+</html>

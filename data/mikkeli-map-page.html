@@ -1,0 +1,1320 @@
+
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" lang="fi">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta content="Z41Musyc4Kd0bgJ-nv8Ym5QAcBUBCDzKv6-hHSAfLyDRDViUKUXvNSliPCLSI__uiA-872h2YlTuLijN-Bgy6EeTh-tOzYRGZOFKIVv5C1M1" name="AntiForgeryToken" />
+    <meta content="fi" name="accept-language" />
+    <title>Mikkelin karttapalvelu</title>
+
+    <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no,width=device-width, height=device-height, shrink-to-fit=no">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <link rel="shortcut icon" href="/IMS/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="/IMS/favicon.ico" type="image/x-icon" />
+
+    <link href="/IMS/Content/angular?v=8Snj2VbfzCdxsqonPNab-VAfBStEj2_ttK_NmoDVbOE1" rel="stylesheet"/>
+
+    <link href="/IMS/Content/themes/ui-default/css?v=A_DlTiHHMWbIaqrgTxkq-6a6AxhOxGi2Nm2N8Nvbsyw1" rel="stylesheet"/>
+
+    <link href="/IMS/Content/themes/ui-gray/css?v=Jf6Telxwa-QFSyxVGWw-9BQz7_KhnmIek0azoxD68ts1" rel="stylesheet"/>
+
+    <link href="/IMS/Content/css?v=0HjgFrXoxeRLi1KuX-JJFHjVgrgyZsABY65TaaTBpB41" rel="stylesheet"/>
+
+    
+
+    <script src="/IMS/bundles/jquery?v=-zq68B3-TYAIgCEeSI8G_aDeelhL1oGRFlxBqoiPLQM1"></script>
+
+
+    <script src="/IMS/bundles/angular?v=spI9VWudxBpHRoTVnqHokJdkd01qxewalmoOM3Duc4Q1"></script>
+
+
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,700' rel='stylesheet' type='text/css'>
+
+    <script src="/IMS/bundles/angular-material?v=EcdCwW5cjeAb9Ev1pbigaO8m0EZRfJnfsqP95LyaKzY1"></script>
+
+
+    <script src="/IMS/bundles/jqueryui?v=MDIKTNZmTKdzvJy23VzUaGpfGYw16PdvZNX6tDIEgyQ1"></script>
+
+
+    <script src="/IMS/bundles/leaflet?v=FTJVALn7v8IGc6k7qXeyLq1r4g0x51hHpigXN0JL6oo1"></script>
+
+
+    <script src="/IMS/bundles/jqueryplugins?v=rODGu4CGH1YhM3roFBrTrv054Kin_m00ilV6_bdjf_I1"></script>
+
+
+    <script src="/IMS/bundles/tekla-mvc-common?v=uay9bF2kxSdN5FYZ5OICTLjX2649MM6eXpLKua9yyq41"></script>
+
+
+
+    <script src="/IMS/bundles/imscore?v=G3ob28axnml9DJ8RoTAoFLLmwbG9Chr0Fvf-WjyWgC01"></script>
+
+    <script src="/IMS/bundles/imssite?v=89SK8zf1Tr1idrsIRkMPphuXilTlIhpGYcrSLLGyp6I1"></script>
+
+    <script src="/IMS/bundles/turf?v=-sXtROyeUM01uE3DJXX8btS1K9mWMwgi08_k7FapFUI1"></script>
+
+
+    <script src="/IMS/scripts/tinymce/tinymce.min.js"></script>
+
+    
+</head>
+
+<body class="tekla tekla-ims area-map">
+    
+
+<div id="body" class="loading">
+    <div class="content-wrapper main-content">
+        
+
+
+    <div ng-app="imsApp">
+        <div id="lmapcontainer" class="tekla-map" style="background-color: white; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; z-index: 2;">
+</div>
+<div id="webglViewerWrapper" style="width: 100%; height: 100%; position: absolute; left: 0px; top: 0px;">
+</div>
+
+
+        
+<div class="dt-footer-container disable-pinch-zoom disable-map-events">
+    <div style="position: relative;">
+        <div class="noprint" style="float: right">
+            <a href="https://upa.trimble.com/fi/toimialat/julkishallinto" target="_blank">
+            <img style="padding-top:1px; height: 16px; padding-right: 2px;" draggable="false" src="/IMS/Images/brandLogo_color.gif" /></a>
+        </div>
+
+            <div class="noprint dt-footer-block dt-footer-coordinates" style="float: right">
+                <span style="z-index: 10; text-align: right;" id="coordinatediv"></span>
+            </div>
+
+        <div class="dt-map-scale dt-footer-block">
+            <span id="scaletext">&nbsp;500 m&nbsp;</span>
+            <div id="scalebar" class="dt-map-ruler" style="width: 63px;"></div>
+        </div>
+
+        <div class="dt-footer-block">
+            <div id="copy1" class="dt-map-copyright">
+
+            </div>
+        </div>
+    </div>
+    <div class="clear"></div>
+</div>
+
+
+        
+
+        <div id="map-login-toolbar">
+            <div style="position: relative;">
+                <div class="login-container" style="float: right;">
+
+                        <span>
+                            <a class="btn" href="/IMS/fi/Account?ReturnUrl=%2FIMS%2Ffi%2FMap">Kirjaudu sis&#228;&#228;n</a>
+                        </span>
+                </div>
+
+                <div class="language-selector map-language-selector" style="z-index: 1000; float: right; margin-right: 6px;">
+                    
+
+
+<script type="text/javascript">
+    $(function () {
+        Tekla.LanguageSelector.init();
+    });
+</script>
+
+    <div class="language-selector">
+        <button title="Valitse kieli"
+                class="language-selector language-elem-fin">
+            fin
+        </button>
+        <ul class="language-selector">
+                <li>
+                    <a tabindex="-1" class="language-elem-swe do-return" href="/IMS/sv/Map">P&#229; svenska</a>
+                </li>
+                <li>
+                    <a tabindex="-1" class="language-elem-eng do-return" href="/IMS/en/Map">In English</a>
+                </li>
+        </ul>
+    </div>
+
+                </div>
+
+
+
+            </div>
+        </div>
+
+        <div id="map-toolbar" class="disable-map-events">
+
+            <div class="toolbar-action" title="Ty&#246;kalut">
+                <a id="ims-tb-settings">
+                    <span class="toolbar-icon32 toolbar-settings"></span>
+                </a>
+            </div>
+            
+            <div class="toolbar-action" title="Et&#228;isyyden mittaus">
+                <a id="ims-tb-distance">
+                    <span class="toolbar-icon32 toolbar-distance"></span>
+                </a>
+            </div>
+
+            <div class="toolbar-action toolbar-action-geoloc" title="N&#228;yt&#228; oma sijainti">
+                <a id="ims-tb-geoloc">
+                    <span class="toolbar-icon32 toolbar-geoloc"></span>
+                </a>
+            </div>
+
+            <div class="toolbar-action" title="L&#228;henn&#228;">
+                <a id="ims-tb-zoomin">
+                    <span class="toolbar-icon32 toolbar-zoomin"></span>
+                </a>
+            </div>
+
+            <div class="toolbar-action" title="Loitonna">
+                <a id="ims-tb-zoomout">
+                    <span class="toolbar-icon32 toolbar-zoomout"></span>
+                </a>
+            </div>
+            <div class="clear"></div>
+
+            <div id="menu-settings" class="popup-menu-container popup-autoclose">
+                <ul>
+
+
+                        <li class="action-pointcloud-settings-li">
+                            <a class="action-pointcloud-settings" href="javascript:void(0);">Pistepilviasetukset</a>
+                        </li>
+
+                        <li class="action-myobjects-li">
+                            <a class="action-myobjects" href="javascript:void(0);">Omat kohteet</a>
+                        </li>
+
+                        <li class="action-print-li">
+                            <a class="action-print" href="javascript:void(0);" title="Tulosta">
+                                Tulosta
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="action-locationlink" href="javascript:void(0);" title="Karttalinkki">
+                                Karttalinkki
+                            </a>
+                        </li>
+                        <li class="action-embedmap-li">
+                            <a class="action-embedmap" href="javascript:void(0);" title="Upota kartta">
+                                Upota kartta
+                            </a>
+                        </li>
+                </ul>
+            </div>
+        </div>
+
+        
+<div ng-controller="VisibleLayersCtrl">
+    <div id="visible-layers" ng-cloak>
+        <div class="visible-layers-container">
+            <div ng-class="{'isclosed': listClosed}">
+                <div id="layerlist-header" class="visible-layers-header" ng-click="toggle()">
+                    <div class="header-title">
+                        Kartalla n&#228;kyviss&#228;
+                    </div>
+                    <div class="header-icon">
+                        <span class="toolbar-icon24 toolbar-arrow24" style="display: inline-block"></span>
+                    </div>
+                    <div class="clear"></div>
+                </div>
+                <div class="visible-layers-content" id="visible-layers-content">
+                    <div as-sortable="sortableOptions" data-ng-model="visibleLayers" id="visible-layers-sortable">
+                        <div ng-class="{'threed-layer': layer.threed, 'twod-layer': !layer.threed}" style="border-bottom: 1px solid gray;" ng-repeat="layer in visibleLayers" as-sortable-item>
+                            <div  class="layer" as-sortable-item-handle>
+                                <div class="aicon">
+                                    <div ng-if="layer.isremovable" ng-click="hideLayer(layer)" style="cursor: pointer;" title="Piilota taso">
+                                        <span class="toolbar-icon24 toolbar-close24"></span>
+                                    </div>
+                                </div>
+                                <div ng-class="{'outside':layer.hidden}" class="name noselect">{{ layer.name }}</div>
+                                <div class="actions">
+                                    <div class="aicon">
+                                        <div ng-if="layer.islegend || layer.ismetadata" ng-click="showInfo(layer)" style="cursor: pointer;"
+                                             title="N&#228;yt&#228; lis&#228;tiedot">
+                                            <span class="toolbar-icon24 toolbar-info24"></span>
+                                        </div>
+                                    </div>
+                                    <div class="aicon">
+                                        <div ng-if="layer.isopacity" ng-click="toggleOpacity(layer)" style="cursor: pointer;" title="L&#228;pin&#228;kyvyys">
+                                            <span class="toolbar-icon24 toolbar-opacity24"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div ng-if="layer.isopacity && layer.showOpacity" ui-slider="slider.options" min="0" max="1" step="0.05" use-decimals ng-model="layer.opacity" class="slider"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div resizable class="map-metadata" id="map-metadata" ng-show="visible">
+        <div class="draggable-title" style="width: 100%; ">
+            <a  style="float: right; margin: 4px;" ng-click="closeInfo();" title="Sulje"
+               class="toolbar-icon24 toolbar-close24"></a>
+            <ul>
+                <li ng-repeat="tab in tabs"
+                    ng-class="{active:isActiveTab(tab.type)}"
+                    ng-click="onClickTab(tab)">
+                    {{tab.title}}
+                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="tab-content">
+            <div ng-repeat="tab in tabs">
+                <div ng-show="isActiveTab(tab.type)">
+                    <div class="content" ng-if="tab.datatype == 'image' ">
+                        <img ng-src="{{tab.content}}" />
+                    </div>
+                    <div ng-if="tab.datatype == 'content'">
+                        <div class="content" ng-bind-html="tab.content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        
+<div id="myobjects-container" class="myobjects noprint disable-pinch-zoom">
+    <a class="toolbar-icon24 toolbar-close24 myobjects-close" title="Sulje" href="#"></a>
+
+    <div class="collection-overlay">
+        <div class="animation-loading-big animation-loading-big-center" title="Ladataan..."></div>
+    </div>
+    <div class="collection-properties-content container-part">
+        <div class="myobjects-header myobjects-draggable">
+            <div class="collection-properties-title">Kokoelman ominaisuudet</div>
+            <div class="clear"></div>
+        </div>
+        <div class="collection-properties-form">
+            <div>
+                <label for="collection-name-edit">Nimi</label>
+                <input id="collection-name-edit" class="collection-name-edit" maxlength="256" />
+            </div>
+            <div>
+                <label for="collection-explanation-edit">Selitys</label>
+                <textarea id="collection-explanation-edit" class="collection-explanation-edit" maxlength="256"
+                          rows="3" cols="1"></textarea>
+            </div>
+            <div class="collection-properties-buttons">
+                <button class="button-cancel small">Peru</button>
+                <button class="button-save small">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="myobjects-content container-part">
+        <div class="myobjects-header myobjects-draggable">
+            <ul class="myobjects-tabs tabItems">
+                <li><a class="active tab-link-myobjects" href="#my-objects">Omat kohteet</a></li>
+                <li><a class="tab-link-mycollections" href="#my-collections">Omat kokoelmat</a></li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+
+        <div class="tabDetails">
+
+            <div data-tab="my-objects" class="myobjects-tab tabContents">
+
+                <div class="tab-actions clearfix">
+                    <a class="myobjects-shortlink">Karttalinkki kokoelmaan</a>
+                    <a class="myobjects-menu"><span style="float:left">Toiminnot</span><span class="icon icon-right icon-ims icon-down-small"></span></a>
+                    <div class="clear"></div>
+                </div>
+
+                <div class="myobjects-action-menu">
+                    <ul>
+                        <li class="collection-show-all"><a href="#objects-show-all">N&#228;yt&#228; kohteet kartalla</a></li>
+                        <li class="collection-delete-all"><a href="#objects-delete-all">Poista kaikki kohteet</a></li>
+                        <li class="collection-properties"><a href="#collection-properties">Kokoelman ominaisuudet</a></li>
+                    </ul>
+                </div>
+                <div class="scroll-container">
+
+                        <div class="esite-collection" style="display:none">
+                            <div class="collection-header" >
+                                <div class="collection-data">
+                                    <a class="esite-name" href="#">Valitut tontit</a>
+                                </div>
+                                <div class="collection-data-right">
+                                    <button class="esite-apply button-save small" title="Tee tonttihakemus">Tee tonttihakemus</button>                           
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div class="myobjects-list-content">
+                                <div class="esite-list"></div>
+                            </div>
+                        </div>
+
+                    <div class="collection-header clearfix">
+
+                        
+                        <div class="collection-data">
+                            <a class="collection-name" href="#">Tallentamaton kokoelma</a>
+                        </div>
+                      
+                        <div class="clear"></div>
+                    </div>
+
+                    <div class="myobjects-list-content">
+                        <div class="myobjects-list-help">Lisää omia kohteita piirtämällä tai valitsemalla <b>Lisää omiin kohteisiin</b> hakukohteen tiedoista.</div>
+                        <div class="myobjects-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div data-tab="my-collections" class="mycollections-tab tabContents">
+
+                <div class="scroll-container">
+                        <div class="mycollections-list-help"><b>Kirjautumalla</b> palveluun voit tallentaa omia kohteita kokoelmiksi, joita voit myöhemmin muokata.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="myobjects-footer">
+            <a class="icon-ims32 icon-left icon-drawpoint32 draw-point" href="#" title="Lis&#228;&#228; kohde"></a>
+            <a class="icon-ims32 icon-left icon-drawpolyline32 draw-polyline" href="#" title="Piirr&#228; viivaketju"></a>
+            <a class="icon-ims32 icon-left icon-drawpolygon32 draw-polygon" href="#" title="Piirr&#228; alue"></a>
+            <a class="icon-ims32 icon-left icon-setpresentation32 set-presentation" href="#" title="Valitse piirroksen ulkoasu"></a>
+    </div>
+
+</div>
+
+        
+
+
+<div class="city-logo">
+    <a href="/IMS/"  title="Etusivulle">
+        <img src="/IMS/Images/cityLogo.client.png" />
+    </a>
+</div>
+
+        <div id="menu-shortcuts">
+    <div class="shortcuts">
+        <div class="shortcut-container" title="Valitse karttan&#228;kym&#228;">
+            <span class="shortcut shortcut-basemaps"></span>
+        </div>
+
+        <div class="shortcut-container" title="Valitse kartalla n&#228;kyv&#228;t tiedot">
+            <span class="shortcut shortcut-layers"></span>
+        </div>
+    </div>
+</div>
+        
+<div id="search-container" class="disable-pinch-zoom">
+    <div id="search-container-box" class="noprint">
+        <div class="searchbox-hamburger-container">
+            <button aria-label="Valikko" title="Valikko" id="searchbox-hamburger" style="width: 32px; height: 32px;"
+                    class="searchbox-hamburger mob-menu-toggle"></button>
+        </div>
+
+        <div id="searchbox" role="search" class="searchbox noprint">
+            <form id="search" name="search" onsubmit="return false;">
+                <div>
+                    <div style="position: relative;">
+                        <input id="Op" type="hidden" value="All" />
+                        <input id="uid" type="hidden" value="" />
+                        <input autofocus="autofocus"
+                               aria-label="Hae karttapalvelusta"
+                               placeholder="Hae, esim. Raatihuoneenkatu"
+                               autocomplete="off" id="q" name="q" autocapitalize="off"
+                               class="searchboxinput" aria-haspopup="false" role="combobox"
+                               aria-autocomplete="both" spellcheck="false">
+                    </div>
+                </div>
+                <div class="searchbox-searchbutton-container">
+                    <button aria-label="Hae" id="searchbox-searchbutton"
+                            class="searchbox-searchbutton"></button>
+                </div>
+            </form>
+
+            <div class="searchbox-additionalsearch-container" title="Lis&#228;&#228; hakutoimintoja">
+                <button aria-label="Lis&#228;&#228; hakutoimintoja" id="searchbox-additionalsearch"
+                        class="searchbox-additionalsearch"></button>
+            </div>
+
+            <a id="clear-search" class="clear-search-container" href="javascript:void(0)" role="button"
+               title="Tyhjenn&#228; hakutulokset">
+                <span class="searchbox-close" aria-label="Tyhjenn&#228; hakutulokset"></span>
+            </a>
+        </div>
+    </div>
+    <div id="additional-search-menu" class="popup-menu-container popup-autoclose">
+        <ul>
+            
+            <li class="action-servicesearch">Palveluhaku</li>
+        </ul>
+    </div>
+</div>
+
+
+        
+<div class="pane disable-pinch-zoom">
+    <div class="sw-pane sw-pane-visible">
+        <div tabindex="-1" class="sw-pane-content scrollable-y">
+            <div role="region" class="sw-pane-content-holder">
+                <div tabindex="-1" class="section-listbox section-listbox-root">
+                    <div class="content-searchbox-spacer noprint"></div>
+                    <div class="scrollable scrollable-show collapsible-content">
+                        <div class="pane-content" style="display: none" id="searchresults"></div>
+
+                        
+<div id="pane-search" class="pane-content" ng-controller="SearchResultsCtrl">
+    <div class="section-result-title" style="margin-left: 5px;" ng-show="searchResults.msg">
+        <p>{{ searchResults.msg}}</p>
+    </div>
+    <div role="listbox" tabindex="-1" class="section-listbox section-scrollbox scrollable-y scrollable-show">
+        <div ng-repeat="item in searchResults.items">
+
+            <div ng-show="item.subtitle">
+                <div style="margin: 10px; font-weight: bold; ">{{ item.subtitle}} </div>
+                <div role="presentation" class="section-divider section-divider-bottom-line" style="height: 0px;"></div>
+            </div>
+            
+            <div data-result-index="1" role="option" tabindex="0" ng-click="showItem(item)" class="section-result">
+                <div class="section-result-text-content">
+                    <div class="section-result-header">
+                        <div class="section-result-title-container">
+                            <div class="section-result-title">
+                                <span>{{ item.name }}</span>
+                            </div>
+                            <div ng-show="item.category">
+                                <span>{{ item.category }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div role="presentation" class="section-divider section-divider-bottom-line" style="height: 0px;"></div>
+        </div>
+    </div>
+</div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pane-toggle-button-container">
+            <button aria-label="Sulje sivuikkuna" title="Sulje sivuikkuna" class="sw-pane-toggle-button noprint"></button>
+        </div>
+    </div>
+</div>
+
+        
+<div id="mob-menu" class="menu-menu disable-pinch-zoom">
+    <div id="menu-mainmenu-content" class="menu-mainmenu-content">
+        <div id="mob-menu-contentarea" class="mob-menu-stretched" style="overflow: hidden; box-sizing: border-box;">
+            
+
+
+<div id="mob-menu-content-main" class="mob-menu-contentitem" style="margin-left: 0px;">
+    <ul class="menu-option-list">
+            <li class="menu-item">
+            <a id="mob-select-basemap" class="menu-command" data-target-div="menu-basemap-selector" data-source="menu-icon32-basemap">
+                    <div class="menu-item-box">
+        <span style="float: left;" class="menu-icon32 menu-icon32-basemap "></span>
+        <div class="menu-item-text">Valitse karttan&#228;kym&#228;</div>      
+        <div class="clear"></div>
+    </div>
+
+            </a>
+    </li>
+
+            <li class="menu-item">
+            <a id="mob-select-layers" class="menu-command" data-target-div="menu-layer-selector" data-source="menu-icon32-layers">
+                    <div class="menu-item-box">
+        <span style="float: left;" class="menu-icon32 menu-icon32-layers "></span>
+        <div class="menu-item-text">Valitse kartalla n&#228;kyv&#228;t tiedot</div>      
+        <div class="clear"></div>
+    </div>
+
+            </a>
+    </li>
+
+            <li class="menu-item">
+            <a id="mob-select-links" class="menu-command" data-target-div="menu-links-selector" data-source="menu-icon32-links">
+                    <div class="menu-item-box">
+        <span style="float: left;" class="menu-icon32 menu-icon32-links "></span>
+        <div class="menu-item-text">Linkkej&#228;</div>      
+        <div class="clear"></div>
+    </div>
+
+            </a>
+    </li>
+
+    <li class="menu-item">
+            <a style="text-decoration: none; " href="https://mikkeli.asiointi.fi/eFeedback/" target="_feedback">
+                    <div class="menu-item-box">
+        <span style="float: left;" class="menu-icon32 menu-icon32-feedback "></span>
+        <div class="menu-item-text">Siirry palautepalveluun</div>      
+        <div class="clear"></div>
+    </div>
+
+            </a>
+    </li>
+            <li class="menu-item">
+            <a id="mob-select-help" class="menu-command" data-target-div="menu-help-selector" data-source="menu-icon32-help">
+                    <div class="menu-item-box">
+        <span style="float: left;" class="menu-icon32 menu-icon32-help "></span>
+        <div class="menu-item-text">Tietoja palvelusta</div>      
+        <div class="clear"></div>
+    </div>
+
+            </a>
+    </li>
+    </ul>
+    <div class="mob-menu-bottom-links">
+        <a class="mob-menu-bottom-link" target="_blank" href="/IMS/fi/Account/TermsOfUse">K&#228;ytt&#246;ehdot</a>
+        |
+        <a class="mob-menu-bottom-link" target="_blank"  href="/IMS/fi/Account/PrivacyPolicy">Tietosuojaseloste</a>
+        |
+        <button type="button" class="link-button mob-menu-bottom-link show-cookie-dialog">Ev&#228;steasetukset</button>
+    </div>
+</div>
+
+        </div>
+    </div>
+    
+    <div id="mob-submenu-contentarea" class="mob-submenu-stretched">
+        
+    <div class="mob-menu-contentitem mob-submenu-contentitem menu-size100-auto" id="menu-basemap-selector" style="box-sizing: border-box; position: relative;">
+        <ul style="width: 100%; height: 100%; box-sizing: border-box; float: left;" id="basemap-switcher" class="basemap-switcher">
+        </ul>
+    </div>
+
+        <div class="mob-menu-contentitem mob-submenu-contentitem menu-size100-auto menu-layer-selector" id="menu-layer-selector"
+     style="box-sizing: border-box; position: relative;">
+
+    <div style="position: absolute; top: 0; right: 20px;" class="collapse" title="Supista kaikki"></div>
+    <div style="position: absolute; top: 0; right: 44px;" class="expand" title="Laajenna kaikki"></div>
+
+    <div id="layerTree" class="menu-size100-auto big-expander"></div>
+</div>
+        <div class="mob-menu-contentitem mob-submenu-contentitem menu-size100-auto menu-layer-selector" id="menu-threedlayer-selector"
+     style="box-sizing: border-box; position: relative;">
+    <div style="position: absolute; top: 0; right: 20px;" class="collapse" title="Supista kaikki"></div>
+    <div style="position: absolute; top: 0; right: 44px;" class="expand" title="Laajenna kaikki"></div>
+    <div id="threeDLayerTree" class="menu-size100-auto big-expander"></div>
+</div>
+
+        <script type="text/ng-template" id="trimbim/properties.html">
+    <div class="threed-properties">
+        <div class="caption">
+            Kohteen ominaisuudet
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <td>
+                        Ominaisuus
+                    </td>
+                    <td>
+                        Arvo
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                {{@each(it.Properties) => prop}}
+                <tr>
+                    <td>
+                        {{prop.key}}
+                    </td>
+                    <td>{{prop.value}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</script>
+
+        <div class="mob-menu-contentitem   mob-submenu-contentitem menu-size100-auto " id="menu-links-selector">
+    <div class="client-info-container">
+        <div style="width: 307px"> 
+
+
+</div>
+    </div>    
+</div>
+
+        <div class="mob-menu-contentitem   mob-submenu-contentitem menu-size100-auto " id="menu-collections-selector">
+</div>
+        <div class="mob-menu-contentitem   mob-submenu-contentitem menu-size100-auto" id="menu-help-selector">
+    <div style="overflow: auto; height: 100%;">
+        <div style="padding: 4px;">
+            
+
+<p class="help-index">Ohje</p>
+
+<ul class="help-index">
+    <li><a href="#IMS_EndUser_Navigation">Kartalla liikkuminen</a></li>
+    <li><a href="#IMS_EndUser_ChoosingMapView">Karttanäkymän valitseminen</a></li>
+    <li><a href="#IMS_EndUser_ShowingDataSets">Aineistojen näyttäminen kartalla</a></li>
+    <li><a href="#IMS_EndUser_ShowingYourLocation">Oman sijainnin näyttäminen</a></li>
+    <li><a href="#IMS_EndUser_MeasuringDistance">Etäisyyden mittaaminen</a></li>
+    <li><a href="#IMS_EndUser_Searching">Kohteiden hakeminen</a></li>
+    <li><a href="#IMS_EndUser_DeletingSearchResults">Hakutulosten poistaminen kartalta</a></li>
+    <li><a href="#IMS_EndUser_UsingServiceSearch">Palveluhaun käyttäminen</a></li>
+        <li><a href="#IMS_EndUser_CreatingMyObjects">Oman pistemäisen kohteen luominen</a></li>
+        <li><a href="#IMS_EndUser_CreatingMyObjectsLines">Oman viivaketjun luominen</a></li>
+        <li><a href="#IMS_EndUser_CreatingMyObjectsArea">Oman alueen luominen</a></li>
+        <li><a href="#IMS_EndUser_AddingSerachResultsToMyObjects">Hakutuloksen lisääminen Omiin kohteisiin</a></li>
+        <li><a href="#IMS_EndUser_MyCollections">Oman kokoelman tallentaminen</a></li>
+    <li><a href="#IMS_EndUser_GivingFeedback">Palautteen antaminen</a></li>
+        <li><a href="#IMS_EndUser_CreatingMapLink">Karttalinkin luominen</a></li>
+            <li><a href="#IMS_EndUser_Printing">Tulostaminen</a></li>
+            <li><a href="#IMS_EndUser_SigningIn">Kirjautuminen sisään</a></li>
+            <li><a href="#IMS_EndUser_CurrentIssues">Ajankohtaista</a></li>
+</ul>
+
+
+
+<div id="IMS_EndUser_Navigation" class="help-topic-title">Kartalla liikkuminen</div><p class="help-topic-shortdesc">Liiku kartalla käyttäen hiirtä, karttaikkunan zoomauspainikkeita tai pikavalikkotoimintoja.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step">Näkymän liikuttaminen: Liikuta karttaa hiirellä raahaamalla.</li><li class="help-topic-li-task-step"><p>Lähennä / Loitonna: Käytä hiiren rullaa tai karttaikkunan oikean reunan <img src='/IMS/GlobalResources/Images/IMS_ICO_ZoomIn.png' />- ja <img src='/IMS/GlobalResources/Images/IMS_ICO_ZoomOut.png' />-painikkeita. Näkymää voit lähentää myös kaksoisnapsauttamalla karttaa.</p></li><li class="help-topic-li-task-step">Lähennä rajatulle alueelle: Pidä vaihtonäppäin (Shift) alaspainettuna ja rajaa alue hiirellä.</li><li class="help-topic-li-task-step">Näkymän keskittäminen: Valitse hiiren oikealla painikkeella avautuvasta pikavalikosta Keskitä kartta tähän.</li></ol>
+
+<div id="IMS_EndUser_ChoosingMapView" class="help-topic-title">Karttanäkymän valitseminen</div><p class="help-topic-shortdesc">Valitse käytettävä karttanäkymä, esimerkiksi opaskartta tai ilmakuva.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step"><p>Napsauta Valitse karttanäkymä -välilehteä <img src='/IMS/GlobalResources/Images/IMS_ICO_Main_materialTab.png' />.</p></li><li class="help-topic-li-task-step">Valitse avautuvista karttanäkymäruuduista haluamasi näkymä.</li></ol>
+
+<div id="IMS_EndUser_ShowingDataSets" class="help-topic-title">Aineistojen näyttäminen kartalla</div><p class="help-topic-shortdesc">Näytä kartalla haluamasi aineistot, esimerkiksi kaupunginosien nimet ja postinumeroalueet.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step">Valitse kartalla näkyvät tiedot -välilehdellä, valitse aineisto, jonka haluat näkyviin karttaikkunaan.<p>Valittu aineisto näkyy oikean alakulman luettelossa, jossa aineiston voi poistaa näkyvistä <img src='/IMS/GlobalResources/Images/IMS_ICO_Close.png' />-painikkeella tai muuttaa sen läpinäkyvyyttä <img src='/IMS/GlobalResources/Images/IMS_ICO_Transparency.png' />-painikkeella.</p></li></ol>
+
+<div id="IMS_EndUser_ShowingYourLocation" class="help-topic-title">Oman sijainnin näyttäminen</div><p class="help-topic-shortdesc">Siirry kartalla tämänhetkiseen sijaintiisi.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step"><p>Napsauta Oma sijainti -kuvaketta (<img src='/IMS/GlobalResources/Images/IMS_ICO_OwnLocation.png' />) karttaikkunan oikeassa reunassa.</p>Sijainti näytetään selaimilla, jotka tukevat sijainnin näyttämistä.</li></ol>
+
+<div id="IMS_EndUser_MeasuringDistance" class="help-topic-title">Etäisyyden mittaaminen</div><p class="help-topic-shortdesc">Piirrä kartalle mittamerkintä.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step"><p>Napsauta Etäisyyden mittaus -kuvaketta (<img src='/IMS/GlobalResources/Images/IMS_ICO_Measure.png' />) karttaikkunan oikeassa reunassa.</p></li><li class="help-topic-li-task-step">Napsauta kartalla mittamerkinnälle aloituspiste ja sen jälkeen haluamasi muut pisteet.</li><li class="help-topic-li-task-step">Hiiren oikealla painikkeella avautuvan pikavalikon toiminnoilla voit lopettaa etäisyyden mittaamisen, poistaa viimeisimmän mittauspisteen, sekä koko tekemäsi mittamerkinnän.</li></ol>Tulos<p>Antamiesi pisteiden välinen etäisyys näkyy kartalla jokaisen miittaviivan keskellä Kokonaismatka aloituspisteestä alkaen näytetään jatkuvasti hiiren osoittimen vieressä ja viimeisen napsautetun pisteen yläpuolella.</p>
+
+<div id="IMS_EndUser_Searching" class="help-topic-title">Kohteiden hakeminen</div><p class="help-topic-shortdesc">Hae osoite- nimistö- ja hakukohteita. </p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step">Syötä hakukenttään haluamasi hakusana. Kirjoittaessasi hakukentän alla esitetään hakusanaasi parhaiten vastaavat tulokset.</li><li class="help-topic-li-task-step">Valitse hakutulos avautuvalta listalta tai napsauta Suurennuslasi-kuvaketta, jolloin hakutulokset esitetään sivupalkin Hakutulokset-välilehdellä.</li></ol><h2 class="help-section-title">Hakutulokset</h2><p>Hakutulokset esitetään sivupalkin Hakutulokset-välilehdellä aakkosjärjestyksessä. Hakutuloksissa on listattu hakua vastaavien kohteiden nimet ja kategoria, johon kohde kuuluu. Napsauttamalla hakutulosta karttanäkymä siirtyy hakukohteen alueelle.</p><p>Jos hakutuloksia on useita hyvin lähekkäin, on ne ryhmitelty kartalla ja nähdäksesi kaikki kohteet, pitää karttaa lähestyä.</p>
+
+<div id="IMS_EndUser_DeletingSearchResults" class="help-topic-title">Hakutulosten poistaminen kartalta</div><p class="help-topic-shortdesc">Poista hakutulokset kartalta.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step">Valitse hiiren oikealla painikkeella avautuvasta pikavalikosta Poista hakutulokset ja mittaukset kartalta.<p>Vaihtoehtoisesti napsauta <img src='/IMS/GlobalResources/Images/IMS_ICO_ClearMap.png' />.</p></li></ol>
+
+<div id="IMS_EndUser_UsingServiceSearch" class="help-topic-title">Palveluhaun käyttäminen</div><p class="help-topic-shortdesc">Hae erilaisia kohteita ja palveluita, esimerkiksi kouluja ja kirjastoja.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step">Napsauta hakupalkin nuolta ja valitse Palveluhaku. Avautuvaan ruutuun on listattu hakuluokkia. Napsauttamalla hakuluokan edessä olevaa +-merkkiä voit avata ikkunaan alaluokat.<p><img src='/IMS/GlobalResources/Images/IMS_ICO_Search.png' /></p></li><li class="help-topic-li-task-step">Napsauta haluamaasi hakuluokkaa. Valitsemasi hakuluokat listataan hakuruudun oikeaan reunaan ja luokkaan kuuluvat kohteet esitetään kartalla hakuluokkaa kuvaavalla symbolilla.</li><li class="help-topic-li-task-step">Poista hakuluokka haustasi napsauttamalla hakuluokan edessä olevaa punaista X-merkkiä.</li><li class="help-topic-li-task-step">Voit rajata hakua valitsemalla Hae vain ruudulla näkyvältä alueelta -valinnan, antamalla tuloksia rajaavan hakusanan hakuruudun alareunassa olevaan kenttään ja valitsemalla kentän viereiseltä listalta, mihin antamasi hakusana kohdistuu.</li></ol>
+
+<div id="IMS_EndUser_CreatingMyObjects" class="help-topic-title">Oman pistemäisen kohteen luominen</div><p class="help-topic-shortdesc">Luo haluamasi pistemäinen kohde kartalle. Luomasi kohteet voit tallentaa Omiin kokoelmiisi, jos olet luonut palveluun käyttäjätunnuksen ja kirjautunut sisään.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step"><p>Napsauta <img src='/IMS/GlobalResources/Images/IMS_ICO_Tools.png' /> ja valitse Omat kohteet.</p></li><li class="help-topic-li-task-step">Omat kohteet -ikkunassa, napsauta Lisää kohde -kuvaketta.</li><li class="help-topic-li-task-step">Napsauta kohteelle sijainti karttaikkunassa.</li><li class="help-topic-li-task-step">Kohteen viereen avautuvassa ikkunassa, anna kohteelle nimi, selitys ja halutessasi kohteeseen liittyvä URL-linkki tai kuvalinkki. Napsauta OK.</li></ol>
+
+<div id="IMS_EndUser_CreatingMyObjectsLines" class="help-topic-title">Oman viivaketjun luominen</div><p class="help-topic-shortdesc">Luo oma viivamainen kohde, esimerkiksi reitti. Luomasi kohteet voit tallentaa Omiin kokoelmiisi, jos olet luonut palveluun käyttäjätunnuksen ja kirjautunut sisään.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step"><p>Napsauta <img src='/IMS/GlobalResources/Images/IMS_ICO_Tools.png' /> ja valitse Omat kohteet.</p></li><li class="help-topic-li-task-step">Omat kohteet -ikkunassa, napsauta Piirrä viivaketju -kuvaketta.</li><li class="help-topic-li-task-step">Napsauta ketjulle aloituspiste karttaikkunassa ja sen jälkeen haluamasi muut pisteet.</li><li class="help-topic-li-task-step">Lopeta ketjun piirtäminen valitsemalla hiiren oikealla painikkeella avautuvasta pikavalikosta Lopeta piirto.</li><li class="help-topic-li-task-step">Kohteen viereen avautuvassa ikkunassa, anna kohteelle nimi, selitys ja halutessasi kohteeseen liittyvä URL-linkki. Napsauta OK.</li></ol>
+
+<div id="IMS_EndUser_CreatingMyObjectsArea" class="help-topic-title">Oman alueen luominen</div><p class="help-topic-shortdesc">Luo haluamasi alue kartalle. Luomasi kohteet voit tallentaa Omiin kokoelmiisi, jos olet luonut palveluun käyttäjätunnuksen ja kirjautunut sisään.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step"><p>Napsauta <img src='/IMS/GlobalResources/Images/IMS_ICO_Tools.png' /> ja valitse Omat kohteet.</p></li><li class="help-topic-li-task-step">Omat kohteet -ikkunassa, napsauta Piirrä alue -kuvaketta.</li><li class="help-topic-li-task-step">Napsauta alueelle kulmapisteet karttaikkunassa.</li><li class="help-topic-li-task-step">Lopeta piirto napsauttamalla alueen ensimmäistä pistettä.</li><li class="help-topic-li-task-step">Kohteen viereen avautuvassa ikkunassa, anna kohteelle nimi, selitys ja halutessasi kohteeseen liittyvä URL-linkki. Napsauta OK.</li></ol>
+
+<div id="IMS_EndUser_AddingSerachResultsToMyObjects" class="help-topic-title">Hakutuloksen lisääminen Omiin kohteisiin</div><p class="help-topic-shortdesc">Lisää tekemäsi haun tulos Omiin kohteisiisi.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step">Valitse tekemäsi haun tulos sivupalkin Hakutulokset-välilehdeltä tai kartalta.</li><li class="help-topic-li-task-step">Kohteen vihjeikkunassa kartalla, valitse Lisää omiin kohteisiin.</li></ol>
+
+<div id="IMS_EndUser_MyCollections" class="help-topic-title">Oman kokoelman tallentaminen</div><p class="help-topic-shortdesc">Tallenna lisäämäsi omat kohteet kokoelmaksi.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step">Omat kohteet -ikkunassa, tallenna listalla olevat kohteet napsauttamalla Tallenna.</li><li class="help-topic-li-task-step">Anna kokoelmalle nimi ja selitys ja napsauta Muuta.</li><li class="help-topic-li-task-step">Jos haluat lisätä kokoelmaan lisää kohteita, luo haluamasi kohteet ja napsauta Tallenna.</li></ol>Tulos<p>Tallentamiasi kokoelmia voit tarkastella Omat kokoelmat -välilehdellä.</p>
+
+<div id="IMS_EndUser_GivingFeedback" class="help-topic-title">Palautteen antaminen</div><p class="help-topic-shortdesc">Jos kaupungilla on käytössä palautepalvelu, voit antaa sen kautta palautetta kaupungin palveluista, toiminnasta ja päätöksenteosta, tai tehdä aloitteen kunnan toimintaa koskevissa asioissa.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step"><p>Siirry palautepalveluun napsauttamalla Siirry palautepalveluun -kuvaketta <img src='/IMS/GlobalResources/Images/IMS_ICO_FeedbackTab.png' /> ikkunan vasemmassa reunassa.</p></li></ol>
+
+<div id="IMS_EndUser_CreatingMapLink" class="help-topic-title">Karttalinkin luominen</div><p class="help-topic-shortdesc">Luo linkki valitsemaasi kohteeseen, kartan pisteeseen tai kartan alueeseen. Voit jakaa linkin myös sosiaalisen median palveluissa.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step"><p>Napsauta <img src='/IMS/GlobalResources/Images/IMS_ICO_Tools.png' /> ja valitse karttalinkki.</p></li><li class="help-topic-li-task-step">Avautuvassa ikkunassa, napsauta Tähtäin-kuvaketta ja napsauta haluamaasi pistettä kartalla.</li><li class="help-topic-li-task-step">Ikkunan yläreunan ruudussa näkyy osoittamastasi kohteesta muodostettu karttalinkki.</li><li class="help-topic-li-task-step">Anna linkille nimi Linkin nimi -kentässä.</li><li class="help-topic-li-task-step">Voit jakaa karttalinkin sähköpostilla, Facebookissa tai Twitterissä napsauttamalla karttalinkkiruudun kuvakkeita.</li></ol>
+
+<div id="IMS_EndUser_Printing" class="help-topic-title">Tulostaminen</div><p class="help-topic-shortdesc">Tulosta ruudun alueella näkyvä karttanäkymä.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step"><p>Napsauta <img src='/IMS/GlobalResources/Images/IMS_ICO_Tools.png' /> ja valitse Tulosta. Tulostettava näkymä aukeaa uuteen ikkunaan.</p></li><li class="help-topic-li-task-step">Kirjoita halutessasi tulostusikkunan ruutuun tulosteeseen liittyviä muistiinpanoja.</li><li class="help-topic-li-task-step">Jos olet tehnyt karttanäkymän alueella hakuja tai mittauksia ja haluat ne mukaan tulosteeseen, valitse tulostusikkunan yläkulmassa Tulosta kartalla näkyvät hakutulokset ja mittaukset.</li><li class="help-topic-li-task-step">Napsauta Tulosta...</li></ol>
+
+<div id="IMS_EndUser_SigningIn" class="help-topic-title">Kirjautuminen sisään</div><p class="help-topic-shortdesc">Kirjaudu sisään palveluun voidaksesi tallentaa ja tarkastella omia kokoelmiasi.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step">Valitse ikkunan oikeassa yläkulmassa Kirjaudu sisään. Jos sinulla ei ole käyttäjätunnusta, napsauta sisäänkirjautumisikkunassa Luo uusi käyttäjätunnus.</li></ol>
+
+<div id="IMS_EndUser_CurrentIssues" class="help-topic-title">Ajankohtaista</div><p class="help-topic-shortdesc">Sivupalkin Ajankohtaista-välilehdellä voit tarkastella kaupungin ajankohtaisia ilmoituksia.</p>Tee näin<ol class="help-topic-ol-task-steps"><li class="help-topic-li-task-step"><p>Napsauta <img src='/IMS/GlobalResources/Images/IMS_ICO_Current.png' /> ikkunan oikeassa ylänurkassa.</p></li><li class="help-topic-li-task-step">Punainen numero kuvakkeen yläkulmassa kertoo, kuinka monta ilmoitusta tarkasteluhetkellä on voimassa.</li><li class="help-topic-li-task-step"><p>Sulje ilmoitus napsauttamalla <img src='/IMS/GlobalResources/Images/IMS_ICO_Current.png' /> uudelleen.</p></li></ol>
+
+
+
+
+
+        </div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+        <div style="display: none;">
+            <div id="edit-bubble-template" class="bubble edit-bubble">
+    <a class="close-bubble icon-ims icon-close-small" href="javascript:void(0);" title="Sulje"></a>
+
+    <ul class="edit-bubble-tabs-header tabheader tabItems">
+        <li id="proptab"><a href="#BasicInfoTab">Kohde</a></li>
+        <li id="prestab"><a href="#PresentationTab">Ulkoasu</a></li>
+        <li id="desctab"><a href="#DescriptionTab">HTML-kuvaus</a></li>
+    
+    </ul>
+
+    <div class="tabDetails bubble-content">
+        <div class="tabContents" data-tab="BasicInfoTab">
+            <div class="edit-bubble-name element-container name">
+                <span class="edit-bubble-smalltext">Nimi</span>
+                <input name="name" placeholder="Kohteen nimi" maxlength="256" 
+                       type="text" value="" />
+            </div>
+
+            <div class="edit-bubble-explanation element-container explanation">
+                <span class="edit-bubble-smalltext">Selitys</span>
+                <textarea name="explanation" placeholder="Lis&#228;&#228; selitys" maxlength="256" 
+                          cols="1" rows="2"></textarea>
+            </div>
+
+            <div class="edit-bubble-width element-container width">
+                <span class="edit-bubble-smalltext">Leveys</span>
+                <input name="width" placeholder="" type="text" />
+            </div>
+
+            <div class="edit-bubble-url element-container url">
+                <span class="edit-bubble-smalltext">URL-linkki lis&#228;tietoja varten</span>
+                <input name="url" placeholder="URL-linkki lis&#228;tietoja varten" maxlength="2048" 
+                       type="text" value="" />
+            </div>
+
+            <div class="edit-bubble-imageurl element-container imageurl">
+                <span class="edit-bubble-smalltext">Kuvalinkki</span>
+                <input name="imageurl" placeholder="Kuvalinkki" maxlength="2048" 
+                       type="text" value="" />
+            </div>
+
+
+        </div>
+
+        <div class="tabContents presentation-tab" style="display:none" data-tab="PresentationTab">
+            <div class="presentation-mode-toggle">
+    <div class="presentationselector-container noprint">
+         <div class="presentationselector-typecontainer presentationselector-image">
+            <div class="presentationselector-section-title">Kuva</div>
+            <div class="presentationselector-controlset">
+                    <select  class="image-dropdown point-image image-dropdown update-presentation">
+
+
+<option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-blue.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-blue.png"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-green.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-green.png"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-orange.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-orange.png"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-violet.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-violet.png"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-yellow.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-yellow.png"></option><option selected="selected" title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer.png"></option>    </select>
+
+            </div>
+            <div class="clear"></div>
+        </div>
+
+        <div class="presentationselector-typecontainer presentationselector-line presentationselector-polygon">
+            <div class="presentationselector-section-title">Viiva</div>
+            <div class="presentationselector-controlset">
+                <input class="line-color colorpicker update-presentation" type="text" value="#333399"/>
+            </div>
+            <div class="presentationselector-controlset">
+                <label>L&#228;pin&#228;kyvyys</label>
+                <input class="line-transparency field-number update-presentation" type="number" value="30" min="1" max="100" />
+            </div>
+            <div class="clear"></div>
+            <div class="presentationselector-section-title">&nbsp;</div>
+            <div class="presentationselector-controlset">
+                <label>Leveys</label>
+                <input class="line-width field-number update-presentation" type="number" value="4" min="1" max="999"/>
+                <div class="clear"></div>
+            </div>
+            <div class="presentationselector-controlset presentationselector-linetype">
+                <select  class="image-dropdown line-type image-dropdown update-presentation">
+
+
+<option selected="selected" title="https://mikkeli.asiointi.fi/IMS/Images/LineStyles/solid.png" value="solid"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/LineStyles/dot.png" value="dot"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/LineStyles/longdash.png" value="longdash"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/LineStyles/dash.png" value="dash"></option>    </select>
+
+            <div class="clear"></div>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div class="presentationselector-typecontainer presentationselector-polygon presentationselector-polygon">
+        <div class="presentationselector-section-title">T&#228;ytt&#246;</div>
+        <div class="presentationselector-controlset">
+            <input class="fill-color colorpicker update-presentation" value="#333399" />
+            <div class="clear"></div>
+        </div>
+        <div class="presentationselector-controlset">
+            <label>L&#228;pin&#228;kyvyys</label>
+            <input class="fill-transparency field-number update-presentation" type="number" value="35" min="1" max="100" />
+            <div class="clear"></div>
+        </div>
+        <div class="clear"></div>
+    </div>
+</div>
+</div>
+
+        </div>
+
+        <div class="tabContents description-tab" style="display:none" data-tab="DescriptionTab">
+            <div class="edit-bubble-htmldescription element-container description">              
+                <textarea name="htmldescription" placeholder="Lis&#228;&#228; selitys" cols="1" rows="4"></textarea>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bubble-footer">
+
+        <div class="actionbar-button-container">
+            <button class="action-cancel button-grey small">Peru</button>
+            <button class="action-ok button-blue small">OK</button>
+        </div>
+
+        <div class="clear"></div>
+    </div>
+</div>
+
+<div id="edit-ea-bubble-template" class="bubble edit-bubble edit-ea-bubble">
+    <a class="close-bubble icon-ims icon-close-small" href="javascript:void(0);" title="Sulje"></a>
+    <div class="bubble-content">
+        <div class="edit-bubble-select">
+            <span class="edit-bubble-smalltext">Kadunnimi</span>
+            <select class="edit-ea-bubble-streetname" name="streetname"><option>dummy</option></select>
+        </div>
+
+        <div class="edit-bubble-number">
+            <span class="edit-bubble-smalltext">Osoitenumero</span>
+            <input name="addressnumber"/>
+        </div>
+    </div>
+
+    <div class="bubble-footer">
+        <div class="actionbar-button-container">
+            <button class="action-cancel button-grey small">Peru</button>
+            <button class="action-ok button-blue small">OK</button>
+        </div>
+        <div class="clear"></div>
+    </div>
+</div>
+
+<div id="edit-ext-bubble-template" class="bubble info-bubble">
+    <a class="close-bubble icon-ims icon-close-small" href="javascript:void(0);" title="Sulje"></a>
+    <div class="bubble-content">
+        <div>
+            <span class="name infotitle"></span>
+        </div>
+    </div>
+
+    <div class="bubble-footer">
+        <div class="clear"></div>
+    </div>
+</div>
+
+<div id="edit-eso-bubble-template" class="bubble edit-bubble edit-eso-bubble">
+    <a class="close-bubble icon-ims icon-close-small" href="javascript:void(0);" title="Sulje"></a>
+
+    <div class="bubble-content">
+        <div class="edit-bubble-select">
+            <span class="edit-bubble-smalltext">Hakuluokka</span>
+            <select name="category" class="eso-bubble-category"><option>dummy</option></select>
+        </div>
+
+        <div class="edit-bubble-name">
+            <span class="edit-bubble-smalltext">Nimi</span>
+            <input name="name" placeholder="Kohteen nimi" type="text" value="" />
+        </div>
+
+        <div class="edit-bubble-explanation">
+            <span class="edit-bubble-smalltext">Selitys</span>
+            <textarea name="explanation" placeholder="Lis&#228;&#228; selitys" cols="1" rows="2"></textarea>
+        </div>
+
+        <div class="edit-bubble-url">
+            <span class="edit-bubble-smalltext">URL-linkki lis&#228;tietoja varten</span>
+            <input name="url" placeholder="URL-linkki lis&#228;tietoja varten" type="text" value="" />
+        </div>
+
+        <div class="edit-bubble-image">
+            <span class="edit-bubble-smalltext">Kuva</span>
+                <select name="image"  class="image-dropdown">
+
+        <option value=""></option>
+
+<option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-blue.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-blue.png">pointer-blue.png</option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-green.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-green.png">pointer-green.png</option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-orange.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-orange.png">pointer-orange.png</option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-violet.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-violet.png">pointer-violet.png</option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-yellow.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-yellow.png">pointer-yellow.png</option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer.png">pointer.png</option>    </select>
+
+        </div>
+    </div>
+
+    <div class="bubble-footer">
+        <div class="actionbar-button-container">
+            <button class="action-cancel button-grey small">Peru</button>
+            <button class="action-ok button-blue small">OK</button>
+        </div>
+        <div class="clear"></div>
+    </div>
+</div>
+
+<div id="info-bubble-template" class="bubble info-bubble">
+    <a class="close-bubble icon-ims icon-close" href="javascript:void(0);" title="Sulje"></a>
+    <div class="bubble-content">
+        <div>
+            <span class="name infotitle"></span>
+            <span class="links"></span>
+        </div>
+        <div>
+            <div class="picture" style="float: left; padding-right: 5px;"></div>
+            <div class="explanation"></div>
+        </div>
+        <div class="clear"></div>
+        <div class="link-container">
+            <div class="externallinks"></div>
+            <div class="map-selection"></div>
+        </div>
+        <div class="clear"></div>
+    </div>
+    <div class="bubble-footer">
+        <div class="clear"></div>
+    </div>
+</div>
+<div id="short-info-bubble-template" class="bubble info-bubble info-bubble-short">
+   <div class="bubble-content">
+        <div>
+            <span class="name infotitle"></span>
+        </div>
+        <div class="clear"></div>
+    </div>
+</div>
+
+        </div>
+        <div id="map-object-selection" class="map-object-selection">
+    <a class="close-dialog icon-ims icon-close" data-bind="click: closeDialog(false)"></a>
+    <h3>Valitse kohde</h3>
+    <ul data-bind="foreach: objects">
+        <li data-bind="event: { mouseover: $parent.highlight, mouseout: $parent.clearHighlight }">
+            <span class="fu-icon32 fu-icon-eye" data-bind="click:$parent.highlight"></span>
+            <a class="map-selection-link" data-bind="click: $parent.select, text: Name"></a>
+        </li>
+    </ul>
+    <hr data-bind="visible: hasAdditionalObjects" />
+    <ul data-bind="foreach: additionalObjects">
+        <li>
+            <a class="map-selection-link" data-bind="text: Name, click: $parent.select"></a>
+        </li>
+    </ul>
+    <div class="map-selection-spinner" data-bind="visible:additionalObjectsLoading"></div>
+</div>
+
+        
+<div id="advancedSearch" class="dialog servicesearch" style="display: none; padding: 4px; background-color: white;
+    opacity: 0.95; z-index: 200; position: absolute; top: 82px; left: 450px; width: 500px;
+    height: 320px">
+    <form action="#" method="GET" id="advancedSearchForm" name="advancedSearchForm"
+     onsubmit="doAdvancedSearch(document.advancedSearchForm, true); return false;">
+    <div class="icon-ims icon-close" style="position: absolute; right: 4px; top: 4px; cursor: pointer;
+        z-index: 10000;" onclick="Tekla.ServiceSearch.clearqueue(); $('#advancedSearch').hide();">
+    </div>
+    <input type="checkbox" style="vertical-align: middle;" name="MapArea" id="MapArea" /><label
+        for="MapArea" style="vertical-align: middle;">Hae vain ruudulla n&#228;kyv&#228;lt&#228; alueelta</label>
+    <div style="clear: both"> </div>
+    <div style="padding-top: 5px;">
+        <div style="float: left; width: 255px">
+            <div id="expand-all" class="icon-ims icon-expand" style="position: absolute; left: 5px; top: 36px;
+                width: 11px; height: 11px; background-position: -24px -229px" title="Laajenna kaikki">
+            </div>
+            <div id="collapse-all" class="icon-ims icon-collapse" style="position: absolute; left: 5px; top: 52px;
+                width: 11px; height: 11px; background-position: -36px -229px" title="Supista kaikki">
+            </div>
+            <div id="servicetree" style="position: absolute; left: 25px; float: left; height: 250px;
+                overflow: hidden; border: 1px solid #d6d6d6; width: 230px; padding: 0px;">
+            </div>
+        </div>
+        <div id="selectedClasses" style="float: right; height: 250px; width: 225px; margin-left: 10px;
+            border: 1px solid #d6d6d6;">
+            <div id="selectedClassesList">
+            </div>
+        </div>
+    </div>
+    <div style="float: left; clear: both; padding: 8px 0 0 0;" > 
+
+    <input id="advancedq" type="text" name="Text" placeholder="Anna tuloksia rajaava hakusana"
+        value="" onchange="Tekla.ServiceSearch.queue();" onkeyup="Tekla.ServiceSearch.queue();"
+        style="width: 250px" />
+    <select name="Occ" style="margin-left: 15px; width: 150px" onchange="Tekla.ServiceSearch.queue();">
+        <option value="any" selected="selected">Mist&#228; vain</option>
+        <option value="obj">Kohteen nimest&#228;</option>
+        <option value="exp">Kohteen selityksest&#228;</option>
+        <option value="cat">Hakuluokan nimest&#228;</option>
+        <option value="url">Kohteen linkist&#228;</option>
+    </select>
+    </div>
+
+    <div style="float: right">
+
+    <input type="submit" style="margin-top: 8px" class="button-blue small" 
+    value="Hae" />
+    </div>
+    </form>
+</div>
+
+
+
+        <div class="html-window noprint" id="html-window-template">
+    <a class="close-window icon-ims icon-close-small" href="javascript:void(0);" title="Sulje"></a>
+    <div class="html-window-title">Kaavam&#228;&#228;r&#228;ykset</div>
+    <div class="html-window-container" unselectable="on">
+        <div  class="html-window-content">
+        </div>
+    </div>
+    <div class="html-window-footer"></div>
+</div>
+
+
+        <div id="maplink-template" class="maplink">
+    <a title="Sulje" class="close-element toolbar-icon24 toolbar-close24"></a>
+    <div class="maplink-content">
+        <div class="maplink-title">
+            <span class="title">Kopioi karttalinkki</span>            
+        </div>
+        <div class="maplink-locationlink"></div>
+        <div class="maplink-name-row">
+            <div class="maplink-label-container">
+                <label>Linkin nimi</label>
+            </div>
+            <div class="maplink-middle-container">
+                <input class="maplink-name maplink-update" name="name" type="text" />
+            </div>
+
+            <div class="maplink-right-container">
+                <a class="action-share-email icon icon-ims icon-share-email" href="javascript:void(0);" title="L&#228;het&#228; linkki s&#228;hk&#246;postilla">b</a>
+                <a class="action-share-facebook icon icon-ims icon-share-facebook" href="javascript:void(0);" title="Jaa linkki Facebookissa">c</a>
+                <a class="action-share-twitter icon icon-ims icon-share-twitter" href="javascript:void(0);" title="Jaa linkki Twitteriss&#228;">d</a>
+            </div>
+            <div class="clear"></div>
+        </div>
+
+        <div class="maplink-coordinates-row">
+            <div class="maplink-label-container">
+                <label>Sijainti</label>
+            </div>
+            <div class="maplink-middle-container">
+                <input class="maplink-coordinates readonly" name="coordinates" readonly="readonly" type="text" />
+            </div>
+            <div class="maplink-right-container">
+                <a class="action-selectpos icon icon-ims icon-selectpos" href="javascript:void(0);" title="Osoita karttalinkin sijainti."></a>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+</div>
+
+        <div id="embedmap-template" class="embedmap">
+    <a title="Sulje"
+       class="close-element toolbar-icon24 toolbar-close24"></a>
+    <div class="embedmap-content">
+
+        <div class="embedmap-title">
+            <span class="title">Tee upotettu kartta</span>
+        </div>
+
+        <table>
+            <tr style="min-width: 250px;">
+                <td valign="top" style="padding-right: 10px;">
+                    <div class="subtitle">M&#228;&#228;rittele upotuksen koko</div>
+                    <div>
+                        <input class="embed-size px width" type="number" value="400" /> X  <input class="embed-size height px" type="number" value="400" /> pikseli&#228;
+                    </div>
+                    <hr />
+                    <div>
+                        <div class="subtitle">
+                            Sis&#228;llyt&#228; upotukseen
+                        </div>
+                    </div>                    
+                    <div>
+                        <label>
+                            <input name="zoom" class="embed-change zoom" type="checkbox" checked="checked" />
+                            Zoomauspainikkeet
+                        </label>
+                    </div>
+
+
+                    <div>
+                        <label>
+                            <input class="embed-change geoloc" type="checkbox" checked="checked" />
+                            Oma sijainti
+                        </label>
+                    </div>
+                    <div>
+                        <label>
+                            <input class="embed-change open" type="checkbox" checked="checked" />
+                            Linkki t&#228;yteen karttapalveluun
+                        </label>
+                    </div>
+
+                    <div>
+                        <label>
+                            <input class="embed-change basemapselector" type="checkbox" checked="checked" />
+
+                            Karttan&#228;kym&#228;n valinta
+                        </label>
+                    </div>
+                    <hr />
+                    <div class="subtitle">
+                        Kopioi upotuksen koodi lis&#228;tt&#228;v&#228;ksi
+                    </div>
+
+                    <input type="text" class="embedmap-locationlink" />     
+                    
+                    <button class="button-grey copy-to-clipboard">Kopioi leikep&#246;yd&#228;lle</button>
+                                   
+                </td>
+                <td>
+                    <div id="place-holder" style="background-color: lightgray;">
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+</div>
+
+
+        <div id="default-presentationselector" class="default-presentationselector">
+    <a class="close-element icon-ims icon-close" href="javascript:void(0);" title="Sulje"></a>
+    <div class="presentation-mode-toggle">
+    <div class="presentationselector-container noprint">
+         <div class="presentationselector-typecontainer presentationselector-image">
+            <div class="presentationselector-section-title">Kuva</div>
+            <div class="presentationselector-controlset">
+                    <select  class="image-dropdown point-image image-dropdown update-presentation">
+
+
+<option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-blue.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-blue.png"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-green.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-green.png"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-orange.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-orange.png"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-violet.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-violet.png"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-yellow.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer-yellow.png"></option><option selected="selected" title="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer.png" value="https://mikkeli.asiointi.fi/IMS/Images/MyObjectsMapImages/pointer.png"></option>    </select>
+
+            </div>
+            <div class="clear"></div>
+        </div>
+
+        <div class="presentationselector-typecontainer presentationselector-line presentationselector-polygon">
+            <div class="presentationselector-section-title">Viiva</div>
+            <div class="presentationselector-controlset">
+                <input class="line-color colorpicker update-presentation" type="text" value="#333399"/>
+            </div>
+            <div class="presentationselector-controlset">
+                <label>L&#228;pin&#228;kyvyys</label>
+                <input class="line-transparency field-number update-presentation" type="number" value="30" min="1" max="100" />
+            </div>
+            <div class="clear"></div>
+            <div class="presentationselector-section-title">&nbsp;</div>
+            <div class="presentationselector-controlset">
+                <label>Leveys</label>
+                <input class="line-width field-number update-presentation" type="number" value="4" min="1" max="999"/>
+                <div class="clear"></div>
+            </div>
+            <div class="presentationselector-controlset presentationselector-linetype">
+                <select  class="image-dropdown line-type image-dropdown update-presentation">
+
+
+<option selected="selected" title="https://mikkeli.asiointi.fi/IMS/Images/LineStyles/solid.png" value="solid"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/LineStyles/dot.png" value="dot"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/LineStyles/longdash.png" value="longdash"></option><option title="https://mikkeli.asiointi.fi/IMS/Images/LineStyles/dash.png" value="dash"></option>    </select>
+
+            <div class="clear"></div>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div class="presentationselector-typecontainer presentationselector-polygon presentationselector-polygon">
+        <div class="presentationselector-section-title">T&#228;ytt&#246;</div>
+        <div class="presentationselector-controlset">
+            <input class="fill-color colorpicker update-presentation" value="#333399" />
+            <div class="clear"></div>
+        </div>
+        <div class="presentationselector-controlset">
+            <label>L&#228;pin&#228;kyvyys</label>
+            <input class="fill-transparency field-number update-presentation" type="number" value="35" min="1" max="100" />
+            <div class="clear"></div>
+        </div>
+        <div class="clear"></div>
+    </div>
+</div>
+</div>
+
+</div>
+
+        <div class="toaster-container">
+    <div class="toaster-text"></div>
+</div>
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <script type="text/javascript">
+        //<![CDATA[
+        $(function () {
+            var options = {"collectionId":null,"collectionIsOwn":false,"isAuthenticated":false,"mapData":{"basemaps":[{"name":"MML_Taustakartta","label":"Taustakartta MML","copyright":"©Maanmittauslaitos","lastupdate":"Päivitetty 8.10.2024","cssClass":"MML_taustakartta","backgroundColor":"#ffffff","maplegendpath":null,"minZoom":9,"maxZoom":18,"maplevels":[{"wupp":256.0,"isrst":true},{"wupp":128.0,"isrst":true},{"wupp":64.0,"isrst":true},{"wupp":32.0,"isrst":true},{"wupp":16.0,"isrst":true},{"wupp":8.0,"isrst":true},{"wupp":4.0,"isrst":true},{"wupp":2.0,"isrst":true},{"wupp":1.0,"isrst":true},{"wupp":0.5,"isrst":true}],"scaledMaxZoom":21,"cssClass":"MML_taustakartta"},{"name":"MML_Ilmakuva","label":"Ilmakuva MML","copyright":"©Maanmittauslaitos","cssClass":"MML_ilmakuva","backgroundColor":"#000000","maplegendpath":null,"minZoom":9,"maxZoom":18,"maplevels":[{"wupp":256.0,"isrst":true},{"wupp":128.0,"isrst":true},{"wupp":64.0,"isrst":true},{"wupp":32.0,"isrst":true},{"wupp":16.0,"isrst":true},{"wupp":8.0,"isrst":true},{"wupp":4.0,"isrst":true},{"wupp":2.0,"isrst":true},{"wupp":1.0,"isrst":true},{"wupp":0.5,"isrst":true}],"scaledMaxZoom":21,"cssClass":"MML_ilmakuva"},{"name":"MML_Maastokartta","label":"Maastokartta MML","copyright":"©Maanmittauslaitos","cssClass":"MML_maastokartta","backgroundColor":"#b2b2b2","maplegendpath":null,"minZoom":9,"maxZoom":18,"maplevels":[{"wupp":256.0,"isrst":true},{"wupp":128.0,"isrst":true},{"wupp":64.0,"isrst":true},{"wupp":32.0,"isrst":true},{"wupp":16.0,"isrst":true},{"wupp":8.0,"isrst":true},{"wupp":4.0,"isrst":true},{"wupp":2.0,"isrst":true},{"wupp":1.0,"isrst":true},{"wupp":0.5,"isrst":true}],"scaledMaxZoom":21,"cssClass":"MML_maastokartta"},{"name":"Kantakartta_jul","label":"Kantakartta","copyright":"","lastupdate":"Päivitetty 23.10.2026","cssClass":"kantakartta","backgroundColor":"#ffffff","maplegendpath":null,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isrst":true},{"wupp":128.0,"isrst":true},{"wupp":64.0,"isrst":true},{"wupp":32.0,"isrst":true},{"wupp":16.0,"isrst":true},{"wupp":8.0,"isrst":true},{"wupp":4.0,"isrst":true},{"wupp":2.0,"isrst":true},{"wupp":1.0,"isrst":true},{"wupp":0.5,"isrst":true},{"wupp":0.25,"isrst":true},{"wupp":0.125,"isrst":true}],"scaledMaxZoom":22,"cssClass":"kantakartta"}],"namedAreas":null,"layers":[{"title":"Aluerajaukset","maplegendpath":"Aluerajauksia","hasmetadata":true,"iconClass":"dynatree-metadata","iconTitle":"Näytä lisätiedot","key":"Aluerajaukset","isFolder":true,"hideCheckbox":true,"children":[{"title":"Kuntarajat","maplegendpath":null,"icon":false,"key":"Locus_kuntarajat","order":199,"isrst":true,"minZoom":9,"maxZoom":18,"maplevels":[{"wupp":256.0,"isrst":true},{"wupp":128.0,"isrst":true},{"wupp":64.0,"isrst":true},{"wupp":32.0,"isrst":true},{"wupp":16.0,"isrst":true},{"wupp":8.0,"isrst":true},{"wupp":4.0,"isrst":true},{"wupp":2.0,"isrst":true},{"wupp":1.0,"isrst":true},{"wupp":0.5,"isrst":true}],"scaledMaxZoom":22},{"title":"Kaupunginosat","maplegendpath":null,"icon":false,"key":"Hakukohde_kaupunginosat","order":198,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Kaupunginosat"]},{"wupp":128.0,"isvec":true,"info":["Kaupunginosat"]},{"wupp":64.0,"isvec":true,"info":["Kaupunginosat"]},{"wupp":32.0,"isvec":true,"info":["Kaupunginosat"]},{"wupp":16.0,"isvec":true,"info":["Kaupunginosat"]},{"wupp":8.0,"isvec":true,"info":["Kaupunginosat"]},{"wupp":4.0,"isvec":true,"info":["Kaupunginosat"]},{"wupp":2.0,"isvec":true,"info":["Kaupunginosat"]},{"wupp":1.0,"isvec":true,"info":["Kaupunginosat"]},{"wupp":0.5,"isvec":true,"info":["Kaupunginosat"]},{"wupp":0.25,"isvec":true,"info":["Kaupunginosat"]},{"wupp":0.125,"isvec":true,"info":["Kaupunginosat"]}]},{"title":"Alueiden kunnossapidon urakka-alueet","maplegendpath":null,"icon":false,"key":"Hakukohde_urakka-alueet","order":197,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Urakka-alueet"]},{"wupp":128.0,"isvec":true,"info":["Urakka-alueet"]},{"wupp":64.0,"isvec":true,"info":["Urakka-alueet"]},{"wupp":32.0,"isvec":true,"info":["Urakka-alueet"]},{"wupp":16.0,"isvec":true,"info":["Urakka-alueet"]},{"wupp":8.0,"isvec":true,"info":["Urakka-alueet"]},{"wupp":4.0,"isvec":true,"info":["Urakka-alueet"]},{"wupp":2.0,"isvec":true,"info":["Urakka-alueet"]},{"wupp":1.0,"isvec":true,"info":["Urakka-alueet"]},{"wupp":0.5,"isvec":true,"info":["Urakka-alueet"]},{"wupp":0.25,"isvec":true,"info":["Urakka-alueet"]},{"wupp":0.125,"isvec":true,"info":["Urakka-alueet"]}]},{"title":"Oppilasalueet alakoulu","maplegendpath":null,"icon":false,"key":"Hakukohde_oppilasalueet alakoulu","order":196,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Oppilasalueet alakoulu"]},{"wupp":128.0,"isvec":true,"info":["Oppilasalueet alakoulu"]},{"wupp":64.0,"isvec":true,"info":["Oppilasalueet alakoulu"]},{"wupp":32.0,"isvec":true,"info":["Oppilasalueet alakoulu"]},{"wupp":16.0,"isvec":true,"info":["Oppilasalueet alakoulu"]},{"wupp":8.0,"isvec":true,"info":["Oppilasalueet alakoulu"]},{"wupp":4.0,"isvec":true,"info":["Oppilasalueet alakoulu"]},{"wupp":2.0,"isvec":true,"info":["Oppilasalueet alakoulu"]},{"wupp":1.0,"isvec":true,"info":["Oppilasalueet alakoulu"]},{"wupp":0.5,"isvec":true,"info":["Oppilasalueet alakoulu"]},{"wupp":0.25,"isvec":true,"info":["Oppilasalueet alakoulu"]},{"wupp":0.125,"isvec":true,"info":["Oppilasalueet alakoulu"]}]},{"title":"Oppilasalueet yläkoulu","maplegendpath":null,"icon":false,"key":"Hakukohde_oppilasalueet yläkoulu","order":195,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Oppilasalueet yläkoulu"]},{"wupp":128.0,"isvec":true,"info":["Oppilasalueet yläkoulu"]},{"wupp":64.0,"isvec":true,"info":["Oppilasalueet yläkoulu"]},{"wupp":32.0,"isvec":true,"info":["Oppilasalueet yläkoulu"]},{"wupp":16.0,"isvec":true,"info":["Oppilasalueet yläkoulu"]},{"wupp":8.0,"isvec":true,"info":["Oppilasalueet yläkoulu"]},{"wupp":4.0,"isvec":true,"info":["Oppilasalueet yläkoulu"]},{"wupp":2.0,"isvec":true,"info":["Oppilasalueet yläkoulu"]},{"wupp":1.0,"isvec":true,"info":["Oppilasalueet yläkoulu"]},{"wupp":0.5,"isvec":true,"info":["Oppilasalueet yläkoulu"]},{"wupp":0.25,"isvec":true,"info":["Oppilasalueet yläkoulu"]},{"wupp":0.125,"isvec":true,"info":["Oppilasalueet yläkoulu"]}]},{"title":"Äänestysalueet","maplegendpath":null,"icon":false,"key":"Hakukohde_äänestysalueet","order":194,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Äänestysalueet"]},{"wupp":128.0,"isvec":true,"info":["Äänestysalueet"]},{"wupp":64.0,"isvec":true,"info":["Äänestysalueet"]},{"wupp":32.0,"isvec":true,"info":["Äänestysalueet"]},{"wupp":16.0,"isvec":true,"info":["Äänestysalueet"]},{"wupp":8.0,"isvec":true,"info":["Äänestysalueet"]},{"wupp":4.0,"isvec":true,"info":["Äänestysalueet"]},{"wupp":2.0,"isvec":true,"info":["Äänestysalueet"]},{"wupp":1.0,"isvec":true,"info":["Äänestysalueet"]},{"wupp":0.5,"isvec":true,"info":["Äänestysalueet"]},{"wupp":0.25,"isvec":true,"info":["Äänestysalueet"]},{"wupp":0.125,"isvec":true,"info":["Äänestysalueet"]}]},{"title":"Postinumeroalueet","maplegendpath":null,"icon":false,"key":"Hakukohde_postinumeroalueet","order":193,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Postinumeroalueet"]},{"wupp":128.0,"isvec":true,"info":["Postinumeroalueet"]},{"wupp":64.0,"isvec":true,"info":["Postinumeroalueet"]},{"wupp":32.0,"isvec":true,"info":["Postinumeroalueet"]},{"wupp":16.0,"isvec":true,"info":["Postinumeroalueet"]},{"wupp":8.0,"isvec":true,"info":["Postinumeroalueet"]},{"wupp":4.0,"isvec":true,"info":["Postinumeroalueet"]},{"wupp":2.0,"isvec":true,"info":["Postinumeroalueet"]},{"wupp":1.0,"isvec":true,"info":["Postinumeroalueet"]},{"wupp":0.5,"isvec":true,"info":["Postinumeroalueet"]},{"wupp":0.25,"isvec":true,"info":["Postinumeroalueet"]},{"wupp":0.125,"isvec":true,"info":["Postinumeroalueet"]}]},{"title":"Waltti-vyöhykkeet","maplegendpath":"https://mikkeli.asiointi.fi/selitteet/Walttivyohykkeet.png","hasmetadata":true,"iconClass":"dynatree-metadata","iconTitle":"Näytä lisätiedot","key":"Hakukohde_Walttivyöhykkeet","order":192,"isvec":true,"minZoom":8,"maxZoom":20,"maplevels":[{"wupp":512.0,"isvec":true,"info":["Walttivyöhykkeet"]},{"wupp":256.0,"isvec":true,"info":["Walttivyöhykkeet"]},{"wupp":128.0,"isvec":true,"info":["Walttivyöhykkeet"]},{"wupp":64.0,"isvec":true,"info":["Walttivyöhykkeet"]},{"wupp":32.0,"isvec":true,"info":["Walttivyöhykkeet"]},{"wupp":16.0,"isvec":true,"info":["Walttivyöhykkeet"]},{"wupp":8.0,"isvec":true,"info":["Walttivyöhykkeet"]},{"wupp":4.0,"isvec":true,"info":["Walttivyöhykkeet"]},{"wupp":2.0,"isvec":true,"info":["Walttivyöhykkeet"]},{"wupp":1.0,"isvec":true,"info":["Walttivyöhykkeet"]},{"wupp":0.5,"isvec":true,"info":["Walttivyöhykkeet"]},{"wupp":0.25,"isvec":true,"info":["Walttivyöhykkeet"]},{"wupp":0.125,"isvec":true,"info":["Walttivyöhykkeet"]}]}]},{"title":"Kiinteistöt ja rakennukset","maplegendpath":null,"icon":false,"key":"Kiinteistöt ja rakentaminen","isFolder":true,"hideCheckbox":true,"children":[{"title":"Kiinteistörajat ja tunnukset","maplegendpath":null,"icon":false,"key":"Locus_kiinteistot","order":191,"isrst":true,"minZoom":14,"maxZoom":20,"maplevels":[{"wupp":8.0,"isrst":true},{"wupp":4.0,"isrst":true},{"wupp":2.0,"isrst":true},{"wupp":1.0,"isrst":true},{"wupp":0.5,"isrst":true},{"wupp":0.25,"isrst":true},{"wupp":0.125,"isrst":true}],"scaledMaxZoom":21},{"title":"Kiinteistötiedot","maplegendpath":null,"icon":false,"key":"Hakukohde_kiinteisto","order":190,"isvec":true,"minZoom":17,"maxZoom":20,"maplevels":[{"wupp":1.0,"isvec":true,"info":["Kiinteistotiedot"]},{"wupp":0.5,"isvec":true,"info":["Kiinteistotiedot"]},{"wupp":0.25,"isvec":true,"info":["Kiinteistotiedot"]},{"wupp":0.125,"isvec":true,"info":["Kiinteistotiedot"]}]},{"title":"Rakennustiedot","maplegendpath":null,"icon":false,"key":"Hakukohde_rakennus","order":189,"isvec":true,"minZoom":17,"maxZoom":20,"maplevels":[{"wupp":1.0,"isvec":true,"info":["Rakennustiedot"]},{"wupp":0.5,"isvec":true,"info":["Rakennustiedot"]},{"wupp":0.25,"isvec":true,"info":["Rakennustiedot"]},{"wupp":0.125,"isvec":true,"info":["Rakennustiedot"]}]},{"title":"Rakennustapaohje","maplegendpath":null,"icon":false,"key":"Hakukohde_rakennustapaohje","order":188,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Rakennustapaohjeet"]},{"wupp":128.0,"isvec":true,"info":["Rakennustapaohjeet"]},{"wupp":64.0,"isvec":true,"info":["Rakennustapaohjeet"]},{"wupp":32.0,"isvec":true,"info":["Rakennustapaohjeet"]},{"wupp":16.0,"isvec":true,"info":["Rakennustapaohjeet"]},{"wupp":8.0,"isvec":true,"info":["Rakennustapaohjeet"]},{"wupp":4.0,"isvec":true,"info":["Rakennustapaohjeet"]},{"wupp":2.0,"isvec":true,"info":["Rakennustapaohjeet"]},{"wupp":1.0,"isvec":true,"info":["Rakennustapaohjeet"]},{"wupp":0.5,"isvec":true,"info":["Rakennustapaohjeet"]},{"wupp":0.25,"isvec":true,"info":["Rakennustapaohjeet"]},{"wupp":0.125,"isvec":true,"info":["Rakennustapaohjeet"]}]},{"title":"Suunnittelutarvealueet","maplegendpath":null,"icon":false,"key":"Hakukohde_suunnittelutarvealueet","order":187,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Suunnittelutarvealueet"]},{"wupp":128.0,"isvec":true,"info":["Suunnittelutarvealueet"]},{"wupp":64.0,"isvec":true,"info":["Suunnittelutarvealueet"]},{"wupp":32.0,"isvec":true,"info":["Suunnittelutarvealueet"]},{"wupp":16.0,"isvec":true,"info":["Suunnittelutarvealueet"]},{"wupp":8.0,"isvec":true,"info":["Suunnittelutarvealueet"]},{"wupp":4.0,"isvec":true,"info":["Suunnittelutarvealueet"]},{"wupp":2.0,"isvec":true,"info":["Suunnittelutarvealueet"]},{"wupp":1.0,"isvec":true,"info":["Suunnittelutarvealueet"]},{"wupp":0.5,"isvec":true,"info":["Suunnittelutarvealueet"]},{"wupp":0.25,"isvec":true,"info":["Suunnittelutarvealueet"]},{"wupp":0.125,"isvec":true,"info":["Suunnittelutarvealueet"]}]},{"title":"Käyttötarkoituksen muutos rakentamisluvalla alueet","maplegendpath":null,"icon":false,"key":"Hakukohde_käyttötarkoituksen muutos rakentamisluvalla alueet","order":186,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Käyttötarkoituksen muutos rakentamisluvalla alueet"]},{"wupp":128.0,"isvec":true,"info":["Käyttötarkoituksen muutos rakentamisluvalla alueet"]},{"wupp":64.0,"isvec":true,"info":["Käyttötarkoituksen muutos rakentamisluvalla alueet"]},{"wupp":32.0,"isvec":true,"info":["Käyttötarkoituksen muutos rakentamisluvalla alueet"]},{"wupp":16.0,"isvec":true,"info":["Käyttötarkoituksen muutos rakentamisluvalla alueet"]},{"wupp":8.0,"isvec":true,"info":["Käyttötarkoituksen muutos rakentamisluvalla alueet"]},{"wupp":4.0,"isvec":true,"info":["Käyttötarkoituksen muutos rakentamisluvalla alueet"]},{"wupp":2.0,"isvec":true,"info":["Käyttötarkoituksen muutos rakentamisluvalla alueet"]},{"wupp":1.0,"isvec":true,"info":["Käyttötarkoituksen muutos rakentamisluvalla alueet"]},{"wupp":0.5,"isvec":true,"info":["Käyttötarkoituksen muutos rakentamisluvalla alueet"]},{"wupp":0.25,"isvec":true,"info":["Käyttötarkoituksen muutos rakentamisluvalla alueet"]},{"wupp":0.125,"isvec":true,"info":["Käyttötarkoituksen muutos rakentamisluvalla alueet"]}]},{"title":"Rakennusvalvonnan vastuualueet","maplegendpath":null,"icon":false,"key":"Hakukohde_rakennusvalvonnan vastuualueet","order":185,"isvec":true,"minZoom":9,"maxZoom":21,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]},{"wupp":128.0,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]},{"wupp":64.0,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]},{"wupp":32.0,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]},{"wupp":16.0,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]},{"wupp":8.0,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]},{"wupp":4.0,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]},{"wupp":2.0,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]},{"wupp":1.0,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]},{"wupp":0.5,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]},{"wupp":0.25,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]},{"wupp":0.125,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]},{"wupp":0.0625,"isvec":true,"info":["Rakennusvalvonnan vastuualueet"]}]}]},{"title":"Kaavatiedot","maplegendpath":null,"icon":false,"key":"Kaavatiedot","isFolder":true,"hideCheckbox":true,"children":[{"title":"Asemakaavarajaus","maplegendpath":null,"icon":false,"key":"Hakukohde_asemakaavarajaukset","order":184,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Asemakaavat"]},{"wupp":128.0,"isvec":true,"info":["Asemakaavat"]},{"wupp":64.0,"isvec":true,"info":["Asemakaavat"]},{"wupp":32.0,"isvec":true,"info":["Asemakaavat"]},{"wupp":16.0,"isvec":true,"info":["Asemakaavat"]},{"wupp":8.0,"isvec":true,"info":["Asemakaavat"]},{"wupp":4.0,"isvec":true,"info":["Asemakaavat"]},{"wupp":2.0,"isvec":true,"info":["Asemakaavat"]},{"wupp":1.0,"isvec":true,"info":["Asemakaavat"]},{"wupp":0.5,"isvec":true,"info":["Asemakaavat"]},{"wupp":0.25,"isvec":true,"info":["Asemakaavat"]},{"wupp":0.125,"isvec":true,"info":["Asemakaavat"]}]},{"title":"Yleiskaavarajaus","maplegendpath":null,"icon":false,"key":"Hakukohde_yleiskaavarajaukset","order":183,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Yleiskaavat"]},{"wupp":128.0,"isvec":true,"info":["Yleiskaavat"]},{"wupp":64.0,"isvec":true,"info":["Yleiskaavat"]},{"wupp":32.0,"isvec":true,"info":["Yleiskaavat"]},{"wupp":16.0,"isvec":true,"info":["Yleiskaavat"]},{"wupp":8.0,"isvec":true,"info":["Yleiskaavat"]},{"wupp":4.0,"isvec":true,"info":["Yleiskaavat"]},{"wupp":2.0,"isvec":true,"info":["Yleiskaavat"]},{"wupp":1.0,"isvec":true,"info":["Yleiskaavat"]},{"wupp":0.5,"isvec":true,"info":["Yleiskaavat"]},{"wupp":0.25,"isvec":true,"info":["Yleiskaavat"]},{"wupp":0.125,"isvec":true,"info":["Yleiskaavat"]}]}]},{"title":"Palvelukohteet","maplegendpath":null,"icon":false,"key":"Palvelukohteet","isFolder":true,"hideCheckbox":true,"children":[{"title":"Vapaa-aika ja liikunta","maplegendpath":null,"icon":false,"key":"Vapaa-aika ja liikunta","isFolder":true,"hideCheckbox":true,"children":[{"title":"Ampumaradat","maplegendpath":null,"icon":false,"key":"Hakukohde_ampumarata","order":182,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Ampumarata"]},{"wupp":128.0,"isvec":true,"info":["Ampumarata"]},{"wupp":64.0,"isvec":true,"info":["Ampumarata"]},{"wupp":32.0,"isvec":true,"info":["Ampumarata"]},{"wupp":16.0,"isvec":true,"info":["Ampumarata"]},{"wupp":8.0,"isvec":true,"info":["Ampumarata"]},{"wupp":4.0,"isvec":true,"info":["Ampumarata"]},{"wupp":2.0,"isvec":true,"info":["Ampumarata"]},{"wupp":1.0,"isvec":true,"info":["Ampumarata"]},{"wupp":0.5,"isvec":true,"info":["Ampumarata"]},{"wupp":0.25,"isvec":true,"info":["Ampumarata"]},{"wupp":0.125,"isvec":true,"info":["Ampumarata"]}]},{"title":"Avantouintipaikka","maplegendpath":null,"icon":false,"key":"Hakukohde_avantouinti","order":181,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Avantouintipaikka"]},{"wupp":128.0,"isvec":true,"info":["Avantouintipaikka"]},{"wupp":64.0,"isvec":true,"info":["Avantouintipaikka"]},{"wupp":32.0,"isvec":true,"info":["Avantouintipaikka"]},{"wupp":16.0,"isvec":true,"info":["Avantouintipaikka"]},{"wupp":8.0,"isvec":true,"info":["Avantouintipaikka"]},{"wupp":4.0,"isvec":true,"info":["Avantouintipaikka"]},{"wupp":2.0,"isvec":true,"info":["Avantouintipaikka"]},{"wupp":1.0,"isvec":true,"info":["Avantouintipaikka"]},{"wupp":0.5,"isvec":true,"info":["Avantouintipaikka"]},{"wupp":0.25,"isvec":true,"info":["Avantouintipaikka"]},{"wupp":0.125,"isvec":true,"info":["Avantouintipaikka"]}]},{"title":"Beachvolleykentät","maplegendpath":null,"icon":false,"key":"Hakukohde_beachvolleykenttä","order":180,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Beachvolleykenttä"]},{"wupp":128.0,"isvec":true,"info":["Beachvolleykenttä"]},{"wupp":64.0,"isvec":true,"info":["Beachvolleykenttä"]},{"wupp":32.0,"isvec":true,"info":["Beachvolleykenttä"]},{"wupp":16.0,"isvec":true,"info":["Beachvolleykenttä"]},{"wupp":8.0,"isvec":true,"info":["Beachvolleykenttä"]},{"wupp":4.0,"isvec":true,"info":["Beachvolleykenttä"]},{"wupp":2.0,"isvec":true,"info":["Beachvolleykenttä"]},{"wupp":1.0,"isvec":true,"info":["Beachvolleykenttä"]},{"wupp":0.5,"isvec":true,"info":["Beachvolleykenttä"]},{"wupp":0.25,"isvec":true,"info":["Beachvolleykenttä"]},{"wupp":0.125,"isvec":true,"info":["Beachvolleykenttä"]}]},{"title":"Golfkentät","maplegendpath":null,"icon":false,"key":"Hakukohde_golkenttä","order":179,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Golfkenttä"]},{"wupp":128.0,"isvec":true,"info":["Golfkenttä"]},{"wupp":64.0,"isvec":true,"info":["Golfkenttä"]},{"wupp":32.0,"isvec":true,"info":["Golfkenttä"]},{"wupp":16.0,"isvec":true,"info":["Golfkenttä"]},{"wupp":8.0,"isvec":true,"info":["Golfkenttä"]},{"wupp":4.0,"isvec":true,"info":["Golfkenttä"]},{"wupp":2.0,"isvec":true,"info":["Golfkenttä"]},{"wupp":1.0,"isvec":true,"info":["Golfkenttä"]},{"wupp":0.5,"isvec":true,"info":["Golfkenttä"]},{"wupp":0.25,"isvec":true,"info":["Golfkenttä"]},{"wupp":0.125,"isvec":true,"info":["Golfkenttä"]}]},{"title":"Frisbeegolfkentät","maplegendpath":null,"icon":false,"key":"Hakukohde_Frisbeegolfkenttä","order":178,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Frisbeegolfkenttä"]},{"wupp":128.0,"isvec":true,"info":["Frisbeegolfkenttä"]},{"wupp":64.0,"isvec":true,"info":["Frisbeegolfkenttä"]},{"wupp":32.0,"isvec":true,"info":["Frisbeegolfkenttä"]},{"wupp":16.0,"isvec":true,"info":["Frisbeegolfkenttä"]},{"wupp":8.0,"isvec":true,"info":["Frisbeegolfkenttä"]},{"wupp":4.0,"isvec":true,"info":["Frisbeegolfkenttä"]},{"wupp":2.0,"isvec":true,"info":["Frisbeegolfkenttä"]},{"wupp":1.0,"isvec":true,"info":["Frisbeegolfkenttä"]},{"wupp":0.5,"isvec":true,"info":["Frisbeegolfkenttä"]},{"wupp":0.25,"isvec":true,"info":["Frisbeegolfkenttä"]},{"wupp":0.125,"isvec":true,"info":["Frisbeegolfkenttä"]}]},{"title":"Hevosurheilu","maplegendpath":null,"icon":false,"key":"Hakukohde_hevosurheilu","order":177,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Hevosurheilu"]},{"wupp":128.0,"isvec":true,"info":["Hevosurheilu"]},{"wupp":64.0,"isvec":true,"info":["Hevosurheilu"]},{"wupp":32.0,"isvec":true,"info":["Hevosurheilu"]},{"wupp":16.0,"isvec":true,"info":["Hevosurheilu"]},{"wupp":8.0,"isvec":true,"info":["Hevosurheilu"]},{"wupp":4.0,"isvec":true,"info":["Hevosurheilu"]},{"wupp":2.0,"isvec":true,"info":["Hevosurheilu"]},{"wupp":1.0,"isvec":true,"info":["Hevosurheilu"]},{"wupp":0.5,"isvec":true,"info":["Hevosurheilu"]},{"wupp":0.25,"isvec":true,"info":["Hevosurheilu"]},{"wupp":0.125,"isvec":true,"info":["Hevosurheilu"]}]},{"title":"Hiekka- ja jääkentät","maplegendpath":null,"icon":false,"key":"Hakukohde_Hiekka- ja jääkentät","order":176,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Hiekka- ja jääkentät"]},{"wupp":128.0,"isvec":true,"info":["Hiekka- ja jääkentät"]},{"wupp":64.0,"isvec":true,"info":["Hiekka- ja jääkentät"]},{"wupp":32.0,"isvec":true,"info":["Hiekka- ja jääkentät"]},{"wupp":16.0,"isvec":true,"info":["Hiekka- ja jääkentät"]},{"wupp":8.0,"isvec":true,"info":["Hiekka- ja jääkentät"]},{"wupp":4.0,"isvec":true,"info":["Hiekka- ja jääkentät"]},{"wupp":2.0,"isvec":true,"info":["Hiekka- ja jääkentät"]},{"wupp":1.0,"isvec":true,"info":["Hiekka- ja jääkentät"]},{"wupp":0.5,"isvec":true,"info":["Hiekka- ja jääkentät"]},{"wupp":0.25,"isvec":true,"info":["Hiekka- ja jääkentät"]},{"wupp":0.125,"isvec":true,"info":["Hiekka- ja jääkentät"]}]},{"title":"Jalkapallohalli","maplegendpath":null,"icon":false,"key":"Hakukohde_jalkapallohalli","order":175,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Jalkapallohalli"]},{"wupp":128.0,"isvec":true,"info":["Jalkapallohalli"]},{"wupp":64.0,"isvec":true,"info":["Jalkapallohalli"]},{"wupp":32.0,"isvec":true,"info":["Jalkapallohalli"]},{"wupp":16.0,"isvec":true,"info":["Jalkapallohalli"]},{"wupp":8.0,"isvec":true,"info":["Jalkapallohalli"]},{"wupp":4.0,"isvec":true,"info":["Jalkapallohalli"]},{"wupp":2.0,"isvec":true,"info":["Jalkapallohalli"]},{"wupp":1.0,"isvec":true,"info":["Jalkapallohalli"]},{"wupp":0.5,"isvec":true,"info":["Jalkapallohalli"]},{"wupp":0.25,"isvec":true,"info":["Jalkapallohalli"]},{"wupp":0.125,"isvec":true,"info":["Jalkapallohalli"]}]},{"title":"Jäähalli","maplegendpath":null,"icon":false,"key":"Hakukohde_jäähalli","order":174,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Jäähalli"]},{"wupp":128.0,"isvec":true,"info":["Jäähalli"]},{"wupp":64.0,"isvec":true,"info":["Jäähalli"]},{"wupp":32.0,"isvec":true,"info":["Jäähalli"]},{"wupp":16.0,"isvec":true,"info":["Jäähalli"]},{"wupp":8.0,"isvec":true,"info":["Jäähalli"]},{"wupp":4.0,"isvec":true,"info":["Jäähalli"]},{"wupp":2.0,"isvec":true,"info":["Jäähalli"]},{"wupp":1.0,"isvec":true,"info":["Jäähalli"]},{"wupp":0.5,"isvec":true,"info":["Jäähalli"]},{"wupp":0.25,"isvec":true,"info":["Jäähalli"]},{"wupp":0.125,"isvec":true,"info":["Jäähalli"]}]},{"title":"Jääkiekkokentät","maplegendpath":null,"icon":false,"key":"Hakukohde_jääkentät","order":173,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Jääkentät"]},{"wupp":128.0,"isvec":true,"info":["Jääkentät"]},{"wupp":64.0,"isvec":true,"info":["Jääkentät"]},{"wupp":32.0,"isvec":true,"info":["Jääkentät"]},{"wupp":16.0,"isvec":true,"info":["Jääkentät"]},{"wupp":8.0,"isvec":true,"info":["Jääkentät"]},{"wupp":4.0,"isvec":true,"info":["Jääkentät"]},{"wupp":2.0,"isvec":true,"info":["Jääkentät"]},{"wupp":1.0,"isvec":true,"info":["Jääkentät"]},{"wupp":0.5,"isvec":true,"info":["Jääkentät"]},{"wupp":0.25,"isvec":true,"info":["Jääkentät"]},{"wupp":0.125,"isvec":true,"info":["Jääkentät"]}]},{"title":"Koripallokentät","maplegendpath":null,"icon":false,"key":"Hakukohde_koripallokentät","order":172,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Koripallokentät"]},{"wupp":128.0,"isvec":true,"info":["Koripallokentät"]},{"wupp":64.0,"isvec":true,"info":["Koripallokentät"]},{"wupp":32.0,"isvec":true,"info":["Koripallokentät"]},{"wupp":16.0,"isvec":true,"info":["Koripallokentät"]},{"wupp":8.0,"isvec":true,"info":["Koripallokentät"]},{"wupp":4.0,"isvec":true,"info":["Koripallokentät"]},{"wupp":2.0,"isvec":true,"info":["Koripallokentät"]},{"wupp":1.0,"isvec":true,"info":["Koripallokentät"]},{"wupp":0.5,"isvec":true,"info":["Koripallokentät"]},{"wupp":0.25,"isvec":true,"info":["Koripallokentät"]},{"wupp":0.125,"isvec":true,"info":["Koripallokentät"]}]},{"title":"Kuntosalit","maplegendpath":null,"icon":false,"key":"Hakukohde_kuntosalit","order":171,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Kuntosalit"]},{"wupp":128.0,"isvec":true,"info":["Kuntosalit"]},{"wupp":64.0,"isvec":true,"info":["Kuntosalit"]},{"wupp":32.0,"isvec":true,"info":["Kuntosalit"]},{"wupp":16.0,"isvec":true,"info":["Kuntosalit"]},{"wupp":8.0,"isvec":true,"info":["Kuntosalit"]},{"wupp":4.0,"isvec":true,"info":["Kuntosalit"]},{"wupp":2.0,"isvec":true,"info":["Kuntosalit"]},{"wupp":1.0,"isvec":true,"info":["Kuntosalit"]},{"wupp":0.5,"isvec":true,"info":["Kuntosalit"]},{"wupp":0.25,"isvec":true,"info":["Kuntosalit"]},{"wupp":0.125,"isvec":true,"info":["Kuntosalit"]}]},{"title":"Latukahvilat","maplegendpath":null,"icon":false,"key":"Hakukohde_latukahvilat","order":170,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Latukahvilat"]},{"wupp":128.0,"isvec":true,"info":["Latukahvilat"]},{"wupp":64.0,"isvec":true,"info":["Latukahvilat"]},{"wupp":32.0,"isvec":true,"info":["Latukahvilat"]},{"wupp":16.0,"isvec":true,"info":["Latukahvilat"]},{"wupp":8.0,"isvec":true,"info":["Latukahvilat"]},{"wupp":4.0,"isvec":true,"info":["Latukahvilat"]},{"wupp":2.0,"isvec":true,"info":["Latukahvilat"]},{"wupp":1.0,"isvec":true,"info":["Latukahvilat"]},{"wupp":0.5,"isvec":true,"info":["Latukahvilat"]},{"wupp":0.25,"isvec":true,"info":["Latukahvilat"]},{"wupp":0.125,"isvec":true,"info":["Latukahvilat"]}]},{"title":"Laskettelu","maplegendpath":null,"icon":false,"key":"Hakukohde_laskettelu","order":169,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Laskettelu"]},{"wupp":128.0,"isvec":true,"info":["Laskettelu"]},{"wupp":64.0,"isvec":true,"info":["Laskettelu"]},{"wupp":32.0,"isvec":true,"info":["Laskettelu"]},{"wupp":16.0,"isvec":true,"info":["Laskettelu"]},{"wupp":8.0,"isvec":true,"info":["Laskettelu"]},{"wupp":4.0,"isvec":true,"info":["Laskettelu"]},{"wupp":2.0,"isvec":true,"info":["Laskettelu"]},{"wupp":1.0,"isvec":true,"info":["Laskettelu"]},{"wupp":0.5,"isvec":true,"info":["Laskettelu"]},{"wupp":0.25,"isvec":true,"info":["Laskettelu"]},{"wupp":0.125,"isvec":true,"info":["Laskettelu"]}]},{"title":"Liikuntasalit","maplegendpath":null,"icon":false,"key":"Hakukohde_liikuntasalit","order":168,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Liikuntasalit"]},{"wupp":128.0,"isvec":true,"info":["Liikuntasalit"]},{"wupp":64.0,"isvec":true,"info":["Liikuntasalit"]},{"wupp":32.0,"isvec":true,"info":["Liikuntasalit"]},{"wupp":16.0,"isvec":true,"info":["Liikuntasalit"]},{"wupp":8.0,"isvec":true,"info":["Liikuntasalit"]},{"wupp":4.0,"isvec":true,"info":["Liikuntasalit"]},{"wupp":2.0,"isvec":true,"info":["Liikuntasalit"]},{"wupp":1.0,"isvec":true,"info":["Liikuntasalit"]},{"wupp":0.5,"isvec":true,"info":["Liikuntasalit"]},{"wupp":0.25,"isvec":true,"info":["Liikuntasalit"]},{"wupp":0.125,"isvec":true,"info":["Liikuntasalit"]}]},{"title":"Luontokohteet","maplegendpath":null,"icon":false,"key":"Hakukohde_luontokohteet","order":167,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Luontokohteet"]},{"wupp":128.0,"isvec":true,"info":["Luontokohteet"]},{"wupp":64.0,"isvec":true,"info":["Luontokohteet"]},{"wupp":32.0,"isvec":true,"info":["Luontokohteet"]},{"wupp":16.0,"isvec":true,"info":["Luontokohteet"]},{"wupp":8.0,"isvec":true,"info":["Luontokohteet"]},{"wupp":4.0,"isvec":true,"info":["Luontokohteet"]},{"wupp":2.0,"isvec":true,"info":["Luontokohteet"]},{"wupp":1.0,"isvec":true,"info":["Luontokohteet"]},{"wupp":0.5,"isvec":true,"info":["Luontokohteet"]},{"wupp":0.25,"isvec":true,"info":["Luontokohteet"]},{"wupp":0.125,"isvec":true,"info":["Luontokohteet"]}]},{"title":"Leikkipuistot","maplegendpath":null,"icon":false,"key":"Hakukohde_leikkipuistot","order":166,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Leikkipuistot"]},{"wupp":128.0,"isvec":true,"info":["Leikkipuistot"]},{"wupp":64.0,"isvec":true,"info":["Leikkipuistot"]},{"wupp":32.0,"isvec":true,"info":["Leikkipuistot"]},{"wupp":16.0,"isvec":true,"info":["Leikkipuistot"]},{"wupp":8.0,"isvec":true,"info":["Leikkipuistot"]},{"wupp":4.0,"isvec":true,"info":["Leikkipuistot"]},{"wupp":2.0,"isvec":true,"info":["Leikkipuistot"]},{"wupp":1.0,"isvec":true,"info":["Leikkipuistot"]},{"wupp":0.5,"isvec":true,"info":["Leikkipuistot"]},{"wupp":0.25,"isvec":true,"info":["Leikkipuistot"]},{"wupp":0.125,"isvec":true,"info":["Leikkipuistot"]}]},{"title":"Lähiliikuntapaikat","maplegendpath":null,"icon":false,"key":"Hakukohde_lähiliikuntapaikka","order":165,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Lähiliikuntapaikka"]},{"wupp":128.0,"isvec":true,"info":["Lähiliikuntapaikka"]},{"wupp":64.0,"isvec":true,"info":["Lähiliikuntapaikka"]},{"wupp":32.0,"isvec":true,"info":["Lähiliikuntapaikka"]},{"wupp":16.0,"isvec":true,"info":["Lähiliikuntapaikka"]},{"wupp":8.0,"isvec":true,"info":["Lähiliikuntapaikka"]},{"wupp":4.0,"isvec":true,"info":["Lähiliikuntapaikka"]},{"wupp":2.0,"isvec":true,"info":["Lähiliikuntapaikka"]},{"wupp":1.0,"isvec":true,"info":["Lähiliikuntapaikka"]},{"wupp":0.5,"isvec":true,"info":["Lähiliikuntapaikka"]},{"wupp":0.25,"isvec":true,"info":["Lähiliikuntapaikka"]},{"wupp":0.125,"isvec":true,"info":["Lähiliikuntapaikka"]}]},{"title":"Matkaluistelu","maplegendpath":null,"icon":false,"key":"Hakukohde_matkaluistelu","order":164,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Matkaluistelu"]},{"wupp":128.0,"isvec":true,"info":["Matkaluistelu"]},{"wupp":64.0,"isvec":true,"info":["Matkaluistelu"]},{"wupp":32.0,"isvec":true,"info":["Matkaluistelu"]},{"wupp":16.0,"isvec":true,"info":["Matkaluistelu"]},{"wupp":8.0,"isvec":true,"info":["Matkaluistelu"]},{"wupp":4.0,"isvec":true,"info":["Matkaluistelu"]},{"wupp":2.0,"isvec":true,"info":["Matkaluistelu"]},{"wupp":1.0,"isvec":true,"info":["Matkaluistelu"]},{"wupp":0.5,"isvec":true,"info":["Matkaluistelu"]},{"wupp":0.25,"isvec":true,"info":["Matkaluistelu"]},{"wupp":0.125,"isvec":true,"info":["Matkaluistelu"]}]},{"title":"Monitoimihallit","maplegendpath":null,"icon":false,"key":"Hakukohde_monitoimihallit","order":163,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Monitoimihallit"]},{"wupp":128.0,"isvec":true,"info":["Monitoimihallit"]},{"wupp":64.0,"isvec":true,"info":["Monitoimihallit"]},{"wupp":32.0,"isvec":true,"info":["Monitoimihallit"]},{"wupp":16.0,"isvec":true,"info":["Monitoimihallit"]},{"wupp":8.0,"isvec":true,"info":["Monitoimihallit"]},{"wupp":4.0,"isvec":true,"info":["Monitoimihallit"]},{"wupp":2.0,"isvec":true,"info":["Monitoimihallit"]},{"wupp":1.0,"isvec":true,"info":["Monitoimihallit"]},{"wupp":0.5,"isvec":true,"info":["Monitoimihallit"]},{"wupp":0.25,"isvec":true,"info":["Monitoimihallit"]},{"wupp":0.125,"isvec":true,"info":["Monitoimihallit"]}]},{"title":"Muut liikuntakohteet","maplegendpath":null,"icon":false,"key":"Hakukohde_muut liikuntakohteet","order":162,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Muut liikuntakohteet"]},{"wupp":128.0,"isvec":true,"info":["Muut liikuntakohteet"]},{"wupp":64.0,"isvec":true,"info":["Muut liikuntakohteet"]},{"wupp":32.0,"isvec":true,"info":["Muut liikuntakohteet"]},{"wupp":16.0,"isvec":true,"info":["Muut liikuntakohteet"]},{"wupp":8.0,"isvec":true,"info":["Muut liikuntakohteet"]},{"wupp":4.0,"isvec":true,"info":["Muut liikuntakohteet"]},{"wupp":2.0,"isvec":true,"info":["Muut liikuntakohteet"]},{"wupp":1.0,"isvec":true,"info":["Muut liikuntakohteet"]},{"wupp":0.5,"isvec":true,"info":["Muut liikuntakohteet"]},{"wupp":0.25,"isvec":true,"info":["Muut liikuntakohteet"]},{"wupp":0.125,"isvec":true,"info":["Muut liikuntakohteet"]}]},{"title":"Nurmikentät, jalkapallokentät","maplegendpath":null,"icon":false,"key":"Hakukohde_jalkapallonurmikentät","order":161,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Jalkapallonurmikentät"]},{"wupp":128.0,"isvec":true,"info":["Jalkapallonurmikentät"]},{"wupp":64.0,"isvec":true,"info":["Jalkapallonurmikentät"]},{"wupp":32.0,"isvec":true,"info":["Jalkapallonurmikentät"]},{"wupp":16.0,"isvec":true,"info":["Jalkapallonurmikentät"]},{"wupp":8.0,"isvec":true,"info":["Jalkapallonurmikentät"]},{"wupp":4.0,"isvec":true,"info":["Jalkapallonurmikentät"]},{"wupp":2.0,"isvec":true,"info":["Jalkapallonurmikentät"]},{"wupp":1.0,"isvec":true,"info":["Jalkapallonurmikentät"]},{"wupp":0.5,"isvec":true,"info":["Jalkapallonurmikentät"]},{"wupp":0.25,"isvec":true,"info":["Jalkapallonurmikentät"]},{"wupp":0.125,"isvec":true,"info":["Jalkapallonurmikentät"]}]},{"title":"Retkeilyalueet, retkisatamat","maplegendpath":null,"icon":false,"key":"Hakukohde_retkisatamat","order":160,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Retkisatamat"]},{"wupp":128.0,"isvec":true,"info":["Retkisatamat"]},{"wupp":64.0,"isvec":true,"info":["Retkisatamat"]},{"wupp":32.0,"isvec":true,"info":["Retkisatamat"]},{"wupp":16.0,"isvec":true,"info":["Retkisatamat"]},{"wupp":8.0,"isvec":true,"info":["Retkisatamat"]},{"wupp":4.0,"isvec":true,"info":["Retkisatamat"]},{"wupp":2.0,"isvec":true,"info":["Retkisatamat"]},{"wupp":1.0,"isvec":true,"info":["Retkisatamat"]},{"wupp":0.5,"isvec":true,"info":["Retkisatamat"]},{"wupp":0.25,"isvec":true,"info":["Retkisatamat"]},{"wupp":0.125,"isvec":true,"info":["Retkisatamat"]}]},{"title":"Tekojääkentät","maplegendpath":null,"icon":false,"key":"Hakukohde_tekojääkentät","order":159,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Tekojääkentät"]},{"wupp":128.0,"isvec":true,"info":["Tekojääkentät"]},{"wupp":64.0,"isvec":true,"info":["Tekojääkentät"]},{"wupp":32.0,"isvec":true,"info":["Tekojääkentät"]},{"wupp":16.0,"isvec":true,"info":["Tekojääkentät"]},{"wupp":8.0,"isvec":true,"info":["Tekojääkentät"]},{"wupp":4.0,"isvec":true,"info":["Tekojääkentät"]},{"wupp":2.0,"isvec":true,"info":["Tekojääkentät"]},{"wupp":1.0,"isvec":true,"info":["Tekojääkentät"]},{"wupp":0.5,"isvec":true,"info":["Tekojääkentät"]},{"wupp":0.25,"isvec":true,"info":["Tekojääkentät"]},{"wupp":0.125,"isvec":true,"info":["Tekojääkentät"]}]},{"title":"Tekonurmet","maplegendpath":null,"icon":false,"key":"Hakukohde_tekonurmikentät","order":158,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Tekonurmikentät"]},{"wupp":128.0,"isvec":true,"info":["Tekonurmikentät"]},{"wupp":64.0,"isvec":true,"info":["Tekonurmikentät"]},{"wupp":32.0,"isvec":true,"info":["Tekonurmikentät"]},{"wupp":16.0,"isvec":true,"info":["Tekonurmikentät"]},{"wupp":8.0,"isvec":true,"info":["Tekonurmikentät"]},{"wupp":4.0,"isvec":true,"info":["Tekonurmikentät"]},{"wupp":2.0,"isvec":true,"info":["Tekonurmikentät"]},{"wupp":1.0,"isvec":true,"info":["Tekonurmikentät"]},{"wupp":0.5,"isvec":true,"info":["Tekonurmikentät"]},{"wupp":0.25,"isvec":true,"info":["Tekonurmikentät"]},{"wupp":0.125,"isvec":true,"info":["Tekonurmikentät"]}]},{"title":"Tenniskentät","maplegendpath":null,"icon":false,"key":"Hakukohde_tennis","order":157,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Tennis"]},{"wupp":128.0,"isvec":true,"info":["Tennis"]},{"wupp":64.0,"isvec":true,"info":["Tennis"]},{"wupp":32.0,"isvec":true,"info":["Tennis"]},{"wupp":16.0,"isvec":true,"info":["Tennis"]},{"wupp":8.0,"isvec":true,"info":["Tennis"]},{"wupp":4.0,"isvec":true,"info":["Tennis"]},{"wupp":2.0,"isvec":true,"info":["Tennis"]},{"wupp":1.0,"isvec":true,"info":["Tennis"]},{"wupp":0.5,"isvec":true,"info":["Tennis"]},{"wupp":0.25,"isvec":true,"info":["Tennis"]},{"wupp":0.125,"isvec":true,"info":["Tennis"]}]},{"title":"Uimahallit","maplegendpath":null,"icon":false,"key":"Hakukohde_uimahallit","order":156,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Uimahallit"]},{"wupp":128.0,"isvec":true,"info":["Uimahallit"]},{"wupp":64.0,"isvec":true,"info":["Uimahallit"]},{"wupp":32.0,"isvec":true,"info":["Uimahallit"]},{"wupp":16.0,"isvec":true,"info":["Uimahallit"]},{"wupp":8.0,"isvec":true,"info":["Uimahallit"]},{"wupp":4.0,"isvec":true,"info":["Uimahallit"]},{"wupp":2.0,"isvec":true,"info":["Uimahallit"]},{"wupp":1.0,"isvec":true,"info":["Uimahallit"]},{"wupp":0.5,"isvec":true,"info":["Uimahallit"]},{"wupp":0.25,"isvec":true,"info":["Uimahallit"]},{"wupp":0.125,"isvec":true,"info":["Uimahallit"]}]},{"title":"Uimarannat","maplegendpath":null,"icon":false,"key":"Hakukohde_uimarannat","order":155,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Uimarannat"]},{"wupp":128.0,"isvec":true,"info":["Uimarannat"]},{"wupp":64.0,"isvec":true,"info":["Uimarannat"]},{"wupp":32.0,"isvec":true,"info":["Uimarannat"]},{"wupp":16.0,"isvec":true,"info":["Uimarannat"]},{"wupp":8.0,"isvec":true,"info":["Uimarannat"]},{"wupp":4.0,"isvec":true,"info":["Uimarannat"]},{"wupp":2.0,"isvec":true,"info":["Uimarannat"]},{"wupp":1.0,"isvec":true,"info":["Uimarannat"]},{"wupp":0.5,"isvec":true,"info":["Uimarannat"]},{"wupp":0.25,"isvec":true,"info":["Uimarannat"]},{"wupp":0.125,"isvec":true,"info":["Uimarannat"]}]},{"title":"Ulkoilureitit","maplegendpath":null,"icon":false,"key":"Hakukohde_ulkoilureitit","order":154,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Ulkoilureitit"]},{"wupp":128.0,"isvec":true,"info":["Ulkoilureitit"]},{"wupp":64.0,"isvec":true,"info":["Ulkoilureitit"]},{"wupp":32.0,"isvec":true,"info":["Ulkoilureitit"]},{"wupp":16.0,"isvec":true,"info":["Ulkoilureitit"]},{"wupp":8.0,"isvec":true,"info":["Ulkoilureitit"]},{"wupp":4.0,"isvec":true,"info":["Ulkoilureitit"]},{"wupp":2.0,"isvec":true,"info":["Ulkoilureitit"]},{"wupp":1.0,"isvec":true,"info":["Ulkoilureitit"]},{"wupp":0.5,"isvec":true,"info":["Ulkoilureitit"]},{"wupp":0.25,"isvec":true,"info":["Ulkoilureitit"]},{"wupp":0.125,"isvec":true,"info":["Ulkoilureitit"]}]},{"title":"Ulkosalibandykentät","maplegendpath":null,"icon":false,"key":"Hakukohde_ulkosalibandykentät","order":153,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Ulkosalibandykentät"]},{"wupp":128.0,"isvec":true,"info":["Ulkosalibandykentät"]},{"wupp":64.0,"isvec":true,"info":["Ulkosalibandykentät"]},{"wupp":32.0,"isvec":true,"info":["Ulkosalibandykentät"]},{"wupp":16.0,"isvec":true,"info":["Ulkosalibandykentät"]},{"wupp":8.0,"isvec":true,"info":["Ulkosalibandykentät"]},{"wupp":4.0,"isvec":true,"info":["Ulkosalibandykentät"]},{"wupp":2.0,"isvec":true,"info":["Ulkosalibandykentät"]},{"wupp":1.0,"isvec":true,"info":["Ulkosalibandykentät"]},{"wupp":0.5,"isvec":true,"info":["Ulkosalibandykentät"]},{"wupp":0.25,"isvec":true,"info":["Ulkosalibandykentät"]},{"wupp":0.125,"isvec":true,"info":["Ulkosalibandykentät"]}]},{"title":"Yleisurheilukentät","maplegendpath":null,"icon":false,"key":"Hakukohde_yleisurheilukentät","order":152,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Yleisurheilukentät"]},{"wupp":128.0,"isvec":true,"info":["Yleisurheilukentät"]},{"wupp":64.0,"isvec":true,"info":["Yleisurheilukentät"]},{"wupp":32.0,"isvec":true,"info":["Yleisurheilukentät"]},{"wupp":16.0,"isvec":true,"info":["Yleisurheilukentät"]},{"wupp":8.0,"isvec":true,"info":["Yleisurheilukentät"]},{"wupp":4.0,"isvec":true,"info":["Yleisurheilukentät"]},{"wupp":2.0,"isvec":true,"info":["Yleisurheilukentät"]},{"wupp":1.0,"isvec":true,"info":["Yleisurheilukentät"]},{"wupp":0.5,"isvec":true,"info":["Yleisurheilukentät"]},{"wupp":0.25,"isvec":true,"info":["Yleisurheilukentät"]},{"wupp":0.125,"isvec":true,"info":["Yleisurheilukentät"]}]},{"title":"Liikuntareitit","maplegendpath":null,"icon":false,"key":"Liikunta- ja ulkoilureitit","isFolder":true,"hideCheckbox":true,"children":[{"title":"Kuntorata","maplegendpath":null,"icon":false,"key":"Kuntoradat","order":151,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntoradat"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntoradat"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntoradat"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntoradat"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntoradat"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntoradat"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntoradat"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntoradat"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntoradat"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntoradat"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntoradat"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntoradat"]}]},{"title":"Kävelyreitti","maplegendpath":null,"icon":false,"key":"Kävelyreitit","order":150,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kävelyreitti"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kävelyreitti"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kävelyreitti"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kävelyreitti"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kävelyreitti"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kävelyreitti"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kävelyreitti"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kävelyreitti"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kävelyreitti"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kävelyreitti"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kävelyreitti"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kävelyreitti"]}]},{"title":"Ladut","maplegendpath":null,"icon":false,"key":"Ladut","order":149,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ladut"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ladut"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ladut"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ladut"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ladut"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ladut"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ladut"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ladut"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ladut"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ladut"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ladut"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ladut"]}]},{"title":"Luistelureitti","maplegendpath":null,"icon":false,"key":"Luistelureitit","order":148,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelureitti"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelureitti"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelureitti"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelureitti"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelureitti"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelureitti"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelureitti"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelureitti"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelureitti"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelureitti"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelureitti"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelureitti"]}]},{"title":"Luontopolku","maplegendpath":null,"icon":false,"key":"Luontopolut","order":147,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontopolku"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontopolku"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontopolku"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontopolku"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontopolku"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontopolku"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontopolku"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontopolku"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontopolku"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontopolku"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontopolku"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontopolku"]}]},{"title":"Melontareitti","maplegendpath":null,"icon":false,"key":"Melontareitit","order":146,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_melontareitti"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_melontareitti"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_melontareitti"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_melontareitti"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_melontareitti"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_melontareitti"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_melontareitti"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_melontareitti"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_melontareitti"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_melontareitti"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_melontareitti"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_melontareitti"]}]},{"title":"Pyöräilyreitti","maplegendpath":null,"icon":false,"key":"Pyöräilyreitit","order":145,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyreitti"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyreitti"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyreitti"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyreitti"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyreitti"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyreitti"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyreitti"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyreitti"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyreitti"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyreitti"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyreitti"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyreitti"]}]},{"title":"Retkeilyreitti","maplegendpath":null,"icon":false,"key":"Retkeilyreitit","order":144,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_retkeilyreitti"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_retkeilyreitti"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_retkeilyreitti"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_retkeilyreitti"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_retkeilyreitti"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_retkeilyreitti"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_retkeilyreitti"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_retkeilyreitti"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_retkeilyreitti"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_retkeilyreitti"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_retkeilyreitti"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_retkeilyreitti"]}]}]},{"title":"Liikuntapaikat","maplegendpath":null,"icon":false,"key":"Liikuntapaikat","isFolder":true,"hideCheckbox":true,"children":[{"title":"Beachvolleykenttä","maplegendpath":null,"icon":false,"key":"Beachvolleykentät","order":143,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_beachvolleykenttä"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_beachvolleykenttä"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_beachvolleykenttä"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_beachvolleykenttä"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_beachvolleykenttä"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_beachvolleykenttä"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_beachvolleykenttä"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_beachvolleykenttä"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_beachvolleykenttä"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_beachvolleykenttä"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_beachvolleykenttä"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_beachvolleykenttä"]}]},{"title":"Frisbeegolfrata","maplegendpath":null,"icon":false,"key":"Frisbeegolfradat","order":142,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_frisbeegolfrata"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_frisbeegolfrata"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_frisbeegolfrata"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_frisbeegolfrata"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_frisbeegolfrata"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_frisbeegolfrata"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_frisbeegolfrata"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_frisbeegolfrata"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_frisbeegolfrata"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_frisbeegolfrata"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_frisbeegolfrata"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_frisbeegolfrata"]}]},{"title":"Golfkenttä","maplegendpath":null,"icon":false,"key":"Golfkenttä","order":141,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_golfkenttä"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_golfkenttä"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_golfkenttä"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_golfkenttä"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_golfkenttä"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_golfkenttä"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_golfkenttä"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_golfkenttä"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_golfkenttä"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_golfkenttä"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_golfkenttä"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_golfkenttä"]}]},{"title":"Jalkapallohalli","maplegendpath":null,"icon":false,"key":"Jalkapallohalli","order":140,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_jalkapallohalli"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_jalkapallohalli"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_jalkapallohalli"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_jalkapallohalli"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_jalkapallohalli"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_jalkapallohalli"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_jalkapallohalli"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_jalkapallohalli"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_jalkapallohalli"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_jalkapallohalli"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_jalkapallohalli"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_jalkapallohalli"]}]},{"title":"Jääkiekkokenttä","maplegendpath":null,"icon":false,"key":"Jääkiekkokenttä","order":139,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kaukalo"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kaukalo"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kaukalo"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kaukalo"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kaukalo"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kaukalo"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kaukalo"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kaukalo"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kaukalo"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kaukalo"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kaukalo"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kaukalo"]}]},{"title":"Koripallokenttä","maplegendpath":null,"icon":false,"key":"Koripallokenttä","order":138,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_koripallokenttä"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_koripallokenttä"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_koripallokenttä"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_koripallokenttä"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_koripallokenttä"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_koripallokenttä"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_koripallokenttä"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_koripallokenttä"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_koripallokenttä"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_koripallokenttä"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_koripallokenttä"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_koripallokenttä"]}]},{"title":"Kuntosali","maplegendpath":null,"icon":false,"key":"Kuntosali","order":137,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntosali"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntosali"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntosali"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntosali"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntosali"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntosali"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntosali"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntosali"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntosali"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntosali"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntosali"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_kuntosali"]}]},{"title":"Liikuntasali","maplegendpath":null,"icon":false,"key":"Liikuntasali","order":136,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_liikuntasali"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_liikuntasali"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_liikuntasali"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_liikuntasali"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_liikuntasali"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_liikuntasali"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_liikuntasali"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_liikuntasali"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_liikuntasali"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_liikuntasali"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_liikuntasali"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_liikuntasali"]}]},{"title":"Luistelukenttä","maplegendpath":null,"icon":false,"key":"Luistelukenttä","order":135,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelukenttä"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelukenttä"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelukenttä"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelukenttä"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelukenttä"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelukenttä"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelukenttä"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelukenttä"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelukenttä"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelukenttä"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelukenttä"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luistelukenttä"]}]},{"title":"Lähiliikuntapaikka","maplegendpath":null,"icon":false,"key":"Lähiliikuntapaikat","order":134,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_lähiliikuntapaikka"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_lähiliikuntapaikka"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_lähiliikuntapaikka"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_lähiliikuntapaikka"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_lähiliikuntapaikka"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_lähiliikuntapaikka"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_lähiliikuntapaikka"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_lähiliikuntapaikka"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_lähiliikuntapaikka"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_lähiliikuntapaikka"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_lähiliikuntapaikka"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_lähiliikuntapaikka"]}]},{"title":"Monitoimihalli","maplegendpath":null,"icon":false,"key":"Monitoimihalli","order":133,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_monitoimihalli"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_monitoimihalli"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_monitoimihalli"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_monitoimihalli"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_monitoimihalli"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_monitoimihalli"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_monitoimihalli"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_monitoimihalli"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_monitoimihalli"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_monitoimihalli"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_monitoimihalli"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_monitoimihalli"]}]},{"title":"Pallokenttä","maplegendpath":null,"icon":false,"key":"Pallokenttä","order":132,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pallokenttä"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pallokenttä"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pallokenttä"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pallokenttä"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pallokenttä"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pallokenttä"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pallokenttä"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pallokenttä"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pallokenttä"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pallokenttä"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pallokenttä"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pallokenttä"]}]},{"title":"Pyöräilyalue","maplegendpath":null,"icon":false,"key":"Pyöräilyalue","order":131,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyalue"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyalue"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyalue"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyalue"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyalue"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyalue"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyalue"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyalue"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyalue"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyalue"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyalue"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_pyöräilyalue"]}]},{"title":"Tekojääkenttä","maplegendpath":null,"icon":false,"key":"Tekojääkenttä","order":130,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tekojääkenttä"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tekojääkenttä"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tekojääkenttä"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tekojääkenttä"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tekojääkenttä"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tekojääkenttä"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tekojääkenttä"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tekojääkenttä"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tekojääkenttä"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tekojääkenttä"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tekojääkenttä"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tekojääkenttä"]}]},{"title":"Telinevoimistelutila","maplegendpath":null,"icon":false,"key":"Telinevoimistelutila","order":129,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_telinevoimistelutila"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_telinevoimistelutila"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_telinevoimistelutila"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_telinevoimistelutila"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_telinevoimistelutila"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_telinevoimistelutila"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_telinevoimistelutila"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_telinevoimistelutila"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_telinevoimistelutila"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_telinevoimistelutila"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_telinevoimistelutila"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_telinevoimistelutila"]}]},{"title":"Tenniskenttä","maplegendpath":null,"icon":false,"key":"Tenniskenttä","order":128,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tenniskenttä"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tenniskenttä"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tenniskenttä"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tenniskenttä"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tenniskenttä"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tenniskenttä"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tenniskenttä"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tenniskenttä"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tenniskenttä"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tenniskenttä"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tenniskenttä"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_tenniskenttä"]}]},{"title":"Ulkokuntoilupaikka","maplegendpath":null,"icon":false,"key":"Ulkokuntoilupaikka","order":127,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkokuntoilupaikka"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkokuntoilupaikka"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkokuntoilupaikka"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkokuntoilupaikka"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkokuntoilupaikka"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkokuntoilupaikka"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkokuntoilupaikka"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkokuntoilupaikka"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkokuntoilupaikka"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkokuntoilupaikka"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkokuntoilupaikka"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkokuntoilupaikka"]}]},{"title":"Yleisurheilukentttä","maplegendpath":null,"icon":false,"key":"Yleisurheilukenttä","order":126,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilukenttä"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilukenttä"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilukenttä"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilukenttä"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilukenttä"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilukenttä"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilukenttä"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilukenttä"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilukenttä"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilukenttä"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilukenttä"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilukenttä"]}]},{"title":"Yleisurheilun harjoituspaikka","maplegendpath":null,"icon":false,"key":"Yleisurheilun harjoitusalueet","order":125,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilun_harjoitusalue"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilun_harjoitusalue"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilun_harjoitusalue"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilun_harjoitusalue"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilun_harjoitusalue"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilun_harjoitusalue"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilun_harjoitusalue"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilun_harjoitusalue"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilun_harjoitusalue"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilun_harjoitusalue"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilun_harjoitusalue"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yleisurheilun_harjoitusalue"]}]},{"title":"Yksittäinen yleisurheilun suorituspaikka","maplegendpath":null,"icon":false,"key":"Yleisurheilun suorituspaikka","order":124,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yksittäinen_yleisurheilun_suorituspaikka"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yksittäinen_yleisurheilun_suorituspaikka"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yksittäinen_yleisurheilun_suorituspaikka"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yksittäinen_yleisurheilun_suorituspaikka"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yksittäinen_yleisurheilun_suorituspaikka"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yksittäinen_yleisurheilun_suorituspaikka"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yksittäinen_yleisurheilun_suorituspaikka"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yksittäinen_yleisurheilun_suorituspaikka"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yksittäinen_yleisurheilun_suorituspaikka"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yksittäinen_yleisurheilun_suorituspaikka"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yksittäinen_yleisurheilun_suorituspaikka"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_yksittäinen_yleisurheilun_suorituspaikka"]}]}]},{"title":"Ulkoilu- ja retkeilypaikat","maplegendpath":null,"icon":false,"key":"Ulkoilu- ja retkeilypaikat","isFolder":true,"hideCheckbox":true,"children":[{"title":"Luontotorni","maplegendpath":null,"icon":false,"key":"Luontotorni","order":123,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontotorni"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontotorni"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontotorni"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontotorni"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontotorni"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontotorni"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontotorni"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontotorni"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontotorni"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontotorni"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontotorni"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_luontotorni"]}]},{"title":"Opastuspiste","maplegendpath":null,"icon":false,"key":"Opastuspiste","order":122,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_opastuspiste"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_opastuspiste"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_opastuspiste"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_opastuspiste"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_opastuspiste"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_opastuspiste"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_opastuspiste"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_opastuspiste"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_opastuspiste"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_opastuspiste"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_opastuspiste"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_opastuspiste"]}]},{"title":"Ruoanlaittopaikka","maplegendpath":null,"icon":false,"key":"Ruoanlaittopaikka","order":121,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ruoanlaittopaikka"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ruoanlaittopaikka"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ruoanlaittopaikka"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ruoanlaittopaikka"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ruoanlaittopaikka"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ruoanlaittopaikka"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ruoanlaittopaikka"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ruoanlaittopaikka"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ruoanlaittopaikka"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ruoanlaittopaikka"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ruoanlaittopaikka"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ruoanlaittopaikka"]}]},{"title":"Ulkoilualue","maplegendpath":null,"icon":false,"key":"Ulkoilualue","order":120,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkoilualue"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkoilualue"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkoilualue"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkoilualue"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkoilualue"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkoilualue"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkoilualue"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkoilualue"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkoilualue"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkoilualue"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkoilualue"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_ulkoilualue"]}]},{"title":"Veneilyn palvelupaikka","maplegendpath":null,"icon":false,"key":"Veneilyn palvelupaikka","order":119,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_veneilyn_palvelupaikka"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_veneilyn_palvelupaikka"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_veneilyn_palvelupaikka"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_veneilyn_palvelupaikka"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_veneilyn_palvelupaikka"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_veneilyn_palvelupaikka"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_veneilyn_palvelupaikka"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_veneilyn_palvelupaikka"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_veneilyn_palvelupaikka"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_veneilyn_palvelupaikka"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_veneilyn_palvelupaikka"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Lipas_WFS_veneilyn_palvelupaikka"]}]}]}]},{"title":"Kulttuuri","maplegendpath":null,"icon":false,"key":"Kulttuuri","isFolder":true,"hideCheckbox":true,"children":[{"title":"Kokoustila","maplegendpath":null,"icon":false,"key":"Hakukohde_kokoustila","order":118,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Kokoustila"]},{"wupp":128.0,"isvec":true,"info":["Kokoustila"]},{"wupp":64.0,"isvec":true,"info":["Kokoustila"]},{"wupp":32.0,"isvec":true,"info":["Kokoustila"]},{"wupp":16.0,"isvec":true,"info":["Kokoustila"]},{"wupp":8.0,"isvec":true,"info":["Kokoustila"]},{"wupp":4.0,"isvec":true,"info":["Kokoustila"]},{"wupp":2.0,"isvec":true,"info":["Kokoustila"]},{"wupp":1.0,"isvec":true,"info":["Kokoustila"]},{"wupp":0.5,"isvec":true,"info":["Kokoustila"]},{"wupp":0.25,"isvec":true,"info":["Kokoustila"]},{"wupp":0.125,"isvec":true,"info":["Kokoustila"]}]},{"title":"Museo","maplegendpath":null,"icon":false,"key":"Hakukohde_museo","order":117,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Museo"]},{"wupp":128.0,"isvec":true,"info":["Museo"]},{"wupp":64.0,"isvec":true,"info":["Museo"]},{"wupp":32.0,"isvec":true,"info":["Museo"]},{"wupp":16.0,"isvec":true,"info":["Museo"]},{"wupp":8.0,"isvec":true,"info":["Museo"]},{"wupp":4.0,"isvec":true,"info":["Museo"]},{"wupp":2.0,"isvec":true,"info":["Museo"]},{"wupp":1.0,"isvec":true,"info":["Museo"]},{"wupp":0.5,"isvec":true,"info":["Museo"]},{"wupp":0.25,"isvec":true,"info":["Museo"]},{"wupp":0.125,"isvec":true,"info":["Museo"]}]},{"title":"Galleriat ja näyttelytilat","maplegendpath":null,"icon":false,"key":"Hakukohde_näyttelytila","order":116,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Näyttelytila"]},{"wupp":128.0,"isvec":true,"info":["Näyttelytila"]},{"wupp":64.0,"isvec":true,"info":["Näyttelytila"]},{"wupp":32.0,"isvec":true,"info":["Näyttelytila"]},{"wupp":16.0,"isvec":true,"info":["Näyttelytila"]},{"wupp":8.0,"isvec":true,"info":["Näyttelytila"]},{"wupp":4.0,"isvec":true,"info":["Näyttelytila"]},{"wupp":2.0,"isvec":true,"info":["Näyttelytila"]},{"wupp":1.0,"isvec":true,"info":["Näyttelytila"]},{"wupp":0.5,"isvec":true,"info":["Näyttelytila"]},{"wupp":0.25,"isvec":true,"info":["Näyttelytila"]},{"wupp":0.125,"isvec":true,"info":["Näyttelytila"]}]},{"title":"Kirjasto","maplegendpath":null,"icon":false,"key":"Hakukohde_kirjasto","order":115,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Kirjasto"]},{"wupp":128.0,"isvec":true,"info":["Kirjasto"]},{"wupp":64.0,"isvec":true,"info":["Kirjasto"]},{"wupp":32.0,"isvec":true,"info":["Kirjasto"]},{"wupp":16.0,"isvec":true,"info":["Kirjasto"]},{"wupp":8.0,"isvec":true,"info":["Kirjasto"]},{"wupp":4.0,"isvec":true,"info":["Kirjasto"]},{"wupp":2.0,"isvec":true,"info":["Kirjasto"]},{"wupp":1.0,"isvec":true,"info":["Kirjasto"]},{"wupp":0.5,"isvec":true,"info":["Kirjasto"]},{"wupp":0.25,"isvec":true,"info":["Kirjasto"]},{"wupp":0.125,"isvec":true,"info":["Kirjasto"]}]}]},{"title":"Liikenne ja pysäköinti","maplegendpath":null,"icon":false,"key":"Liikenne ja pysäköinti","isFolder":true,"hideCheckbox":true,"children":[{"title":"Rautatie- ja linja-autoasema","maplegendpath":null,"icon":false,"key":"Hakukohde_rautatieasema","order":114,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Rautatieasema"]},{"wupp":128.0,"isvec":true,"info":["Rautatieasema"]},{"wupp":64.0,"isvec":true,"info":["Rautatieasema"]},{"wupp":32.0,"isvec":true,"info":["Rautatieasema"]},{"wupp":16.0,"isvec":true,"info":["Rautatieasema"]},{"wupp":8.0,"isvec":true,"info":["Rautatieasema"]},{"wupp":4.0,"isvec":true,"info":["Rautatieasema"]},{"wupp":2.0,"isvec":true,"info":["Rautatieasema"]},{"wupp":1.0,"isvec":true,"info":["Rautatieasema"]},{"wupp":0.5,"isvec":true,"info":["Rautatieasema"]},{"wupp":0.25,"isvec":true,"info":["Rautatieasema"]},{"wupp":0.125,"isvec":true,"info":["Rautatieasema"]}]},{"title":"Lentoasema","maplegendpath":null,"icon":false,"key":"Hakukohde_lentoasema","order":113,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Lentoasema"]},{"wupp":128.0,"isvec":true,"info":["Lentoasema"]},{"wupp":64.0,"isvec":true,"info":["Lentoasema"]},{"wupp":32.0,"isvec":true,"info":["Lentoasema"]},{"wupp":16.0,"isvec":true,"info":["Lentoasema"]},{"wupp":8.0,"isvec":true,"info":["Lentoasema"]},{"wupp":4.0,"isvec":true,"info":["Lentoasema"]},{"wupp":2.0,"isvec":true,"info":["Lentoasema"]},{"wupp":1.0,"isvec":true,"info":["Lentoasema"]},{"wupp":0.5,"isvec":true,"info":["Lentoasema"]},{"wupp":0.25,"isvec":true,"info":["Lentoasema"]},{"wupp":0.125,"isvec":true,"info":["Lentoasema"]}]},{"title":"Taksiasema","maplegendpath":null,"icon":false,"key":"Hakukohde_taksiasema","order":112,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Taksiasema"]},{"wupp":128.0,"isvec":true,"info":["Taksiasema"]},{"wupp":64.0,"isvec":true,"info":["Taksiasema"]},{"wupp":32.0,"isvec":true,"info":["Taksiasema"]},{"wupp":16.0,"isvec":true,"info":["Taksiasema"]},{"wupp":8.0,"isvec":true,"info":["Taksiasema"]},{"wupp":4.0,"isvec":true,"info":["Taksiasema"]},{"wupp":2.0,"isvec":true,"info":["Taksiasema"]},{"wupp":1.0,"isvec":true,"info":["Taksiasema"]},{"wupp":0.5,"isvec":true,"info":["Taksiasema"]},{"wupp":0.25,"isvec":true,"info":["Taksiasema"]},{"wupp":0.125,"isvec":true,"info":["Taksiasema"]}]},{"title":"Satama","maplegendpath":null,"icon":false,"key":"Hakukohde_satama","order":111,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Satama"]},{"wupp":128.0,"isvec":true,"info":["Satama"]},{"wupp":64.0,"isvec":true,"info":["Satama"]},{"wupp":32.0,"isvec":true,"info":["Satama"]},{"wupp":16.0,"isvec":true,"info":["Satama"]},{"wupp":8.0,"isvec":true,"info":["Satama"]},{"wupp":4.0,"isvec":true,"info":["Satama"]},{"wupp":2.0,"isvec":true,"info":["Satama"]},{"wupp":1.0,"isvec":true,"info":["Satama"]},{"wupp":0.5,"isvec":true,"info":["Satama"]},{"wupp":0.25,"isvec":true,"info":["Satama"]},{"wupp":0.125,"isvec":true,"info":["Satama"]}]},{"title":"Pysäkit","maplegendpath":null,"icon":false,"key":"Hakukohde_pysäkit","order":110,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Pysäkit"]},{"wupp":128.0,"isvec":true,"info":["Pysäkit"]},{"wupp":64.0,"isvec":true,"info":["Pysäkit"]},{"wupp":32.0,"isvec":true,"info":["Pysäkit"]},{"wupp":16.0,"isvec":true,"info":["Pysäkit"]},{"wupp":8.0,"isvec":true,"info":["Pysäkit"]},{"wupp":4.0,"isvec":true,"info":["Pysäkit"]},{"wupp":2.0,"isvec":true,"info":["Pysäkit"]},{"wupp":1.0,"isvec":true,"info":["Pysäkit"]},{"wupp":0.5,"isvec":true,"info":["Pysäkit"]},{"wupp":0.25,"isvec":true,"info":["Pysäkit"]},{"wupp":0.125,"isvec":true,"info":["Pysäkit"]}]},{"title":"Joukkoliikennepysäkit","maplegendpath":null,"icon":false,"key":"Joukkoliikenteen pysäkit","order":109,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["provider=WFS&md=Digiroad_WFS_joukkoliikennepysäkit"]},{"wupp":128.0,"isvec":true,"info":["provider=WFS&md=Digiroad_WFS_joukkoliikennepysäkit"]},{"wupp":64.0,"isvec":true,"info":["provider=WFS&md=Digiroad_WFS_joukkoliikennepysäkit"]},{"wupp":32.0,"isvec":true,"info":["provider=WFS&md=Digiroad_WFS_joukkoliikennepysäkit"]},{"wupp":16.0,"isvec":true,"info":["provider=WFS&md=Digiroad_WFS_joukkoliikennepysäkit"]},{"wupp":8.0,"isvec":true,"info":["provider=WFS&md=Digiroad_WFS_joukkoliikennepysäkit"]},{"wupp":4.0,"isvec":true,"info":["provider=WFS&md=Digiroad_WFS_joukkoliikennepysäkit"]},{"wupp":2.0,"isvec":true,"info":["provider=WFS&md=Digiroad_WFS_joukkoliikennepysäkit"]},{"wupp":1.0,"isvec":true,"info":["provider=WFS&md=Digiroad_WFS_joukkoliikennepysäkit"]},{"wupp":0.5,"isvec":true,"info":["provider=WFS&md=Digiroad_WFS_joukkoliikennepysäkit"]},{"wupp":0.25,"isvec":true,"info":["provider=WFS&md=Digiroad_WFS_joukkoliikennepysäkit"]},{"wupp":0.125,"isvec":true,"info":["provider=WFS&md=Digiroad_WFS_joukkoliikennepysäkit"]}]},{"title":"Sähköpotkulautojen 10 km/h nopeusrajoitusalue","maplegendpath":null,"icon":false,"key":"Hakukohde_nopeusrajoitusalue","order":108,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Nopeusrajoitusalue"]},{"wupp":128.0,"isvec":true,"info":["Nopeusrajoitusalue"]},{"wupp":64.0,"isvec":true,"info":["Nopeusrajoitusalue"]},{"wupp":32.0,"isvec":true,"info":["Nopeusrajoitusalue"]},{"wupp":16.0,"isvec":true,"info":["Nopeusrajoitusalue"]},{"wupp":8.0,"isvec":true,"info":["Nopeusrajoitusalue"]},{"wupp":4.0,"isvec":true,"info":["Nopeusrajoitusalue"]},{"wupp":2.0,"isvec":true,"info":["Nopeusrajoitusalue"]},{"wupp":1.0,"isvec":true,"info":["Nopeusrajoitusalue"]},{"wupp":0.5,"isvec":true,"info":["Nopeusrajoitusalue"]},{"wupp":0.25,"isvec":true,"info":["Nopeusrajoitusalue"]},{"wupp":0.125,"isvec":true,"info":["Nopeusrajoitusalue"]}]},{"title":"Sähköpotkulautojen pysäköintikieltoalue","maplegendpath":null,"icon":false,"key":"Hakukohde_pysäköintikieltoalue","order":107,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Pysäköintikieltoalue"]},{"wupp":128.0,"isvec":true,"info":["Pysäköintikieltoalue"]},{"wupp":64.0,"isvec":true,"info":["Pysäköintikieltoalue"]},{"wupp":32.0,"isvec":true,"info":["Pysäköintikieltoalue"]},{"wupp":16.0,"isvec":true,"info":["Pysäköintikieltoalue"]},{"wupp":8.0,"isvec":true,"info":["Pysäköintikieltoalue"]},{"wupp":4.0,"isvec":true,"info":["Pysäköintikieltoalue"]},{"wupp":2.0,"isvec":true,"info":["Pysäköintikieltoalue"]},{"wupp":1.0,"isvec":true,"info":["Pysäköintikieltoalue"]},{"wupp":0.5,"isvec":true,"info":["Pysäköintikieltoalue"]},{"wupp":0.25,"isvec":true,"info":["Pysäköintikieltoalue"]},{"wupp":0.125,"isvec":true,"info":["Pysäköintikieltoalue"]}]}]},{"title":"Varhaiskasvatus ja opetus","maplegendpath":null,"icon":false,"key":"Varhaiskasvatus ja opetus","isFolder":true,"hideCheckbox":true,"children":[{"title":"Esikoulu","maplegendpath":null,"icon":false,"key":"Hakukohde_esikoulu","order":106,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Esikoulu"]},{"wupp":128.0,"isvec":true,"info":["Esikoulu"]},{"wupp":64.0,"isvec":true,"info":["Esikoulu"]},{"wupp":32.0,"isvec":true,"info":["Esikoulu"]},{"wupp":16.0,"isvec":true,"info":["Esikoulu"]},{"wupp":8.0,"isvec":true,"info":["Esikoulu"]},{"wupp":4.0,"isvec":true,"info":["Esikoulu"]},{"wupp":2.0,"isvec":true,"info":["Esikoulu"]},{"wupp":1.0,"isvec":true,"info":["Esikoulu"]},{"wupp":0.5,"isvec":true,"info":["Esikoulu"]},{"wupp":0.25,"isvec":true,"info":["Esikoulu"]},{"wupp":0.125,"isvec":true,"info":["Esikoulu"]}]},{"title":"Perusopetus","maplegendpath":null,"icon":false,"key":"Hakukohde_peruskoulu","order":105,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Peruskoulu"]},{"wupp":128.0,"isvec":true,"info":["Peruskoulu"]},{"wupp":64.0,"isvec":true,"info":["Peruskoulu"]},{"wupp":32.0,"isvec":true,"info":["Peruskoulu"]},{"wupp":16.0,"isvec":true,"info":["Peruskoulu"]},{"wupp":8.0,"isvec":true,"info":["Peruskoulu"]},{"wupp":4.0,"isvec":true,"info":["Peruskoulu"]},{"wupp":2.0,"isvec":true,"info":["Peruskoulu"]},{"wupp":1.0,"isvec":true,"info":["Peruskoulu"]},{"wupp":0.5,"isvec":true,"info":["Peruskoulu"]},{"wupp":0.25,"isvec":true,"info":["Peruskoulu"]},{"wupp":0.125,"isvec":true,"info":["Peruskoulu"]}]},{"title":"Lukio","maplegendpath":null,"icon":false,"key":"Hakukohde_lukio","order":104,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Lukio"]},{"wupp":128.0,"isvec":true,"info":["Lukio"]},{"wupp":64.0,"isvec":true,"info":["Lukio"]},{"wupp":32.0,"isvec":true,"info":["Lukio"]},{"wupp":16.0,"isvec":true,"info":["Lukio"]},{"wupp":8.0,"isvec":true,"info":["Lukio"]},{"wupp":4.0,"isvec":true,"info":["Lukio"]},{"wupp":2.0,"isvec":true,"info":["Lukio"]},{"wupp":1.0,"isvec":true,"info":["Lukio"]},{"wupp":0.5,"isvec":true,"info":["Lukio"]},{"wupp":0.25,"isvec":true,"info":["Lukio"]},{"wupp":0.125,"isvec":true,"info":["Lukio"]}]},{"title":"Varhaiskasvatus","maplegendpath":null,"icon":false,"key":"Hakukohde_päivähoito","order":103,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Päivähoito"]},{"wupp":128.0,"isvec":true,"info":["Päivähoito"]},{"wupp":64.0,"isvec":true,"info":["Päivähoito"]},{"wupp":32.0,"isvec":true,"info":["Päivähoito"]},{"wupp":16.0,"isvec":true,"info":["Päivähoito"]},{"wupp":8.0,"isvec":true,"info":["Päivähoito"]},{"wupp":4.0,"isvec":true,"info":["Päivähoito"]},{"wupp":2.0,"isvec":true,"info":["Päivähoito"]},{"wupp":1.0,"isvec":true,"info":["Päivähoito"]},{"wupp":0.5,"isvec":true,"info":["Päivähoito"]},{"wupp":0.25,"isvec":true,"info":["Päivähoito"]},{"wupp":0.125,"isvec":true,"info":["Päivähoito"]}]}]},{"title":"Sosiaali ja terveys","maplegendpath":null,"icon":false,"key":"Sosiaali ja terveys","isFolder":true,"hideCheckbox":true,"children":[{"title":"Hammashoitola","maplegendpath":null,"icon":false,"key":"Hakukohde_hammashoitola","order":102,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Hammashoitola"]},{"wupp":128.0,"isvec":true,"info":["Hammashoitola"]},{"wupp":64.0,"isvec":true,"info":["Hammashoitola"]},{"wupp":32.0,"isvec":true,"info":["Hammashoitola"]},{"wupp":16.0,"isvec":true,"info":["Hammashoitola"]},{"wupp":8.0,"isvec":true,"info":["Hammashoitola"]},{"wupp":4.0,"isvec":true,"info":["Hammashoitola"]},{"wupp":2.0,"isvec":true,"info":["Hammashoitola"]},{"wupp":1.0,"isvec":true,"info":["Hammashoitola"]},{"wupp":0.5,"isvec":true,"info":["Hammashoitola"]},{"wupp":0.25,"isvec":true,"info":["Hammashoitola"]},{"wupp":0.125,"isvec":true,"info":["Hammashoitola"]}]},{"title":"Neuvola","maplegendpath":null,"icon":false,"key":"Hakukohde_neuvola","order":101,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Neuvola"]},{"wupp":128.0,"isvec":true,"info":["Neuvola"]},{"wupp":64.0,"isvec":true,"info":["Neuvola"]},{"wupp":32.0,"isvec":true,"info":["Neuvola"]},{"wupp":16.0,"isvec":true,"info":["Neuvola"]},{"wupp":8.0,"isvec":true,"info":["Neuvola"]},{"wupp":4.0,"isvec":true,"info":["Neuvola"]},{"wupp":2.0,"isvec":true,"info":["Neuvola"]},{"wupp":1.0,"isvec":true,"info":["Neuvola"]},{"wupp":0.5,"isvec":true,"info":["Neuvola"]},{"wupp":0.25,"isvec":true,"info":["Neuvola"]},{"wupp":0.125,"isvec":true,"info":["Neuvola"]}]},{"title":"Palvelutalo","maplegendpath":null,"icon":false,"key":"Hakukohde_palvelutalo","order":100,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Palvelutalo"]},{"wupp":128.0,"isvec":true,"info":["Palvelutalo"]},{"wupp":64.0,"isvec":true,"info":["Palvelutalo"]},{"wupp":32.0,"isvec":true,"info":["Palvelutalo"]},{"wupp":16.0,"isvec":true,"info":["Palvelutalo"]},{"wupp":8.0,"isvec":true,"info":["Palvelutalo"]},{"wupp":4.0,"isvec":true,"info":["Palvelutalo"]},{"wupp":2.0,"isvec":true,"info":["Palvelutalo"]},{"wupp":1.0,"isvec":true,"info":["Palvelutalo"]},{"wupp":0.5,"isvec":true,"info":["Palvelutalo"]},{"wupp":0.25,"isvec":true,"info":["Palvelutalo"]},{"wupp":0.125,"isvec":true,"info":["Palvelutalo"]}]},{"title":"Sairaala","maplegendpath":null,"icon":false,"key":"Hakukohde_sairaala","order":99,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Sairaala"]},{"wupp":128.0,"isvec":true,"info":["Sairaala"]},{"wupp":64.0,"isvec":true,"info":["Sairaala"]},{"wupp":32.0,"isvec":true,"info":["Sairaala"]},{"wupp":16.0,"isvec":true,"info":["Sairaala"]},{"wupp":8.0,"isvec":true,"info":["Sairaala"]},{"wupp":4.0,"isvec":true,"info":["Sairaala"]},{"wupp":2.0,"isvec":true,"info":["Sairaala"]},{"wupp":1.0,"isvec":true,"info":["Sairaala"]},{"wupp":0.5,"isvec":true,"info":["Sairaala"]},{"wupp":0.25,"isvec":true,"info":["Sairaala"]},{"wupp":0.125,"isvec":true,"info":["Sairaala"]}]},{"title":"Nuorisotila","maplegendpath":null,"icon":false,"key":"Hakukohde_nuorisotila","order":98,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Nuorisotila"]},{"wupp":128.0,"isvec":true,"info":["Nuorisotila"]},{"wupp":64.0,"isvec":true,"info":["Nuorisotila"]},{"wupp":32.0,"isvec":true,"info":["Nuorisotila"]},{"wupp":16.0,"isvec":true,"info":["Nuorisotila"]},{"wupp":8.0,"isvec":true,"info":["Nuorisotila"]},{"wupp":4.0,"isvec":true,"info":["Nuorisotila"]},{"wupp":2.0,"isvec":true,"info":["Nuorisotila"]},{"wupp":1.0,"isvec":true,"info":["Nuorisotila"]},{"wupp":0.5,"isvec":true,"info":["Nuorisotila"]},{"wupp":0.25,"isvec":true,"info":["Nuorisotila"]},{"wupp":0.125,"isvec":true,"info":["Nuorisotila"]}]}]},{"title":"Virastot ja laitokset","maplegendpath":null,"icon":false,"key":"Virastot ja laitokset","isFolder":true,"hideCheckbox":true,"children":[{"title":"Asiointipiste","maplegendpath":null,"icon":false,"key":"Hakukohde_yhteispalvelupiste","order":97,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Asiointipiste"]},{"wupp":128.0,"isvec":true,"info":["Asiointipiste"]},{"wupp":64.0,"isvec":true,"info":["Asiointipiste"]},{"wupp":32.0,"isvec":true,"info":["Asiointipiste"]},{"wupp":16.0,"isvec":true,"info":["Asiointipiste"]},{"wupp":8.0,"isvec":true,"info":["Asiointipiste"]},{"wupp":4.0,"isvec":true,"info":["Asiointipiste"]},{"wupp":2.0,"isvec":true,"info":["Asiointipiste"]},{"wupp":1.0,"isvec":true,"info":["Asiointipiste"]},{"wupp":0.5,"isvec":true,"info":["Asiointipiste"]},{"wupp":0.25,"isvec":true,"info":["Asiointipiste"]},{"wupp":0.125,"isvec":true,"info":["Asiointipiste"]}]}]},{"title":"Yleiset alueet","maplegendpath":null,"icon":false,"key":"Yleiset alueet","isFolder":true,"hideCheckbox":true,"children":[{"title":"Leikkipaikka","maplegendpath":null,"icon":false,"key":"Hakukohde_leikkipaikka","order":96,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Leikkipaikka"]},{"wupp":128.0,"isvec":true,"info":["Leikkipaikka"]},{"wupp":64.0,"isvec":true,"info":["Leikkipaikka"]},{"wupp":32.0,"isvec":true,"info":["Leikkipaikka"]},{"wupp":16.0,"isvec":true,"info":["Leikkipaikka"]},{"wupp":8.0,"isvec":true,"info":["Leikkipaikka"]},{"wupp":4.0,"isvec":true,"info":["Leikkipaikka"]},{"wupp":2.0,"isvec":true,"info":["Leikkipaikka"]},{"wupp":1.0,"isvec":true,"info":["Leikkipaikka"]},{"wupp":0.5,"isvec":true,"info":["Leikkipaikka"]},{"wupp":0.25,"isvec":true,"info":["Leikkipaikka"]},{"wupp":0.125,"isvec":true,"info":["Leikkipaikka"]}]},{"title":"Matonpesupaikka","maplegendpath":null,"icon":false,"key":"Hakukohde_matonpesupaikka","order":95,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Matonpesupaikka"]},{"wupp":128.0,"isvec":true,"info":["Matonpesupaikka"]},{"wupp":64.0,"isvec":true,"info":["Matonpesupaikka"]},{"wupp":32.0,"isvec":true,"info":["Matonpesupaikka"]},{"wupp":16.0,"isvec":true,"info":["Matonpesupaikka"]},{"wupp":8.0,"isvec":true,"info":["Matonpesupaikka"]},{"wupp":4.0,"isvec":true,"info":["Matonpesupaikka"]},{"wupp":2.0,"isvec":true,"info":["Matonpesupaikka"]},{"wupp":1.0,"isvec":true,"info":["Matonpesupaikka"]},{"wupp":0.5,"isvec":true,"info":["Matonpesupaikka"]},{"wupp":0.25,"isvec":true,"info":["Matonpesupaikka"]},{"wupp":0.125,"isvec":true,"info":["Matonpesupaikka"]}]},{"title":"Puisto","maplegendpath":null,"icon":false,"key":"Hakukohde_puisto","order":94,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Puisto"]},{"wupp":128.0,"isvec":true,"info":["Puisto"]},{"wupp":64.0,"isvec":true,"info":["Puisto"]},{"wupp":32.0,"isvec":true,"info":["Puisto"]},{"wupp":16.0,"isvec":true,"info":["Puisto"]},{"wupp":8.0,"isvec":true,"info":["Puisto"]},{"wupp":4.0,"isvec":true,"info":["Puisto"]},{"wupp":2.0,"isvec":true,"info":["Puisto"]},{"wupp":1.0,"isvec":true,"info":["Puisto"]},{"wupp":0.5,"isvec":true,"info":["Puisto"]},{"wupp":0.25,"isvec":true,"info":["Puisto"]},{"wupp":0.125,"isvec":true,"info":["Puisto"]}]}]}]},{"title":"Kadut ja puistot","maplegendpath":null,"icon":false,"key":"Kadut ja puistot","isFolder":true,"hideCheckbox":true,"children":[{"title":"Puut","maplegendpath":null,"icon":false,"key":"Hakukohde_puut","order":93,"isvec":true,"minZoom":17,"maxZoom":20,"maplevels":[{"wupp":1.0,"isvec":true,"info":["Puut"]},{"wupp":0.5,"isvec":true,"info":["Puut"]},{"wupp":0.25,"isvec":true,"info":["Puut"]},{"wupp":0.125,"isvec":true,"info":["Puut"]}]},{"title":"Tapahtumapaikat","maplegendpath":null,"icon":false,"key":"Hakukohde_tapahtumupaikat","order":92,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Tapahtumapaikat"]},{"wupp":128.0,"isvec":true,"info":["Tapahtumapaikat"]},{"wupp":64.0,"isvec":true,"info":["Tapahtumapaikat"]},{"wupp":32.0,"isvec":true,"info":["Tapahtumapaikat"]},{"wupp":16.0,"isvec":true,"info":["Tapahtumapaikat"]},{"wupp":8.0,"isvec":true,"info":["Tapahtumapaikat"]},{"wupp":4.0,"isvec":true,"info":["Tapahtumapaikat"]},{"wupp":2.0,"isvec":true,"info":["Tapahtumapaikat"]},{"wupp":1.0,"isvec":true,"info":["Tapahtumapaikat"]},{"wupp":0.5,"isvec":true,"info":["Tapahtumapaikat"]},{"wupp":0.25,"isvec":true,"info":["Tapahtumapaikat"]},{"wupp":0.125,"isvec":true,"info":["Tapahtumapaikat"]}]}]},{"title":"Vesihuolto","maplegendpath":null,"icon":false,"key":"Vesihuolto","isFolder":true,"hideCheckbox":true,"children":[{"title":"Vesilaitos toiminta-alue","maplegendpath":null,"icon":false,"key":"Hakukohde_vesilaitos TA","order":91,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Vesilaitos TA"]},{"wupp":128.0,"isvec":true,"info":["Vesilaitos TA"]},{"wupp":64.0,"isvec":true,"info":["Vesilaitos TA"]},{"wupp":32.0,"isvec":true,"info":["Vesilaitos TA"]},{"wupp":16.0,"isvec":true,"info":["Vesilaitos TA"]},{"wupp":8.0,"isvec":true,"info":["Vesilaitos TA"]},{"wupp":4.0,"isvec":true,"info":["Vesilaitos TA"]},{"wupp":2.0,"isvec":true,"info":["Vesilaitos TA"]},{"wupp":1.0,"isvec":true,"info":["Vesilaitos TA"]},{"wupp":0.5,"isvec":true,"info":["Vesilaitos TA"]},{"wupp":0.25,"isvec":true,"info":["Vesilaitos TA"]},{"wupp":0.125,"isvec":true,"info":["Vesilaitos TA"]}]},{"title":"Vesiosuuskunnat toiminta-alueet","maplegendpath":null,"icon":false,"key":"Hakukohde_vesiosuuskunta TA","order":90,"isvec":true,"minZoom":9,"maxZoom":20,"maplevels":[{"wupp":256.0,"isvec":true,"info":["Vesiosuuskunta TA"]},{"wupp":128.0,"isvec":true,"info":["Vesiosuuskunta TA"]},{"wupp":64.0,"isvec":true,"info":["Vesiosuuskunta TA"]},{"wupp":32.0,"isvec":true,"info":["Vesiosuuskunta TA"]},{"wupp":16.0,"isvec":true,"info":["Vesiosuuskunta TA"]},{"wupp":8.0,"isvec":true,"info":["Vesiosuuskunta TA"]},{"wupp":4.0,"isvec":true,"info":["Vesiosuuskunta TA"]},{"wupp":2.0,"isvec":true,"info":["Vesiosuuskunta TA"]},{"wupp":1.0,"isvec":true,"info":["Vesiosuuskunta TA"]},{"wupp":0.5,"isvec":true,"info":["Vesiosuuskunta TA"]},{"wupp":0.25,"isvec":true,"info":["Vesiosuuskunta TA"]},{"wupp":0.125,"isvec":true,"info":["Vesiosuuskunta TA"]}]}]}],"threedbasemaps":null,"threedlayers":null,"threedmaterials":null,"settings":{}},"tileOrigin":null,"tileSize":256,"isDefaultArea":true,"isLatLon":false,"pointBudget":5000000,"maxPointEditablePointCount":500,"showImageForPolygon":false,"pinOffsetN":32,"pinOffsetE":14,"zoomMarginal":0.0,"wheelTimeOut":0,"serviceSearchOpenExpanded":true,"centerN":6842216.0,"centerE":27513828.0,"width":3825.0,"height":3000.0,"wupp":-1.0,"serverUrl":null,"appPath":"https://mikkeli.asiointi.fi/IMS","baseURL":"https://mikkeli.asiointi.fi/IMS/","metadataURL":null,"lang":"fi","baseMap":"MML_Taustakartta","layersOn":null,"mapOptions":{"serviceSearchOpenExpanded":true,"panTreshold":0.15,"layerTreeMinExpandLevel":"1","clusterPolyobjects":false}};
+            options = $.extend(options, options.mapOptions || {} );
+            options.linkresult = null;
+            options.texts = $.extend({"cl_objectProperties":"Kohteen tiedot","nearestAddress":"Lähin osoite","cl_addToOwnObjects":"Lisää omiin kohteisiin","cl_unsavedCollection":"Tallentamaton kokoelma","cl_closeSideWindow":"Sulje sivuikkuna","cl_feedbackLink":"Ilmoita viasta!","endMeasure":"Lopeta mittaus","removeDrawing":"Poista piirros","cl_ownDrawing":"Oma piirros","hideNaviMap":"Piilota navigointikartta","drawPolygon":"Piirrä alue","clusterTip":"Alueella on {0} kohdetta. Lähesty nähdäksesi kohteet","geoLocationInaccurateTip":"Sijaintitietosi ovat epätarkat","cl_move":"Siirrä","confirmDeleteObject":"Haluatko varmasti poistaa kohteen?","shortlink":"Karttalinkki kokoelmaan","cl_mapLinkName":"Mikkelin karttapalvelu","length":"Pituus","cl_openInNewWindow":"Suurenna kartta","cl_severalAddressFound":"Haulla löytyy useita osoitteita. Tarkenna hakua.","exportAsKML":"Tallenna KML","addNewCollection":"Lisää uusi kokoelma","cl_getLocationTitle":"Yrityksen {0} toimipisteen sijainnin päivitys","cl_ownObjectsNoDrawingHelp":"Lisää omia kohteita valitsemalla <b>Lisää omiin kohteisiin</b> hakukohteen tiedoista.","cl_drawPolylineTip":"Osoita viivaketjun taitepisteet. Lopeta piirto pikavalikosta tai kaksoisnapsautuksella.","cl_locationExplanation":"Sijainnin selitys","cl_positionSelected":"Sijainti valittu","geoLocationOutOfBoundsTip":"Sijaintisi ei ole kaupungin alueella","cl_zoomSlider":"Lähennä/loitonna vetämällä","cl_insertNewObject":"Lisää uusi kohde","geoLocationTip":"Oma sijainti","cl_pan":"Siirrä karttaa","print":"Tulosta","cl_zoomOut":"Loitonna","cl_meters":"metriä","cl_selectFirstPoint":"Valitse ensimmäinen piste","cl_measureDistance":"Mittaa etäisyys","clearVisualizations":"Poista hakutulokset ja mittaukset kartalta","cl_feedbackFillQuestionField":"Täytä ainakin kysymys tai kommenttikenttä.","cl_pickNoObjectsWithPropertiesFound":"Osoitetusta sijainnista ei löytynyt kohteita,<br> joille on tallennettu ominaisuustietoja.","insertPoint":"Lisää kohde","embedMapCaption":"Tee upotettu kartta","cl_ownObject":"Oma kohde","cl_addSearchObject":"Lisää hakukohde","cl_chooseAnother":"Valitse muu","zoomTo":"Kohdista","cl_delete":"Poista","cl_ok":"OK","cl_distanceCoordinates":"P: {0} I: {1}","cl_exactAddressTip":"Tarkka osoite, esim. Raatihuoneenkatu  8","restoreMapSizeTip":"Palauta kartan koko","cl_clickImageForMoreInfo":"Klikkaa kuvaa saadaksesi lisätietoa.","cl_endDrawing":"Lopeta piirto","collectionDeleteFailed":"Kokoelman poistaminen epäonnistui","cl_thankYouForFeedback":"Kiitos palautteesta","cl_attachmentDenied":"Liitetiedoston tiedostomuoto voi olla turvaton eikä liitetiedostoa hyväksytty.","selectFromHere":"Valitse täältä...","cl_performer":"Tekijä","cl_selectLinkPosition":"Osoita karttalinkin sijainti.","shortlinkHelp":"Voit tehdä karttalinkin ruudulla näkyvään karttaan, jossa näkyvät kaikki Omat kohteet –listalla olevat kohteet. Linkki tehdään lyhytlinkkitekniikalla. Linkin avulla voit avata kartan esimerkiksi muilta www-sivuilta.","noMapLegend":"Aineistoon ei liity karttaselitettä","cl_deleteCollectionConfirm":"Haluatko varmasti poistaa kokoelman {0}?","deleteObjectTip":"Poista kohde kokoelmasta","removeAllPoints":"Poista kaikki mittauspisteet","collectionAddFailed":"Kokoelman lisäys epäonnistui","confirmUnsavedChangesSaveLoad":"Kokoelmassa tallentamattomia muutoksia, haluatko tallentaa ennen kokoelman vaihtamista?","cl_selectPositionFromMap":"Osoita sijainti kartalta","cl_positionOutsideOfAnyArea":"Valittu sijainti ei ole aluejaon minkään alueen sisäpuolella.","cl_totalDistanceStatus":"Kokonaisetäisyys: {0}","cl_totalDistance":"Kokonaisetäisyys:<br> {0}","cl_createMapLinkToTarget":"Karttalinkki","apply":"Hyväksy","cl_selectMoveObjectPosition":"Osoita mihin siirretään","drawPolyline":"Piirrä viivaketju","cl_selectNewObjectPosition":"Osoita lisättävän kohteen sijainti.","cl_measureDistanceCanceled":"Etäisyyden mittaus on lopetettu.","cl_noPointsToDelete":"Ei poistettavia mittauspisteitä.","confirmUnsavedChangesSaveCreate":"Kokoelmassa tallentamattomia muutoksia, haluatko tallentaa ennen uuden luomista?","newCollectioName":"Uusi kokoelma","mapLinkCaption":"Kopioi karttalinkki","cl_openSideWindow":"Avaa sivuikkuna","cl_lastPointLocation":"Päätepisteen koordinaatit:<br>{0}","area":"Pinta-ala","whatIsHere":"Mitä täällä on?","cl_searchDetailTip":"Anna tuloksia rajaava hakusana","cl_deleteDrawing":"Poista piirros","geoLocationErrorTip":"Sijaintiasi ei pystytty määrittämään. Tarkista asetuksista, että sijaintitiedot ovat käytettävissä","cl_noPointedLocation":"Palautteen sijaintia ei ole osoitettu.","collectionLoadFailed":"Kokoelman lataus epäonnistui","cl_planRegulations":"Kaavamääräykset","cl_statusRowCoordinates":"Paikallinen P: {0} I: {1}","cl_searchTooManyObjectsFoundDisplayingN":"Haussa löytyi yli {0} kohdetta. Näytetään {0} kohdetta.","cl_explanation":"Selitys","confirmDeleteAllObjects":"Haluatko varmasti poistaa kaikki kokoelman kohteet?","menu":"Valikko","cl_deleteConfirm":"Haluatko varmasti poistaa valitun kohteen?","cl_noNearestAddress":"Osoituspisteen lähistöltä ei löytynyt osoitteita","pointedLocInfo":"Osoitetun paikan tiedot","removePoint":"Poista piste","cl_searchNObjectsFound":"Haussa löytyi {0} kohdetta.","cl_selectFeedbackTarget":"Valitse palautteen kohde kartalta","cl_removeLastPoint":"Poista viimeisin piste","cl_freeSitesSearchResults":"Yritystonttien haun tulokset","collectionListLoadFailed":"Kokoelmien lataus epäonnistui","cl_additionalInfo":"Lisätiedot","cl_zoominbox":"Lähesty valittua aluetta","cl_addressNotFound":"Osoitetta ei löytynyt.","cl_noPointedLocationSendFeedbackAnyway":"Palautteen sijaintia ei ole osoitettu. Lähetetäänkö palaute ilman sijaintitietoa?","collectionProperties":"Kokoelman ominaisuudet","centerMap":"Keskitä kartta tähän","collectionSaveFailed":"Kokoelman tallennus epäonnistui","cl_cancel":"Peru","belongingToAreas":"Kuuluminen eri aluejakoihin","cl_targetWithSameNameExitsI":"Samanniminen kohde on olemassa, lisätäänkö?","mapLegend":"Merkkien selite","cl_geoLocation":"Näytä oma sijainti","cl_lastMeasurePointRemoved":"Viimeisin mittauspiste poistettu.","cl_getLocationHelp":"Päivitä toimipisteen sijainti kartalla. Valitsemalla <b>Siirrä</b> voit osoittaa uuden sijainnin. Päivitä sijainti valitsemalla <b>Hyväksy</b>.","locationLinkHelp":"Voit tehdä karttalinkin ruudulla näkyvään karttaan tai hakukohteeseen. Linkin voit lähettää sähköpostilla tai avata siitä kartan esimerkiksi muilta www-sivuilta. Sivun keskipisteeksi tulee joko ennalta valitsemasi hakukohde tai ruudun keskipiste. Voit myös osoittaa linkille keskipisteen.","cl_unnamedCollection":"Nimetön kokoelma","cl_attachFeedbackToTarget":"Kytke palaute kohteeseen","cl_edit":"Muokkaa","cl_addressNrMissing":"Osoitenumero puuttuu. Muuta hakuehtoja.","cl_zoomIn":"Lähennä","cl_searchTip":"Hae, esim. Raatihuoneenkatu","cl_feedbackFillDescriptionField":"Täytä ainakin kuvauskenttä.","cl_selectQueryPorpertiesTarget":"Osoita sijainti tai kohde kartalta.","cl_noOwnObjectsSendFeedbackAnyway":"Omat kohteet listalla ei ole kohteita. Lähetetäänkö palaute ilman sijaintitietoa?","showAddInfoTip":"Näytä lisätiedot","geoLocationAccuracy":"Tarkkuus","cl_noObjectsFound":"Haussa ei löytynyt kohteita.","showNaviMap":"Näytä navigointikartta","confirmDelete":"Haluatko varmasti poistaa kokoelman?","unsavedCollectionName":"Tallentamaton kokoelma","cl_errorSavingFeedback":"Virhe palautteen tallennuksessa. Yritä myöhemmin uudelleen.","cl_addAddressLocation":"Lisää osoite","cl_ownObjectsHelp":"Lisää omia kohteita piirtämällä tai valitsemalla <b>Lisää omiin kohteisiin</b> hakukohteen tiedoista.","maximizeMapSizeTip":"Suurenna kartta","cl_allMeasurePointsRemoved":"Kaikki mittauspisteet poistettu."}, {"cl_NoFeedbacksRelatedToSite":"Tonttiin ei liity palautteita","cl_SiteAlreadyAdded":"Tontti on jo lisätty valittuihin tontteihin"});
+            options.mapData.serviceTree = [{"key":1,"title":"Osoitteet","icon":false,"children":null},{"key":2,"title":"Paikannimet","icon":false,"children":null},{"key":26,"title":"Ampumarata","icon":false,"children":null},{"key":24,"title":"Asemakaavat","icon":false,"children":null},{"key":73,"title":"Asiointipiste","icon":false,"children":null},{"key":27,"title":"Avantouintipaikka","icon":false,"children":null},{"key":28,"title":"Beachvolleykenttä","icon":false,"children":null},{"key":65,"title":"Esikoulu","icon":false,"children":null},{"key":29,"title":"Frisbeegolfkenttä","icon":false,"children":null},{"key":30,"title":"Golfkenttä","icon":false,"children":null},{"key":69,"title":"Hammashoitola","icon":false,"children":null},{"key":31,"title":"Hevosurheilu","icon":false,"children":null},{"key":32,"title":"Hiekka- ja jääkentät","icon":false,"children":null},{"key":33,"title":"Jalkapallohalli","icon":false,"children":null},{"key":47,"title":"Jalkapallonurmikentät","icon":false,"children":null},{"key":34,"title":"Jäähalli","icon":false,"children":null},{"key":35,"title":"Jääkentät","icon":false,"children":null},{"key":16,"title":"Kaupunginosat","icon":false,"children":null},{"key":6,"title":"Kiinteistötiedot","icon":false,"children":null},{"key":78,"title":"Kirjasto","icon":false,"children":null},{"key":57,"title":"Kokoustila","icon":false,"children":null},{"key":36,"title":"Koripallokentät","icon":false,"children":null},{"key":37,"title":"Kuntosalit","icon":false,"children":null},{"key":10,"title":"Käyttötarkoituksen muutos rakentamisluvalla alueet","icon":false,"children":null},{"key":39,"title":"Laskettelu","icon":false,"children":null},{"key":38,"title":"Latukahvilat","icon":false,"children":null},{"key":74,"title":"Leikkipaikka","icon":false,"children":null},{"key":40,"title":"Leikkipuistot","icon":false,"children":null},{"key":61,"title":"Lentoasema","icon":false,"children":null},{"key":41,"title":"Liikuntasalit","icon":false,"children":null},{"key":67,"title":"Lukio","icon":false,"children":null},{"key":42,"title":"Luontokohteet","icon":false,"children":null},{"key":43,"title":"Lähiliikuntapaikka","icon":false,"children":null},{"key":44,"title":"Matkaluistelu","icon":false,"children":null},{"key":75,"title":"Matonpesupaikka","icon":false,"children":null},{"key":45,"title":"Monitoimihallit","icon":false,"children":null},{"key":58,"title":"Museo","icon":false,"children":null},{"key":46,"title":"Muut liikuntakohteet","icon":false,"children":null},{"key":70,"title":"Neuvola","icon":false,"children":null},{"key":18,"title":"Nopeusrajoitusalue","icon":false,"children":null},{"key":77,"title":"Nuorisotila","icon":false,"children":null},{"key":59,"title":"Näyttelytila","icon":false,"children":null},{"key":12,"title":"Oppilasalueet alakoulu","icon":false,"children":null},{"key":13,"title":"Oppilasalueet yläkoulu","icon":false,"children":null},{"key":71,"title":"Palvelutalo","icon":false,"children":null},{"key":66,"title":"Peruskoulu","icon":false,"children":null},{"key":15,"title":"Postinumeroalueet","icon":false,"children":null},{"key":76,"title":"Puisto","icon":false,"children":null},{"key":23,"title":"Puut","icon":false,"children":null},{"key":64,"title":"Pysäkit","icon":false,"children":null},{"key":19,"title":"Pysäköintikieltoalue","icon":false,"children":null},{"key":68,"title":"Päivähoito","icon":false,"children":null},{"key":7,"title":"Rakennustapaohjeet","icon":false,"children":null},{"key":8,"title":"Rakennusvalvonnan vastuualueet","icon":false,"children":null},{"key":60,"title":"Rautatieasema","icon":false,"children":null},{"key":48,"title":"Retkisatamat","icon":false,"children":null},{"key":72,"title":"Sairaala","icon":false,"children":null},{"key":63,"title":"Satama","icon":false,"children":null},{"key":9,"title":"Suunnittelutarvealueet","icon":false,"children":null},{"key":62,"title":"Taksiasema","icon":false,"children":null},{"key":20,"title":"Tapahtumapaikat","icon":false,"children":null},{"key":49,"title":"Tekojääkentät","icon":false,"children":null},{"key":50,"title":"Tekonurmikentät","icon":false,"children":null},{"key":51,"title":"Tennis","icon":false,"children":null},{"key":52,"title":"Uimahallit","icon":false,"children":null},{"key":53,"title":"Uimarannat","icon":false,"children":null},{"key":54,"title":"Ulkoilureitit","icon":false,"children":null},{"key":55,"title":"Ulkosalibandykentät","icon":false,"children":null},{"key":17,"title":"Urakka-alueet","icon":false,"children":null},{"key":21,"title":"Vesilaitos TA","icon":false,"children":null},{"key":22,"title":"Vesiosuuskunta TA","icon":false,"children":null},{"key":11,"title":"Walttivyöhykkeet","icon":false,"children":null},{"key":25,"title":"Yleiskaavat","icon":false,"children":null},{"key":56,"title":"Yleisurheilukentät","icon":false,"children":null},{"key":14,"title":"Äänestysalueet","icon":false,"children":null}];
+            options.mapData.feedbackData = null;
+            options.autoCompleteURL = '/IMS/api/autocomplete';
+            options.collectionApiURL = '/IMS/api/mapcollection';
+            options.enableCopyingOfDrawings = true;
+            options.metadataURL = '/IMS/fi/api/MetaData/v1/MetaData/_LR_';
+            options.pointCloudClassificationsURL = '/IMS/api/pointcloud';
+            options.presentations = {};
+
+            window.Tekla.SiteInit(options);
+
+            eSiteBaseURI = "https://mikkeli.asiointi.fi/esite";
+
+            function printPage(categoryid, id, layout) {
+                var page = layout?layout:'PrintPage';
+                var url = '/IMS/fi/Map/Print';
+
+                if (categoryid && id) {
+                    url += '?CategoryId='+categoryid+'&id='+id;
+                }
+
+                var printWin = window.open(url,'PrintPage', 'resizable=yes,menubar=yes,status=yes,scrollbars=yes,scrolling=yes,width=680,height=850');
+                if (printWin && !printWin.opener) {
+                    printWin.opener = this.window;
+                }
+            }
+
+            window.teklaMap.printPage = printPage;
+
+            $('.action-print').click(function () {
+                $('#menu-settings').hide();
+                printPage();
+                return false;
+            });
+        });
+        //]]>
+        </script>
+    </div>
+
+    </div>
+    <div class="loader animation-loading-big animation-loading-big-center"></div>
+</div>
+<span class="icon-preloader icon-hover"></span>
+    
+    
+<script type="text/javascript">
+    document.addEventListener('DOMContentLoaded', () => Tekla.CookieConsent.init({
+        mandatoryLabel: 'V&#228;ltt&#228;m&#228;tt&#246;m&#228;t ev&#228;steet',
+    }));
+</script>
+
+<div class="cookie-notification hideable-content">
+    <h2>Tietoa ev&#228;steist&#228;</h2>
+    <p>
+        Sivusto k&#228;ytt&#228;&#228; ev&#228;steit&#228;. Valitse k&#228;ytett&#228;v&#228;t ev&#228;steet.
+        <a href="/IMS/Map/Home/CookiePolicy" target="_blank">
+            Ev&#228;steiden k&#228;ytt&#246;
+        </a>
+    </p>
+    <div class="actions">
+        <button class="primary-button cookie-notification-ok" type="button">
+            Tallenna ja sulje
+        </button>
+    </div>
+    <div class="give-consent"></div>
+</div>
+</body>
+</html>

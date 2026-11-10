@@ -208,7 +208,7 @@ window.TransitRegionMap = (() => {
       const scope=config.view.scope||'city';
       if (cached?.network === network && cached.choice === choice && cached.wards === wards && cached.scope===scope) return cached;
       const polygons = boundaryFeatures(wards).map(feature => ({feature, polygons:feature.geometry?.type === 'Polygon' ? [feature.geometry.coordinates] : feature.geometry?.type === 'MultiPolygon' ? feature.geometry.coordinates : []}));
-      const focused=network.source?.vancouver_overview||['rail','urban-rail'].includes(choice)||String(choice).startsWith('mode:')||String(choice).startsWith('service:')||String(choice).startsWith('route:');
+      const focused=network.source?.vancouver_overview||String(choice).startsWith('calgary-')||['rail','urban-rail'].includes(choice)||String(choice).startsWith('mode:')||String(choice).startsWith('service:')||String(choice).startsWith('route:');
       const geography=projection(focused?{...network,lines}:network,wards,scope);if(!geography)return null;
       const {project}=geography,clip=wards?.allow_full_background?null:geography.clip;
       const stationGroups=new Map(), routes=[], backgroundGroups=new Map();

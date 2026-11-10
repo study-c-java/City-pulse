@@ -41,7 +41,7 @@
           <button id="region-more-sources" class="text-button region-more-button" type="button" aria-controls="region-results" aria-expanded="false" hidden>点击查看更多</button>
         </section>
         <section class="region-map-card">
-          <div class="map-heading region-map-heading"><div><p class="eyebrow">02 / NETWORK</p><h2 id="region-map-title">地区线路图</h2></div><div class="region-map-actions"><select id="region-line-select" class="input" aria-label="选择线路" disabled><option>等待导入数据</option></select><button id="region-translate" class="button outline" type="button" title="翻译当前选择的线路；显示全部时翻译全部线路，未完成的名称可重试" disabled>翻译当前线路</button><button id="region-set-home" class="button dark" type="button" disabled>将此数据源设为常驻城市</button></div></div>
+          <div class="map-heading region-map-heading"><div><p class="eyebrow">02 / NETWORK</p><h2 id="region-map-title">地区线路图</h2></div><div class="region-map-actions"><select id="region-line-select" class="input" aria-label="选择线路" disabled><option>等待导入数据</option></select><button id="region-translate" class="button outline" type="button" title="翻译当前选择的线路；显示全部时翻译全部线路，未完成的名称可重试" disabled>翻译当前线路</button><button id="region-clear-source" class="button outline" type="button" title="从当前地图移除已导入的数据源" hidden>清除当前数据源</button><button id="region-set-home" class="button dark" type="button" disabled>将此数据源设为常驻城市</button></div></div>
           <p id="region-translation-status" class="region-rt-note" role="status" aria-live="polite"></p>
           <p class="region-rt-note"><span id="region-map-range-hint">默认显示城市范围，跨城市线路仅显示附近路段；可切换查看完整线路。站点圆圈保持适中大小，放大可查看完整站点。</span> <button id="region-map-scope" class="text-button" type="button" hidden>查看完整线路</button></p>
           <p id="region-map-source" class="region-rt-note" hidden></p>
@@ -66,9 +66,9 @@
   <dialog id="region-home-confirm" aria-labelledby="region-home-confirm-title" style="max-width:420px;padding:28px;border:1px solid #ccc">
     <form method="dialog"><h3 id="region-home-confirm-title">您没有选择相关数据源，是否设置为常驻？</h3><p>继续后可稍后选择数据源。</p><div style="display:flex;gap:12px;justify-content:flex-end"><button class="button outline" value="back" autofocus>返回选择</button><button class="button dark" value="continue">继续</button></div></form>
   </dialog>
-  <script src="/region-map.js?v=20261102-calgary-names-v3"></script>
-  <script src="/map-views.js?v=20261102-vancouver"></script>
-  <script src="/region.js?v=20261102-vancouver-city-scope"></script>
+  <script src="/region-map.js?v=20261107-calgary-overview"></script>
+  <script src="/map-views.js?v=20261109-st-johns"></script>
+  <script src="/region.js?v=20261109-st-johns"></script>
   <dialog id="storage-dialog" aria-labelledby="storage-title" style="max-width:620px;width:calc(100% - 32px);padding:24px;border:1px solid #bbb">
     <h2 id="storage-title">清理存储</h2>
     <p>清理无引用的旧时刻表、过期临时文件，并精简质量明细。保留已保存城市、有效地图、内置数据、数据源目录及导入备份。</p>

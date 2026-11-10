@@ -17,6 +17,7 @@
   let pageVersion = 0, importSequence = 0, translationController = null;
   const pendingPosts = new Set();
   let rtTimer = null;
+  let importingSource = false;
   let selectedStation = null;
   let sourcesExpanded = false;
   let routeOptions = new Map();
@@ -415,6 +416,23 @@
     } }
     finally{if(searchController===controller)searchController=null;}
   }
+  function syncClearSourceButton(){
+    const button=$('region-clear-source');
+    button.hidden=!active&&$('region-realtime').hidden;
+    button.disabled=importingSource;
+  }
+  function clearCurrentSource(){
+    if(importingSource||(!active&&$('region-realtime').hidden))return;
+    const choice=cityOptions.find(item=>item.id===$('region-city').value);
+    const outline=cityOutlines.get(choice?.id);
+    clearRegionMap();
+    syncOutlineControls();
+    $('region-status').textContent='已清除当前数据源，可从左侧重新导入。';
+    const nextControl=$('region-results').querySelector('.region-select:not(:disabled)')||$('region-search-submit');
+    nextControl.focus({preventScroll:true});
+    if(outline)applyCityOutline(choice,outline);
+    else if(choice)loadCityOutline({auto:true});
+  }
   function clearRegionMap(){
     $('region-map-scope').hidden=true;
     importSequence++;
@@ -455,6 +473,7 @@
     $('region-route-result').textContent='选定数据源后选择起点和终点。';
     $('region-disclaimer').textContent='选择数据源后显示数据覆盖与能力说明。';
     qualityViewer.load();$('region-import-report').hidden=true;
+    syncClearSourceButton();
   }
   function resetRegionSearch(){
     pageVersion++;searchSequence++;
@@ -521,11 +540,14 @@
     $('region-results').innerHTML = visible.length ? visible.map((source) => `<article class="region-source"><div class="region-source-top"><div><span class="region-type">${esc(source.kind === 'osm' ? 'OSM 备选' : source.kind==='gtfs_rt'?'GTFS REALTIME':source.kind==='openmetro'?'JSON 地铁网络':source.kind==='mobilibus'?'JSON 线路与站点':'GTFS 静态')}</span><h3>${esc(source.name)}</h3><p class="region-provider">${esc(source.provider)}</p></div><button class="button ${source.kind==='osm'?'outline':'dark'} region-select" data-source="${esc(source.id)}">${source.kind==='gtfs_rt'?(source.auth_required?'配置密钥':'读取实时更新'):source.auth_required?'需要密钥':'导入并绘图'}</button></div><dl><div><dt>来源目录</dt><dd>${esc((source.registries||[]).join(" / ")||source.provider)}</dd></div><div><dt>匹配依据</dt><dd>${esc(source.match_basis||"城市专用数据源")}</dd></div><div><dt>覆盖范围</dt><dd>${esc(source.coverage)}</dd></div><div><dt>数据类型</dt><dd>${source.types.map(esc).join(' · ')}</dd></div><div><dt>更新时间</dt><dd>${esc(source.updated)}</dd></div><div><dt>许可</dt><dd>${esc(source.license)}</dd></div></dl>${source.coverage_warning?`<p class="region-source-warning">${esc(source.coverage_warning)}</p>`:''}${source.rt?`<p class="region-rt-note">实时数据：${esc(source.rt)}</p>`:''}</article>`).join('') : '<div class="region-empty">暂未匹配到该地区的活动 GTFS 数据源；将同时提供 OSM 线路关系备选。</div>';
     const more=$('region-more-sources'); more.hidden=sources.length<=2; more.textContent=sourcesExpanded?'收起数据源':`点击查看更多（还有 ${sources.length-2} 个）`;
     more.setAttribute('aria-expanded',String(sourcesExpanded));
-    $('region-results').querySelectorAll('.region-select').forEach((button) => button.addEventListener('click', () => select(button.dataset.source)));
+    $('region-results').querySelectorAll('.region-select').forEach((button) => {
+      button.disabled=importingSource;
+      button.addEventListener('click', () => select(button.dataset.source));
+    });
   }
   async function select(sourceId) {
     const source = sources.find((item) => item.id === sourceId);
-    if(!source)return;
+    if(!source||importingSource)return;
     const version=pageVersion,sequence=++importSequence;
     let api_key = '';
     if (source?.auth_required) {
@@ -533,6 +555,8 @@
       if (!api_key) return;
     }
     if(rtTimer)clearInterval(rtTimer);rtTimer=null;
+    importingSource=true;
+    syncClearSourceButton();
     $('region-status').textContent = `正在下载并解析 ${source?.name || '数据源'}…`;
     $('region-results').querySelectorAll('button').forEach((button) => { button.disabled = true; });
     try {
@@ -552,11 +576,16 @@
       }
     }
     catch (error) { if(version!==pageVersion||sequence!==importSequence)return;$('region-status').textContent = active?`所选数据源导入失败：${error.message}。当前地图仍显示 ${active.source?.name||'此前导入的数据源'}。`:`导入失败：${error.message}`;if(error.quality_report){$('region-import-report').hidden=false;qualityViewer.load({report_id:error.quality_report.id});} }
-    finally { if(version===pageVersion&&sequence===importSequence)$('region-results').querySelectorAll('button').forEach((button) => { button.disabled = false; }); }
+    finally {
+      importingSource=false;
+      syncClearSourceButton();
+      $('region-results').querySelectorAll('.region-select').forEach(button=>{button.disabled=false;});
+    }
   }
   function showRealtime(data) {
     const vehicles=data.vehicles||[], arrivals=data.arrivals||[];
     $('region-realtime').hidden=false;
+    syncClearSourceButton();
     $('region-realtime').innerHTML=`<div class="region-rt-heading"><strong>GTFS Realtime · ${esc(data.source_name)}</strong><span>更新 ${esc(data.fetched_at||'')}</span></div><p>车辆位置 ${vehicles.length} 条 · 到站更新 ${arrivals.length} 条</p>${vehicles.length?`<ul>${vehicles.slice(0,20).map(entity=>{const v=entity.vehicle||{};return `<li>${esc(v.label||v.vehicle_id||entity.id||'车辆')} · ${esc(v.stop_id||'位置更新')} ${v.position?.lat?`· ${Number(v.position.lat).toFixed(4)}, ${Number(v.position.lon).toFixed(4)}`:''}</li>`;}).join('')}</ul>`:''}${arrivals.length?`<ul>${arrivals.slice(0,20).map(entity=>{const t=entity.trip_update||{};return (t.stops||[]).map(s=>`<li>行程 ${esc(t.trip_id||'--')} · 站点 ${esc(s.stop_id||'--')} · ${s.arrival_timestamp?new Date(s.arrival_timestamp*1000).toLocaleTimeString():''}</li>`).join('');}).join('')}</ul>`:''}${!vehicles.length&&!arrivals.length?'<p>当前数据包没有车辆或到站实体。</p>':''}`;
     $('region-status').textContent=`实时数据读取成功 · feed 时间戳 ${data.feed_timestamp?new Date(data.feed_timestamp*1000).toLocaleString():'未提供'}`;
   }
@@ -567,6 +596,7 @@
     if(cityChoice?.profile&&cityChoice.bounds)data.region.selected_city_bounds=cityChoice.bounds;
     if(active!==data){resetRegionMapView();selectedStation=null;journeyPath=null;mapJourneyMode=false;journeyRequestVersion++;}
     active = data;
+    syncClearSourceButton();
     outlinePreview=null;
     syncMapOutlineNote();
     loadRegionBackground(data.region);
@@ -589,7 +619,10 @@
     sourceNote.textContent=`当前绘制：${data.source?.name||'所选数据源'}。覆盖范围：${data.source?.coverage||'以实际线路与站点为准'}。${data.source?.coverage_warning||'仅显示该数据源提供的线路，不代表城市全部公共交通。'}`;
     if(data.transport_note)sourceNote.textContent+=` ${defaultRail?'完整数据包交通类型（默认视图仅铁路）':'交通类型'}：${data.transport_note}`;
     $('region-map').setAttribute('aria-label',`${data.region?.city||'地区'}公共交通线路图`);
-    const groupedView=data.source?.bogota_core_overview||defaultRail||data.source?.default_route_groups||data.source?.copenhagen_overview||data.source?.berlin_overview||data.source?.cologne_overview||data.source?.mannheim_overview||data.source?.hamburg_overview||data.source?.paris_rail_overview||data.source?.amiens_overview||data.source?.lille_rail_overview||data.source?.lyon_rail_overview||data.source?.marseille_rail_overview||data.source?.metz_mettis_overview||data.source?.nantes_core_overview||data.source?.strasbourg_tram_overview||data.source?.manila_rail_overview||data.source?.helsinki_rail_overview||data.source?.mikkeli_local_overview||data.source?.oulu_urban_overview||data.source?.turku_urban_overview||data.source?.vaasa_urban_overview||['urban_rail','subway','tram'].includes(data.source?.default_transport_mode);
+    const calgary=TransitMapViews.isCalgaryTransit(data);
+    const quebecRtc=TransitMapViews.isQuebecRtc(data);
+    const stJohns=TransitMapViews.isStJohnsMetrobus(data);
+    const groupedView=calgary||quebecRtc||stJohns||data.source?.bogota_core_overview||defaultRail||data.source?.default_route_groups||data.source?.copenhagen_overview||data.source?.berlin_overview||data.source?.cologne_overview||data.source?.mannheim_overview||data.source?.hamburg_overview||data.source?.paris_rail_overview||data.source?.amiens_overview||data.source?.lille_rail_overview||data.source?.lyon_rail_overview||data.source?.marseille_rail_overview||data.source?.metz_mettis_overview||data.source?.nantes_core_overview||data.source?.strasbourg_tram_overview||data.source?.manila_rail_overview||data.source?.helsinki_rail_overview||data.source?.mikkeli_local_overview||data.source?.oulu_urban_overview||data.source?.turku_urban_overview||data.source?.vaasa_urban_overview||['urban_rail','subway','tram'].includes(data.source?.default_transport_mode);
     if(!groupedView)$('region-line-select').innerHTML = `<option value="all">显示全部 ${lineSummary}</option>${lines.map((line,i)=>`<option value="${i}">${esc(line.transport_mode_label?line.transport_mode_label+' · ':'')}${esc(displayName(line.name))}${line.name_en&&line.name_en!==line.name?' / '+esc(line.name_en):''}</option>`).join('')}`;
     if(defaultRail){
       const groups=new Map();
@@ -786,6 +819,50 @@
       const names=[...new Set(lines.map(line=>String(line.short_name||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
       $('region-line-select').innerHTML=`<option value="vaasa-core">Vaasa 市区主要线路 · ${core.length} 条</option><option value="vaasa-core-full">1–8 路全部方向</option><option value="all">Waltti–Vaasa 全部线路 · ${lineSummary}（较密集）</option><optgroup label="选择单条线路">${names.map(name=>`<option value="vaasa-line:${esc(name)}">${esc(name)}</option>`).join('')}</optgroup>`;
       $('region-line-select').value=core.length?'vaasa-core':'all';
+    }
+    if(stJohns){
+      const routes=selectedMapLines(data,'st-johns-metrobus-routes');
+      const frequent=selectedMapLines(data,'st-johns-metrobus-frequent');
+      const frequentOption=frequent.length?`<option value="st-johns-metrobus-frequent">核心高频线路 · ${frequent.length} 条（1、2、3、10）</option>`:'';
+      const single=routes.map(line=>{
+        const value=line.route_id?'route:'+line.route_id:String(lines.indexOf(line));
+        const name=line.short_name?`${line.short_name} · ${displayName(line.route_name||line.name)}`:displayName(line.route_name||line.name);
+        return `<option value="${esc(value)}">${esc(name)}</option>`;
+      }).join('');
+      $('region-line-select').innerHTML=`${frequentOption}<option value="st-johns-metrobus-routes">Metrobus 全部线路概览 · ${routes.length} 条</option><option value="all">全部方向与支线 · ${lines.length} 个（较密集）</option><optgroup label="选择单条线路">${single}</optgroup>`;
+      $('region-line-select').value=TransitMapViews.defaultChoice(data);
+    }
+    if(quebecRtc){
+      const core=selectedMapLines(data,'quebec-rtc-core'),routes=selectedMapLines(data,'quebec-rtc-routes');
+      const coreOption=core.length?'<option value="quebec-rtc-core">Métrobus 主干线概览 · '+core.length+' 条</option>':'';
+      const single=routes.map(line=>{
+        const value=line.route_id?'route:'+line.route_id:String(lines.indexOf(line));
+        const name=line.short_name||line.route_id;
+        return '<option value="'+esc(value)+'">'+esc(name+' · '+displayName(line.route_name||line.name))+'</option>';
+      }).join('');
+      $('region-line-select').innerHTML=coreOption+'<option value="quebec-rtc-routes">全部线路概览 · '+routes.length+' 条</option>'
+        +'<option value="all">全部方向与支线 · '+lines.length+' 个（较密集）</option><optgroup label="选择单条线路">'+single+'</optgroup>';
+      $('region-line-select').value=TransitMapViews.defaultChoice(data);
+    }
+    if(calgary){
+      const routes=selectedMapLines(data,'calgary-routes');
+      const views=[
+        ['calgary-core','CTrain 与 MAX 概览'],
+        ['calgary-rail','CTrain 轻轨'],
+        ['calgary-max','MAX 公交'],
+        ['calgary-routes','全部线路概览'],
+      ];
+      const options=views.map(([key,label])=>{
+        const count=selectedMapLines(data,key).length;
+        return count?`<option value="${key}">${label} · ${count} 条</option>`:'';
+      }).join('');
+      const single=routes.map(line=>{
+        const value=line.route_id?`route:${line.route_id}`:String(lines.indexOf(line));
+        const name=displayName(line.name);
+        return `<option value="${esc(value)}">${esc(line.short_name?`${line.short_name} · ${name}`:name)}</option>`;
+      }).join('');
+      $('region-line-select').innerHTML=`${options}<option value="all">全部方向与支线 · ${lines.length} 个（较密集）</option><optgroup label="选择单条线路">${single}</optgroup>`;
+      $('region-line-select').value=TransitMapViews.defaultChoice(data);
     }
     if(data.source?.ottawa_overview){
       const core=selectedMapLines(data,'ottawa-core'),rail=selectedMapLines(data,'ottawa-rail'),bus=selectedMapLines(data,'ottawa-bus'),routes=selectedMapLines(data,'ottawa-routes');
@@ -1083,6 +1160,28 @@
       $('region-map-title').textContent=`${active.region?.city||'Mikkeli'} · ${label}线路图`;
       $('region-map-range-hint').textContent=choice==='all'?'当前显示 GTFS 中全部市内与区域线路，图面较密集；可切回市区公交概览。':choice==='mikkeli-core'?'默认显示穿过市区的 11 条常规公交，每条仅选一个覆盖城区站点较多的方向；10 路、Moppe 和区域线路可在菜单中切换。':'当前显示所选公交服务；市界外路段可通过“查看完整线路”查看。';
     }
+    if(TransitMapViews.isStJohnsMetrobus(active)){
+      const label={'st-johns-metrobus-routes':'Metrobus 全部线路概览','st-johns-metrobus-frequent':'Metrobus 核心线路',all:'Metrobus 全部方向与支线'}[choice]||'Metrobus 所选线路';
+      $('region-map-title').textContent=`${active.region.city} · ${label}`;
+      $('region-map-range-hint').textContent=choice==='st-johns-metrobus-routes'
+        ?'每条线路显示一个代表方向。可在下拉菜单切换核心高频线路、单条线路或全部方向。'
+        :choice==='all'?'当前显示全部方向与支线。可切回线路概览，或选择单条线路。':defaultMapRangeHint;
+    }
+    if(TransitMapViews.isQuebecRtc(active)){
+      const label={'quebec-rtc-core':'Métrobus 主干线概览','quebec-rtc-routes':'RTC 全部线路概览',all:'RTC 全部方向与支线'}[choice]||'RTC 单条线路';
+      $('region-map-title').textContent=active.region.city+' · '+label;
+      $('region-map-range-hint').textContent=choice.startsWith('quebec-rtc-')
+        ?'每条线路显示一个代表方向。可选择单条线路查看各方向和支线。'
+        :choice==='all'?'当前显示全部方向和支线，可切回概览或选择单条线路。':defaultMapRangeHint;
+    }
+    if(TransitMapViews.isCalgaryTransit(active)){
+      const label={'calgary-core':'CTrain 与 MAX 概览','calgary-rail':'CTrain 轻轨','calgary-max':'MAX 公交','calgary-routes':'全部线路概览',all:'全部方向与支线'}[choice]||'所选线路';
+      $('region-map-title').textContent=`${active.region.city} · ${label}`;
+      $('region-map-range-hint').textContent=choice==='calgary-core'
+        ?'默认显示 CTrain 轻轨与 MAX 公交，每条线路绘制一个代表方向。可在下拉菜单切换交通类型、单条线路或全部方向。'
+        :choice==='all'?'当前显示全部方向与支线。可切回 CTrain 与 MAX 概览，或选择单条线路。'
+        :choice.startsWith('calgary-')?'每条线路显示一个代表方向。可选择单条线路查看各方向与支线。':defaultMapRangeHint;
+    }
     if(active?.source?.ottawa_overview){
       const label={'ottawa-core':'轨道与公交概览','ottawa-rail':'O-Train 轨道','ottawa-bus':'公交概览','ottawa-routes':'全部线路概览',all:'全部方向与分支'}[choice]||'所选线路';
       $('region-map-title').textContent=`${active.region?.city||'渥太华'} · ${label}线路图`;
@@ -1317,6 +1416,7 @@
   $('region-more-sources').addEventListener('click',()=>{sourcesExpanded=!sourcesExpanded;renderSources();});
   $('region-translate').addEventListener('click',translateCurrentLine);
   $('region-set-home').addEventListener('click',setAsHomeCity);
+  $('region-clear-source').addEventListener('click',clearCurrentSource);
   $('region-journey-date').addEventListener('change',calculateRegionJourney);
   $('region-journey-time').addEventListener('change',calculateRegionJourney);
   $('region-route-button').addEventListener('click',calculateRegionJourney);

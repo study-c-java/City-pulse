@@ -44,7 +44,16 @@ def matches_endpoints(path, stations):
         lon, lat = point
         return math.hypot((lat - station['lat']) * 111320,
                           (lon - station['lon']) * 111320 * math.cos(math.radians(lat)))
-    return distance(path[0], stations[0]) <= 500 and distance(path[-1], stations[-1]) <= 500
+    d_start = distance(path[0], stations[0])
+    d_end = distance(path[-1], stations[-1])
+    if d_start <= 500 and d_end <= 500:
+        return True
+    d_start_rev = distance(path[0], stations[-1])
+    d_end_rev = distance(path[-1], stations[0])
+    if (d_start <= 500 and d_end <= 1200) or (d_end <= 500 and d_start <= 1200):
+        if d_start < d_start_rev and d_end < d_end_rev:
+            return True
+    return False
 
 
 def attach_shape(line, trip, shapes, seen, audit=None):

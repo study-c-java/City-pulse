@@ -1,7 +1,54 @@
 'use strict';
+  function isCalgaryTransit(network){
+    const region=network?.region,source=network?.source;
+    return region?.country_code==='CA'&&/^calgary(?:\s*·|$)/i.test(String(region.directory_city||region.city).trim())
+      &&['catalog-mdb-712','atlas-f-c3nf-calgarytransit'].includes(source?.id);
+  }
+  function isQuebecRtc(network){
+    const region=network?.region,source=network?.source;
+    const city=String(region?.directory_city||region?.city||'').split('·',1)[0].trim().toLowerCase();
+    return region?.country_code==='CA'&&['quebec city','québec city','quebec','québec','魁北克市','魁北克'].includes(city)
+      &&['catalog-mdb-757','atlas-f-f2m6-rseaudetransportdelacapitalertc'].includes(source?.id);
+  }
+  function isStJohnsMetrobus(network){
+    const region=network?.region,source=network?.source;
+    const city=String(region?.directory_city||region?.city||'').split('·',1)[0].trim().toLowerCase();
+    return region?.country_code==='CA'&&["st. john's","st john's","st. johns","st johns","saint john's","saint johns","圣约翰斯"].includes(city)
+      &&['catalog-mdb-758','atlas-f-fb6-metrobus'].includes(source?.id);
+  }
+  function calgaryRepresentatives(lines,choice){
+    const rail=line=>String(line.route_type)==='0';
+    const maxBus=line=>String(line.route_type)==='3'&&(
+      /^(MG|MO|MP|MT|MY)$/i.test(String(line.short_name||'').trim())
+      ||/^MAX\s+(Green|Orange|Purple|Teal|Yellow)\b/i.test(line.name||'')
+    );
+    const filters={'calgary-core':line=>rail(line)||maxBus(line),'calgary-rail':rail,'calgary-max':maxBus};
+    const filter=filters[choice];
+    return representativeRoutes(filter?lines.filter(filter):lines,rail);
+  }
+  function representativeRoutes(lines, prioritizeStops=()=>false){
+    const groups=new Map();
+    for(const line of lines){
+      const key=String(line.route_id||line.id);
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(line);
+    }
+    const stops=line=>(line.stations||[]).filter(stop=>!stop.is_shape_point).length;
+    return [...groups.values()].map(rows=>rows.sort((a,b)=>{
+      const shape=Number(!!b.geometry_paths?.length)-Number(!!a.geometry_paths?.length);
+      const trips=Number(b.trip_count||0)-Number(a.trip_count||0);
+      const span=stops(b)-stops(a);
+      return shape||(prioritizeStops(a)?span||trips:trips||span)||String(a.id).localeCompare(String(b.id));
+    })[0]).sort((a,b)=>Number(prioritizeStops(b))-Number(prioritizeStops(a))||String(a.short_name||a.name).localeCompare(String(b.short_name||b.name),undefined,{numeric:true}));
+  }
   function selectedMapLines(network,choice){
     const lines=network?.lines||[];
     if(choice==='all')return lines;
+    if(choice==='quebec-rtc-core')return representativeRoutes(lines.filter(line=>/^80[0-7]$/.test(String(line.short_name||'').trim())));
+    if(choice==='quebec-rtc-routes')return representativeRoutes(lines);
+    if(choice==='st-johns-metrobus-routes')return representativeRoutes(lines);
+    if(choice==='st-johns-metrobus-frequent')return representativeRoutes(lines.filter(line=>['1','2','3','10'].includes(String(line.short_name||'').trim())));
+    if(['calgary-core','calgary-rail','calgary-max','calgary-routes'].includes(choice))return calgaryRepresentatives(lines,choice);
     if(['vancouver-core','vancouver-rail','vancouver-bus','vancouver-routes'].includes(choice)||String(choice).startsWith('vancouver-line:')){
       const groups=new Map();
       for(const line of lines){
@@ -343,10 +390,15 @@
     return [lines[Number(choice)]].filter(Boolean);
   }
 
-window.TransitMapViews={select:selectedMapLines};
+window.TransitMapViews={select:selectedMapLines,isCalgaryTransit,isQuebecRtc,isStJohnsMetrobus};
 
 TransitMapViews.defaultChoice=function(network){
   const source=network?.source||{};
+  if(isCalgaryTransit(network)&&selectedMapLines(network,'calgary-core').length)return 'calgary-core';
+  if(isQuebecRtc(network)&&network.lines?.length){
+    return selectedMapLines(network,'quebec-rtc-core').length?'quebec-rtc-core':'quebec-rtc-routes';
+  }
+  if(isStJohnsMetrobus(network)&&network.lines?.length)return 'st-johns-metrobus-routes';
   if(source.vancouver_overview&&selectedMapLines(network,'vancouver-core').length)return 'vancouver-core';
   if(source.ottawa_overview&&selectedMapLines(network,'ottawa-core').length)return 'ottawa-core';
   const groups={bogota_core_overview:'bogota-core',metz_mettis_overview:'metz-lianes',nantes_core_overview:'nantes-core',strasbourg_tram_overview:'strasbourg-tram',manila_rail_overview:'manila-core',helsinki_rail_overview:'helsinki-core',mikkeli_local_overview:'mikkeli-core',oulu_urban_overview:'oulu-urban',turku_urban_overview:'turku-core',vaasa_urban_overview:'vaasa-core',amiens_overview:'amiens-nemo',lille_rail_overview:'lille-rail',lyon_rail_overview:'lyon-metro',marseille_rail_overview:'marseille-rail',copenhagen_overview:'copenhagen-rail',berlin_overview:'berlin-u-bahn',cologne_overview:'cologne-stadtbahn',mannheim_overview:'mannheim-tram',hamburg_overview:'hamburg-ubahn',paris_rail_overview:'paris-rer'};

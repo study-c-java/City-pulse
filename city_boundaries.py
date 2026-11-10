@@ -35,6 +35,10 @@ from rotterdam_boundaries import rotterdam_outline, is_rotterdam
 from podgorica_boundaries import podgorica_outline, is_podgorica
 from tegucigalpa_boundaries import tegucigalpa_outline, is_tegucigalpa
 from calgary_boundaries import calgary_outline, is_calgary
+from charlottetown_boundaries import charlottetown_outline
+from fredericton_boundaries import fredericton_outline
+from quebec_city_boundaries import quebec_city_outline
+from st_johns_boundaries import st_johns_outline
 from portugal_boundaries import portugal_outline
 from albania_boundaries import vlore_outline
 from city_subdivisions import public_city_outline, cached_json, PUBLIC_REGION_KINDS
@@ -589,6 +593,14 @@ class CityBackgrounds:
             result=self.get(code,city)
             return {**result,**policy,'name':'东京23区' if city=='东京' else city,'country_code':code,'scope':'districts',
                     'district_count':len(result['geojson']['features']),'schema':5,'stage':'districts','partial':False}
+        bundled=(charlottetown_outline(self.web,code,city,include_children=detail!='city')
+                 or fredericton_outline(self.web,code,city,include_children=detail!='city')
+                 or quebec_city_outline(self.web,code,city,include_children=detail!='city')
+                 or st_johns_outline(self.web,code,city,include_children=detail!='city'))
+        if bundled:
+            policy={**policy,'map_detail':bundled['scope'],
+                    'map_detail_label':'详细行政区划' if bundled['district_count'] else '城市外轮廓'}
+            return outline_policy_view(bundled,code,policy)
         legacy_key=hashlib.sha256(json.dumps(['outline-v5',code,city,subdivision,bounds],ensure_ascii=False).encode()).hexdigest()[:24]
         key=hashlib.sha256(json.dumps(['outline-v6',policy['map_detail'],code,city,subdivision,bounds],ensure_ascii=False).encode()).hexdigest()[:24]
         path=self.directory/f'outline-{key}.json'
@@ -765,6 +777,11 @@ class CityBackgrounds:
 
     def _direct_outline(self,code,city,bounds=None,include_children=True):
         aliases=city_boundary_names(code,city,self.aliases(city),bounds)
+        result=(charlottetown_outline(self.web,code,city,include_children)
+                or fredericton_outline(self.web,code,city,include_children)
+                or quebec_city_outline(self.web,code,city,include_children)
+                or st_johns_outline(self.web,code,city,include_children))
+        if result:return result
         result=calgary_outline(self.web,code,city,bounds,include_children)
         if result:return result
         result=tegucigalpa_outline(self.web,code,city,bounds,include_children)
